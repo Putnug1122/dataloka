@@ -1,0 +1,214 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          102.3303,
+          -3.1879
+        ]
+      },
+      "properties": {
+        "nama": "Wisata Sungai Air Putih Lebong",
+        "jenis": "Alam",
+        "desa": "Air Putih",
+        "kecamatan": "Binang Belapis",
+        "koordinat_asli": "X 187,901 Y 9662,886",
+        "jarak_ibukota": "10 km dari Muara Aman , 180 km dari kota Bengkulu",
+        "transportasi": "Kendaraan roda 4, roda 2, lalu berjalan kaki",
+        "fasilitas": [
+          "Tempat Pemandian",
+          "Waterboom",
+          "Air panas bumi",
+          "Camping ground",
+          "Tempat parkir",
+          "Kamar ganti & kamar mandi",
+          "Mushola",
+          "Gazebo",
+          "Area UMKM"
+        ],
+        "deskripsi": "Sungai Air Putih memiliki dua mata air, dingin dari Gunung Semelako dan panas alami.",
+        "kegiatan": [
+          "Berenang",
+          "Berendam"
+        ],
+        "kabupaten": "Lebong",
+        "provinsi": "Bengkulu",
+        "source": "dokumen"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          102.3833,
+          -3.3167
+        ]
+      },
+      "properties": {
+        "nama": "Arung Jeram Air Ketahun",
+        "jenis": "Alam",
+        "desa": "Talang Ratu",
+        "kecamatan": "Lebong Selatan",
+        "koordinat_asli": "X 212,7991 Y 9638,962",
+        "jarak_ibukota": "35 km dari Muara Aman, 140 km dari Bengkulu",
+        "transportasi": "Kendaraan roda 4/2, lanjut jalan kaki 500 m",
+        "fasilitas": [
+          "Arung Jeram",
+          "Spot foto Green Canyon",
+          "Tempat parkir",
+          "Kamar ganti & kamar mandi",
+          "Sewa perahu & alat keselamatan",
+          "Antar jemput"
+        ],
+        "deskripsi": "Tebing berbatu khas Nangai Silai (Green Canyon) dan lintasan gua.",
+        "kegiatan": [
+          "Arung jeram",
+          "Mengamati geologi Batu Bertiang",
+          "Mengamati flora & fauna"
+        ],
+        "kabupaten": "Lebong",
+        "provinsi": "Bengkulu",
+        "source": "dokumen"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          102.4000,
+          -3.3500
+        ]
+      },
+      "properties": {
+        "nama": "Telaga Tujuh Warna",
+        "jenis": "Alam",
+        "desa": "Mangkurajo",
+        "kecamatan": "Lebong Selatan",
+        "koordinat_asli": "X 208,022,88 Y 9631,314,21",
+        "jarak_ibukota": "± 30 km dari Muara Aman",
+        "transportasi": "Kendaraan roda 4/2, lanjut jalan kaki ± 2 jam",
+        "fasilitas": [
+          "Camping ground",
+          "Pemandangan Telaga 7 warna",
+          "Tempat parkir",
+          "Antar jemput pendaki"
+        ],
+        "deskripsi": "Telaga dengan 7 warna air berbeda: biru, merah, coklat, hitam, putih, abu-abu, merah muda. Luas 50 Ha.",
+        "kegiatan": [
+          "Tracking menyusuri telaga"
+        ],
+        "kabupaten": "Lebong",
+        "provinsi": "Bengkulu",
+        "source": "dokumen"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          102.3167,
+          -3.2167
+        ]
+      },
+      "properties": {
+        "nama": "Danau Picung",
+        "jenis": "Buatan",
+        "kelurahan": "Tanjung Agung",
+        "kecamatan": "Lebong Selatan",
+        "koordinat_asli": "X 186,558 Y 9652,452",
+        "jarak_ibukota": "5 km dari Muara Aman, 160 km dari Bengkulu",
+        "transportasi": "Kendaraan roda 4/2",
+        "fasilitas": [
+          "Pemandangan danau",
+          "Perahu & bebek-bebek",
+          "Camping",
+          "Tempat parkir",
+          "Gazebo",
+          "Spot foto",
+          "Taman bermain anak"
+        ],
+        "deskripsi": "Danau buatan dengan pemandangan asri.",
+        "kegiatan": [
+          "Menikmati pemandangan",
+          "Belajar sejarah",
+          "Bermain perahu"
+        ],
+        "kabupaten": "Lebong",
+        "provinsi": "Bengkulu",
+        "source": "dokumen"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          102.1742,
+          -3.1506
+        ]
+      },
+      "properties": {
+        "nama": "Rumah Adat Tradisional Suku Rejang",
+        "jenis": "Budaya",
+        "desa": "Gunung Alam",
+        "kecamatan": "Pelabai",
+        "koordinat_asli": "S30902.2 E1021027.2",
+        "jarak_ibukota": "7 km dari Muara Aman, 160 km dari Bengkulu",
+        "transportasi": "Kendaraan roda 4/2",
+        "fasilitas": [
+          "Rumah Adat",
+          "Tempat parkir",
+          "Spot foto"
+        ],
+        "deskripsi": "Rumah adat sebagai tempat penyelesaian hukum adat.",
+        "kegiatan": [
+          "Rekreasi",
+          "Belajar arsitektur",
+          "Belajar sejarah"
+        ],
+        "kabupaten": "Lebong",
+        "provinsi": "Bengkulu",
+        "source": "dokumen"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          102.1817,
+          -3.1556
+        ]
+      },
+      "properties": {
+        "nama": "Masjid Agung Sultan Abdullah",
+        "jenis": "Religi",
+        "kelurahan": "Tanjung Agung",
+        "kecamatan": "Tubei",
+        "koordinat_asli": "3°09'20\"S 102°10'54\"E",
+        "jarak_ibukota": "± 7 km dari Muara Aman, 160 km dari Bengkulu",
+        "transportasi": "Kendaraan roda 4/2",
+        "fasilitas": [
+          "Masjid",
+          "Tempat parkir",
+          "Kamar ganti & kamar mandi",
+          "Spot foto"
+        ],
+        "deskripsi": "Masjid termegah di Lebong dengan arsitektur unik dan menara tinggi.",
+        "kegiatan": [
+          "Beribadah",
+          "Rekreasi"
+        ],
+        "kabupaten": "Lebong",
+        "provinsi": "Bengkulu",
+        "source": "dokumen"
+      }
+    }
+  ]
+}

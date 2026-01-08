@@ -1,0 +1,290 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          102.410867,
+          -3.229850
+        ]
+      },
+      "properties": {
+        "nama": "Puskesmas Tapus",
+        "tipe": "Non Rawat Inap",
+        "alamat": "Jln. Raya Topos, Kel. Topos, Kecamatan Topos",
+        "kabupaten": "Lebong",
+        "provinsi": "Bengkulu",
+        "staf": 33,
+        "source": "Profil Dinas Kesehatan Lebong"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          102.4168075,
+          -3.29633346
+        ]
+      },
+      "properties": {
+        "nama": "Puskesmas Rimbo Pengadang",
+        "tipe": "Non Rawat Inap",
+        "alamat": "Jl. Lintas Muara Aman - Curup, Kelurahan Rimbo Pengadang, Kecamatan Rimbo Pengadang",
+        "kabupaten": "Lebong",
+        "provinsi": "Bengkulu",
+        "staf": 36,
+        "source": "Profil Dinas Kesehatan Lebong"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          102.28148,
+          -3.167027
+        ]
+      },
+      "properties": {
+        "nama": "Puskesmas Talang Leak",
+        "tipe": "Non Rawat Inap",
+        "alamat": "Jl.Serban Kuning, Desa Pelabuhan Talang Leak, Kecamatan Bingin Kuning",
+        "kabupaten": "Lebong",
+        "provinsi": "Bengkulu",
+        "staf": 37,
+        "source": "Profil Dinas Kesehatan Lebong"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          102.245269,
+          -3.135520
+        ]
+      },
+      "properties": {
+        "nama": "Puskesmas Limaupit",
+        "tipe": "Non Rawat Inap",
+        "alamat": "Jl Raya Muning Agung, Desa Limau Pit, Kecamatan Lebong Sakti",
+        "kabupaten": "Lebong",
+        "provinsi": "Bengkulu",
+        "staf": 26,
+        "source": "Profil Dinas Kesehatan Lebong"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          102.226603,
+          -3.146378
+        ]
+      },
+      "properties": {
+        "nama": "Puskesmas Semelako",
+        "tipe": "Non Rawat Inap",
+        "alamat": "Jl.Pangeran Zainal Abidin, Kel.Embong Panjang, Kecamatan Lebong Tengah",
+        "kabupaten": "Lebong",
+        "provinsi": "Bengkulu",
+        "staf": 36,
+        "source": "Profil Dinas Kesehatan Lebong"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          102.2293601,
+          -3.1035094
+        ]
+      },
+      "properties": {
+        "nama": "Puskesmas Kota Baru",
+        "tipe": "Non Rawat Inap",
+        "alamat": "Jl. Muryadi, Desa Kota Baru, Kecamatan Uram Jaya",
+        "kabupaten": "Lebong",
+        "provinsi": "Bengkulu",
+        "staf": 34,
+        "source": "Profil Dinas Kesehatan Lebong"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          102.226603,
+          -3.146378
+        ]
+      },
+      "properties": {
+        "nama": "Puskesmas Sukaraja",
+        "tipe": "Non Rawat Inap",
+        "alamat": "Jl.M. Thaha, Desa Sukaraja, Kecamatan Amen",
+        "kabupaten": "Lebong",
+        "provinsi": "Bengkulu",
+        "staf": 39,
+        "source": "Profil Dinas Kesehatan Lebong"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          102.13035804175996,
+          -2.988292126025466 
+        ]
+      },
+      "properties": {
+        "nama": "Puskesmas Ketenong",
+        "tipe": "Non Rawat Inap",
+        "alamat": "Jln Raya Ketenong – Muara Aman, Desa Ketenong Jaya, Kecamatan Pinang Belapis",
+        "kabupaten": "Lebong",
+        "provinsi": "Bengkulu",
+        "staf": 36,
+        "source": "Profil Dinas Kesehatan Lebong"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          102.200833,
+          -3.120278
+        ]
+      },
+      "properties": {
+        "nama": "Puskesmas Muara Aman",
+        "tipe": "Rawat Inap",
+        "alamat": "Jln. Lapangan Hatta, Desa Pasar Muara Aman, Kecamatan Lebong Utara",
+        "kabupaten": "Lebong",
+        "provinsi": "Bengkulu",
+        "source": "Profil Dinas Kesehatan Lebong"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          102.145620,
+          -3.155200
+        ]
+      },
+      "properties": {
+        "nama": "Puskesmas Suka Datang",
+        "tipe": "Non Rawat Inap",
+        "alamat": "Jl.Dua Jalur Komplek Perkantoran, Desa Sukau Datang I, Kecamatan Tubei",
+        "kabupaten": "Lebong",
+        "provinsi": "Bengkulu",
+        "staf": 33,
+        "source": "Profil Dinas Kesehatan Lebong"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          102.1852487,
+          -3.1577578
+        ]
+      },
+      "properties": {
+        "nama": "Puskesmas Taba Atas",
+        "tipe": "Non Rawat Inap",
+        "alamat": "Jl. Wardana, Desa Daneu, Kecamatan Lebong Atas",
+        "kabupaten": "Lebong",
+        "provinsi": "Bengkulu",
+        "staf": 40,
+        "source": "Profil Dinas Kesehatan Lebong"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          102.320277,
+          -3.11580
+        ]
+      },
+      "properties": {
+        "nama": "Puskesmas Tes",
+        "tipe": "Rawat Inap",
+        "alamat": "Jl.PLTA Tes Desa Turan Tiging, Kecamatan Lebong Selatan",
+        "kabupaten": "Lebong",
+        "provinsi": "Bengkulu",
+        "staf": 51,
+        "source": "Profil Dinas Kesehatan Lebong"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          102.25921475214315,
+          -3.1371145799617377
+        ]
+      },
+      "properties": {
+        "nama": "RSUD Lebong",
+        "tipe": "Rumah Sakit Umum",
+        "kelas": "C",
+        "alamat": "Jalan Raya Muara-Aman – Curup Desa Muning Agung, Kecamatan Lebong Sakti",
+        "kabupaten": "Lebong",
+        "provinsi": "Bengkulu",
+        "tempat_tidur": 100,
+        "akreditasi": "Paripurna",
+        "source": "Profil Dinas Kesehatan Lebong"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates":[
+          102.36152263858118,
+          -3.242720494133768
+        ]
+      },
+      "properties": {
+        "nama": "Puskesmas Kota Donok",
+        "tipe": "Pedesaan / Non rawat inap",
+        "alamat": "Jl. Lintas Curup Muara Aman, Simpang Trans Mangkurajo, Desa Sukasari, Kecamatan Lebong selatan",
+        "kabupaten": "Lebong",
+        "provinsi": "Bengkulu",
+        "staf": 25,
+        "source": "Profil Dinas Kesehatan Lebong",
+        "catatan": "Koordinat tidak tersedia dalam dokumen"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates":[
+          102.21761750573518,
+          -3.1351304796182453
+        ]
+      },
+      "properties": {
+        "nama": "Dinas Kesehatan Lebong",
+        "tipe": "Pemerintah",
+        "alamat": "Jl. H. Raden Karna, Desa Nangai Tayau, Kec. Amen, Kab. Lebong",
+        "kabupaten": "Lebong",
+        "provinsi": "Bengkulu"
+      }
+    }
+  ]
+}
