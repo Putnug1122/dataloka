@@ -91,13 +91,13 @@ export function MetricsCards({ latestData, previousData }: MetricsCardsProps) {
               </div>
               <p
                 className={`text-sm font-medium ${
-                  Number.parseFloat(changes.poverty) < 0
+                  parseFloat(changes.poverty) < 0
                     ? "text-green-600"
                     : "text-red-600"
                 }`}
               >
-                {Number.parseFloat(changes.poverty) < 0 ? "↓" : "↑"}{" "}
-                {Math.abs(Number.parseFloat(changes.poverty))}% dari tahun
+                {parseFloat(changes.poverty) < 0 ? "↓" : "↑"}{" "}
+                {Math.abs(parseFloat(changes.poverty))}% dari tahun
                 sebelumnya
               </p>
             </CardContent>
@@ -122,13 +122,13 @@ export function MetricsCards({ latestData, previousData }: MetricsCardsProps) {
               </div>
               <p
                 className={`text-sm font-medium ${
-                  Number.parseFloat(changes.unemployment) < 0
+                  parseFloat(changes.unemployment) < 0
                     ? "text-green-600"
                     : "text-red-600"
                 }`}
               >
-                {Number.parseFloat(changes.unemployment) < 0 ? "↓" : "↑"}{" "}
-                {Math.abs(Number.parseFloat(changes.unemployment))}% dari tahun
+                {parseFloat(changes.unemployment) < 0 ? "↓" : "↑"}{" "}
+                {Math.abs(parseFloat(changes.unemployment))}% dari tahun
                 sebelumnya
               </p>
             </CardContent>
@@ -153,13 +153,13 @@ export function MetricsCards({ latestData, previousData }: MetricsCardsProps) {
               </div>
               <p
                 className={`text-sm font-medium ${
-                  Number.parseFloat(changes.laborForce) > 0
+                  parseFloat(changes.laborForce) > 0
                     ? "text-green-600"
                     : "text-red-600"
                 }`}
               >
-                {Number.parseFloat(changes.laborForce) > 0 ? "↑" : "↓"}{" "}
-                {Math.abs(Number.parseFloat(changes.laborForce))}% dari tahun
+                {parseFloat(changes.laborForce) > 0 ? "↑" : "↓"}{" "}
+                {Math.abs(parseFloat(changes.laborForce))}% dari tahun
                 sebelumnya
               </p>
             </CardContent>
@@ -185,19 +185,19 @@ export function MetricsCards({ latestData, previousData }: MetricsCardsProps) {
               <p
                 className={`text-sm font-medium ${
                   changes.growth !== "N/A" &&
-                  Number.parseFloat(changes.growth) > 0
+                  parseFloat(changes.growth) > 0
                     ? "text-green-600"
                     : "text-red-600"
                 }`}
               >
                 {changes.growth !== "N/A"
-                  ? Number.parseFloat(changes.growth) > 0
+                  ? parseFloat(changes.growth) > 0
                     ? "↑"
                     : "↓"
                   : ""}
                 {changes.growth !== "N/A"
                   ? `${Math.abs(
-                      Number.parseFloat(changes.growth)
+                      parseFloat(changes.growth)
                     )}% dari tahun sebelumnya`
                   : "Data tidak tersedia"}
               </p>

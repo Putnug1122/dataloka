@@ -53,14 +53,15 @@ export function DetailCharts({
         <Card key={indicator} className="col-span-1">
           <CardHeader>
             <CardTitle>
-              {dataLabels[indicator] || indicator}
+              {dataLabels[indicator] ?? indicator}
             </CardTitle>
             {group.subDescriptions &&
-              group.subDescriptions[indicator] && (
+              indicator in group.subDescriptions &&
+              (group.subDescriptions[indicator as keyof typeof group.subDescriptions] && (
                 <div className="text-xs text-muted-foreground mt-1">
-                  {group.subDescriptions[indicator]}
+                  {group.subDescriptions[indicator as keyof typeof group.subDescriptions]}
                 </div>
-              )}
+              ))}
           </CardHeader>
           <CardContent className="pl-2">
             <ResponsiveContainer width="100%" height={300}>
@@ -73,7 +74,7 @@ export function DetailCharts({
                   <Legend />
                   <Bar
                     dataKey={indicator}
-                    name={dataLabels[indicator] || indicator}
+                    name={dataLabels[indicator] ?? indicator}
                     fill="#f97316"
                     radius={4}
                   >
@@ -95,7 +96,7 @@ export function DetailCharts({
                   <Line
                     type="monotone"
                     dataKey={indicator}
-                    name={dataLabels[indicator] || indicator}
+                    name={dataLabels[indicator] ?? indicator}
                     stroke="#f97316"
                     activeDot={{ r: 8 }}
                     dot={{ r: 4 }}

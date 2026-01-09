@@ -30,44 +30,49 @@ export function IndicatorInfo({ groupKey }: IndicatorInfoProps) {
       </CardHeader>
       <CardContent>
         <Accordion type="single" collapsible className="w-full">
-          {group.indicators.map((indicator) => (
-            <AccordionItem key={indicator} value={indicator}>
-              <AccordionTrigger className="text-sm font-medium">
-                {group.subDescriptions?.[indicator]
-                  ? dataLabels[indicator] || indicator
-                  : indicator}
-              </AccordionTrigger>
-              <AccordionContent>
-                <p className="text-sm text-muted-foreground">
-                  {group.subDescriptions?.[indicator] || "Tidak ada deskripsi tersedia."}
-                </p>
+          {group.indicators.map((indicator) => {
+            const subDescription = group.subDescriptions && indicator in group.subDescriptions
+              ? (group.subDescriptions[indicator as keyof typeof group.subDescriptions] as string)
+              : undefined;
+            const formulaObj = group.formulas && indicator in group.formulas
+              ? (group.formulas[indicator as keyof typeof group.formulas] as { formula: string; formulaDescription?: string })
+              : undefined;
 
-                <p className="text-sm text-muted-foreground">
-                  {(() => {
-                    const formulaObj = group.formulas?.[indicator];
-                    if (formulaObj && formulaObj.formula) {
-                      return (
-                        <div className="space-y-2">
-                          <div className="text-xs text-muted-foreground">
-                            Formula: {formulaObj.formula}
-                          </div>
-                          {formulaObj.formulaDescription && (
-                            <div
-                              className="text-xs text-muted-foreground"
-                              dangerouslySetInnerHTML={{
-                                __html: formulaObj.formulaDescription,
-                              }}
-                            />
-                          )}
+            return (
+              <AccordionItem key={indicator} value={indicator}>
+                <AccordionTrigger className="text-sm font-medium">
+                  {subDescription
+                    ? dataLabels[indicator] ?? indicator
+                    : indicator}
+                </AccordionTrigger>
+                <AccordionContent>
+                  <p className="text-sm text-muted-foreground">
+                    {subDescription || "Tidak ada deskripsi tersedia."}
+                  </p>
+
+                  <p className="text-sm text-muted-foreground">
+                    {formulaObj && formulaObj.formula ? (
+                      <div className="space-y-2">
+                        <div className="text-xs text-muted-foreground">
+                          Formula: {formulaObj.formula}
                         </div>
-                      );
-                    }
-                    return <span>Tidak ada formula tersedia.</span>;
-                  })()}
-                </p>
-              </AccordionContent>
-            </AccordionItem>
-          ))}
+                        {formulaObj.formulaDescription && (
+                          <div
+                            className="text-xs text-muted-foreground"
+                            dangerouslySetInnerHTML={{
+                              __html: formulaObj.formulaDescription,
+                            }}
+                          />
+                        )}
+                      </div>
+                    ) : (
+                      <span>Tidak ada formula tersedia.</span>
+                    )}
+                  </p>
+                </AccordionContent>
+              </AccordionItem>
+            );
+          })}
         </Accordion>
       </CardContent>
     </Card>
