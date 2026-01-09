@@ -1,4 +1,4 @@
-import { Link } from "@inertiajs/react";
+import { Link, usePage } from "@inertiajs/react";
 import { Button } from "@/components/ui/button";
 import AppearanceToggleDropdown from "@/components/appearance-dropdown";
 import { ChevronDown } from "lucide-react";
@@ -14,6 +14,16 @@ interface HeaderProps {
 }
 
 export function Header({ showNav = true }: HeaderProps) {
+  const { url } = usePage();
+
+  const isActive = (href: string) => {
+    if (href === "/") {
+      return url === "/";
+    }
+
+    return url === href || url.startsWith(`${href}/`);
+  };
+
   const navItems = [
     { href: "/dashboard", title: "Dashboard" },
     { href: "/data-selection", title: "Pilihan Data" },
@@ -24,6 +34,8 @@ export function Header({ showNav = true }: HeaderProps) {
   ];
 
   const othersItems = [{ href: "/dokumentasi", title: "Dokumentasi" }];
+
+  const isOthersActive = othersItems.some((item) => isActive(item.href));
 
   return (
     <header className="sticky top-0 z-10 flex h-16 items-center gap-4 border-b bg-background px-6">
@@ -39,7 +51,11 @@ export function Header({ showNav = true }: HeaderProps) {
           {navItems.map((item) => (
             <Link
               key={item.href}
-              className="text-sm font-medium transition-colors hover:text-primary text-muted-foreground"
+              className={`text-sm font-medium transition-colors hover:text-primary ${
+                isActive(item.href)
+                  ? "text-primary border-b-2 border-primary"
+                  : "text-muted-foreground"
+              }`}
               href={item.href}
             >
               {item.title}
@@ -49,15 +65,29 @@ export function Header({ showNav = true }: HeaderProps) {
           {/* Others Dropdown */}
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
-              <Button variant="ghost" className="text-sm font-medium transition-colors hover:text-primary text-muted-foreground">
+            <Button
+              variant="ghost"
+              className={`text-sm font-medium transition-colors hover:text-primary ${
+                isOthersActive
+                  ? "text-primary border-b-2 border-primary"
+                  : "text-muted-foreground"
+              }`}
+            >
                 Lain-lain
                 <ChevronDown className="ml-1 h-4 w-4" />
-              </Button>
+            </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end">
               {othersItems.map((item) => (
                 <DropdownMenuItem key={item.href} asChild>
-                  <Link href={item.href} className="w-full">
+                <Link
+                  href={item.href}
+                  className={`w-full ${
+                    isActive(item.href)
+                      ? "text-primary"
+                      : "text-muted-foreground"
+                  }`}
+                >
                     {item.title}
                   </Link>
                 </DropdownMenuItem>
