@@ -299,6 +299,87 @@ homeForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
 home.form = homeForm
 
 /**
+* @see \App\Http\Controllers\DashboardController::dashboard
+* @see app/Http/Controllers/DashboardController.php:12
+* @route '/dashboard'
+*/
+export const dashboard = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+    url: dashboard.url(options),
+    method: 'get',
+})
+
+dashboard.definition = {
+    methods: ["get","head"],
+    url: '/dashboard',
+} satisfies RouteDefinition<["get","head"]>
+
+/**
+* @see \App\Http\Controllers\DashboardController::dashboard
+* @see app/Http/Controllers/DashboardController.php:12
+* @route '/dashboard'
+*/
+dashboard.url = (options?: RouteQueryOptions) => {
+    return dashboard.definition.url + queryParams(options)
+}
+
+/**
+* @see \App\Http\Controllers\DashboardController::dashboard
+* @see app/Http/Controllers/DashboardController.php:12
+* @route '/dashboard'
+*/
+dashboard.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+    url: dashboard.url(options),
+    method: 'get',
+})
+
+/**
+* @see \App\Http\Controllers\DashboardController::dashboard
+* @see app/Http/Controllers/DashboardController.php:12
+* @route '/dashboard'
+*/
+dashboard.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
+    url: dashboard.url(options),
+    method: 'head',
+})
+
+/**
+* @see \App\Http\Controllers\DashboardController::dashboard
+* @see app/Http/Controllers/DashboardController.php:12
+* @route '/dashboard'
+*/
+const dashboardForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+    action: dashboard.url(options),
+    method: 'get',
+})
+
+/**
+* @see \App\Http\Controllers\DashboardController::dashboard
+* @see app/Http/Controllers/DashboardController.php:12
+* @route '/dashboard'
+*/
+dashboardForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+    action: dashboard.url(options),
+    method: 'get',
+})
+
+/**
+* @see \App\Http\Controllers\DashboardController::dashboard
+* @see app/Http/Controllers/DashboardController.php:12
+* @route '/dashboard'
+*/
+dashboardForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+    action: dashboard.url({
+        [options?.mergeQuery ? 'mergeQuery' : 'query']: {
+            _method: 'HEAD',
+            ...(options?.query ?? options?.mergeQuery ?? {}),
+        }
+    }),
+    method: 'get',
+})
+
+dashboard.form = dashboardForm
+
+/**
 * @see \App\Http\Controllers\TestimonialController::testimonials
 * @see app/Http/Controllers/TestimonialController.php:12
 * @route '/testimonials'
@@ -785,76 +866,69 @@ dokumentasiForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'>
 dokumentasi.form = dokumentasiForm
 
 /**
-* @see \App\Http\Controllers\DashboardController::dashboard
-* @see app/Http/Controllers/DashboardController.php:12
-* @route '/dashboard'
+* @see routes/web.php:43
+* @route '/unauthorized'
 */
-export const dashboard = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
-    url: dashboard.url(options),
+export const unauthorized = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+    url: unauthorized.url(options),
     method: 'get',
 })
 
-dashboard.definition = {
+unauthorized.definition = {
     methods: ["get","head"],
-    url: '/dashboard',
+    url: '/unauthorized',
 } satisfies RouteDefinition<["get","head"]>
 
 /**
-* @see \App\Http\Controllers\DashboardController::dashboard
-* @see app/Http/Controllers/DashboardController.php:12
-* @route '/dashboard'
+* @see routes/web.php:43
+* @route '/unauthorized'
 */
-dashboard.url = (options?: RouteQueryOptions) => {
-    return dashboard.definition.url + queryParams(options)
+unauthorized.url = (options?: RouteQueryOptions) => {
+    return unauthorized.definition.url + queryParams(options)
 }
 
 /**
-* @see \App\Http\Controllers\DashboardController::dashboard
-* @see app/Http/Controllers/DashboardController.php:12
-* @route '/dashboard'
+* @see routes/web.php:43
+* @route '/unauthorized'
 */
-dashboard.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
-    url: dashboard.url(options),
+unauthorized.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+    url: unauthorized.url(options),
     method: 'get',
 })
 
 /**
-* @see \App\Http\Controllers\DashboardController::dashboard
-* @see app/Http/Controllers/DashboardController.php:12
-* @route '/dashboard'
+* @see routes/web.php:43
+* @route '/unauthorized'
 */
-dashboard.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
-    url: dashboard.url(options),
+unauthorized.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
+    url: unauthorized.url(options),
     method: 'head',
 })
 
 /**
-* @see \App\Http\Controllers\DashboardController::dashboard
-* @see app/Http/Controllers/DashboardController.php:12
-* @route '/dashboard'
+* @see routes/web.php:43
+* @route '/unauthorized'
 */
-const dashboardForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
-    action: dashboard.url(options),
+const unauthorizedForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+    action: unauthorized.url(options),
     method: 'get',
 })
 
 /**
-* @see \App\Http\Controllers\DashboardController::dashboard
-* @see app/Http/Controllers/DashboardController.php:12
-* @route '/dashboard'
+* @see routes/web.php:43
+* @route '/unauthorized'
 */
-dashboardForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
-    action: dashboard.url(options),
+unauthorizedForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+    action: unauthorized.url(options),
     method: 'get',
 })
 
 /**
-* @see \App\Http\Controllers\DashboardController::dashboard
-* @see app/Http/Controllers/DashboardController.php:12
-* @route '/dashboard'
+* @see routes/web.php:43
+* @route '/unauthorized'
 */
-dashboardForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
-    action: dashboard.url({
+unauthorizedForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+    action: unauthorized.url({
         [options?.mergeQuery ? 'mergeQuery' : 'query']: {
             _method: 'HEAD',
             ...(options?.query ?? options?.mergeQuery ?? {}),
@@ -863,4 +937,4 @@ dashboardForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> =
     method: 'get',
 })
 
-dashboard.form = dashboardForm
+unauthorized.form = unauthorizedForm
