@@ -5,6 +5,7 @@ import DataSelectionController from './DataSelectionController'
 import AnalysisController from './AnalysisController'
 import IKUController from './IKUController'
 import GeografisController from './GeografisController'
+import GeografisFacilityController from './GeografisFacilityController'
 import DokumentasiController from './DokumentasiController'
 import AdminController from './AdminController'
 import Settings from './Settings'
@@ -17,6 +18,7 @@ const Controllers = {
     AnalysisController: Object.assign(AnalysisController, AnalysisController),
     IKUController: Object.assign(IKUController, IKUController),
     GeografisController: Object.assign(GeografisController, GeografisController),
+    GeografisFacilityController: Object.assign(GeografisFacilityController, GeografisFacilityController),
     DokumentasiController: Object.assign(DokumentasiController, DokumentasiController),
     AdminController: Object.assign(AdminController, AdminController),
     Settings: Object.assign(Settings, Settings),

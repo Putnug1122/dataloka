@@ -36,6 +36,10 @@ Route::get('/iku', [IKUController::class, 'index'])->name('iku');
 // Geografis routes
 Route::get('/geografis', [GeografisController::class, 'index'])->name('geografis');
 
+// Public API: GeoJSON for map (point layers from DB)
+Route::get('/api/geografis/{layer}', [App\Http\Controllers\GeografisFacilityController::class, 'geojson'])
+    ->where('layer', 'schools|faskes|destinations');
+
 // Dokumentasi routes
 Route::get('/dokumentasi', [DokumentasiController::class, 'index'])->name('dokumentasi');
 
@@ -75,6 +79,16 @@ Route::middleware(['auth', 'verified', 'admin'])->prefix('admin')->name('admin.'
     // Helper routes
     Route::get('/categories-list', [AdminController::class, 'getCategories'])->name('categories.list');
     Route::get('/indicators-list', [AdminController::class, 'getIndicators'])->name('indicators.list');
+});
+
+// Geografis facilities (admin or operator)
+Route::middleware(['auth', 'verified', 'admin.or.operator'])->prefix('admin')->name('admin.')->group(function () {
+    Route::get('/geografis-facilities', [App\Http\Controllers\GeografisFacilityController::class, 'index'])->name('geografis-facilities.index');
+    Route::post('/geografis-facilities', [App\Http\Controllers\GeografisFacilityController::class, 'store'])->name('geografis-facilities.store');
+    Route::put('/geografis-facilities/{id}', [App\Http\Controllers\GeografisFacilityController::class, 'update'])->name('geografis-facilities.update');
+    Route::delete('/geografis-facilities/{id}', [App\Http\Controllers\GeografisFacilityController::class, 'destroy'])->name('geografis-facilities.destroy');
+    Route::get('/geografis-facilities/template/{layer}', [App\Http\Controllers\GeografisFacilityController::class, 'downloadTemplate'])->name('geografis-facilities.template');
+    Route::post('/geografis-facilities/import/{layer}', [App\Http\Controllers\GeografisFacilityController::class, 'import'])->name('geografis-facilities.import');
 });
 
 require __DIR__.'/settings.php';

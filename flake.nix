@@ -6,14 +6,21 @@
     flake-utils.url = "github:numtide/flake-utils";
   };
 
-  outputs = { self, nixpkgs, flake-utils }:
-    flake-utils.lib.eachDefaultSystem (system:
+  outputs =
+    {
+      self,
+      nixpkgs,
+      flake-utils,
+    }:
+    flake-utils.lib.eachDefaultSystem (
+      system:
       let
         pkgs = nixpkgs.legacyPackages.${system};
-        
+
         # PHP with all Laravel-required extensions
         php = pkgs.php83.buildEnv {
-          extensions = ({ enabled, all }: 
+          extensions = (
+            { enabled, all }:
             # Start with default enabled extensions but remove duplicates
             let
               defaults = enabled;
@@ -28,19 +35,19 @@
                 mbstring
                 openssl
                 pdo
-                pdo_pgsql
-                pgsql
+                pdo_mysql
+                mysqli
                 session
                 tokenizer
                 # xml is already in enabled, don't duplicate
-                
+
                 # Recommended extensions
                 gd
                 intl
                 opcache
                 zip
                 redis
-                
+
                 # Additional useful extensions
                 exif
                 # iconv is built-in to PHP, no separate extension needed
@@ -49,14 +56,14 @@
                 xsl
               ];
             in
-              defaults ++ additional
+            defaults ++ additional
           );
           extraConfig = ''
             memory_limit = 512M
             upload_max_filesize = 50M
             post_max_size = 50M
             max_execution_time = 300
-            
+
             # OPcache settings for production
             opcache.enable=1
             opcache.memory_consumption=256
@@ -83,10 +90,10 @@
             composer
             nodejs
             nodePackages.npm
-            postgresql_15
+            mysql80
             nginx
             redis
-            
+
             # Useful development tools
             git
             curl
@@ -97,19 +104,18 @@
           shellHook = ''
             # Make composer global bin available
             export PATH="$HOME/.config/composer/vendor/bin:$PATH"
-            export PGHOST="$PWD/.devdata/postgres/socket"
-            
+
             # Install Laravel installer if not present
             if ! command -v laravel &> /dev/null; then
               echo "📦 Installing Laravel installer..."
               composer global require laravel/installer --quiet 2>/dev/null || true
             fi
-            
+
             echo "Laravel Development Environment"
             echo "PHP version: $(php -v | head -n 1)"
             echo "Composer version: $(composer --version)"
             echo "Node version: $(node --version)"
-            echo "PostgreSQL client: $(psql --version)"
+            echo "MySQL: $(mysql --version | cut -d' ' -f6 | cut -d',' -f1)"
             if command -v laravel &> /dev/null; then
               echo "Laravel installer: $(laravel --version 2>/dev/null | head -n1 || echo 'installed')"
             fi
@@ -120,11 +126,18 @@
         };
 
         # NixOS module for production deployment
-        nixosModules.laravel = { config, lib, pkgs, ... }: 
+        nixosModules.laravel =
+          {
+            config,
+            lib,
+            pkgs,
+            ...
+          }:
           with lib;
           let
             cfg = config.services.laravel;
-          in {
+          in
+          {
             options.services.laravel = {
               enable = mkEnableOption "Laravel application";
 
@@ -156,13 +169,19 @@
                 name = mkOption {
                   type = types.str;
                   default = "laravel";
-                  description = "PostgreSQL database name";
+                  description = "MySQL database name";
                 };
 
                 user = mkOption {
                   type = types.str;
                   default = "laravel";
-                  description = "PostgreSQL user";
+                  description = "MySQL user";
+                };
+
+                password = mkOption {
+                  type = types.str;
+                  default = "";
+                  description = "MySQL password (empty for socket auth)";
                 };
 
                 createLocally = mkOption {
@@ -188,16 +207,21 @@
                 createHome = true;
               };
 
-              users.groups.${cfg.group} = {};
+              users.groups.${cfg.group} = { };
 
-              # PostgreSQL setup
-              services.postgresql = {
+              # MySQL setup
+              services.mysql = {
                 enable = true;
+                package = pkgs.mysql80;
                 ensureDatabases = mkIf cfg.database.createLocally [ cfg.database.name ];
-                ensureUsers = mkIf cfg.database.createLocally [{
-                  name = cfg.database.user;
-                  ensureDBOwnership = true;
-                }];
+                ensureUsers = mkIf cfg.database.createLocally [
+                  {
+                    name = cfg.database.user;
+                    ensurePermissions = {
+                      "${cfg.database.name}.*" = "ALL PRIVILEGES";
+                    };
+                  }
+                ];
               };
 
               # Redis for cache/queue
@@ -212,7 +236,7 @@
                 user = cfg.user;
                 group = cfg.group;
                 phpPackage = cfg.phpPackage;
-                
+
                 settings = {
                   "listen.owner" = config.services.nginx.user;
                   "listen.group" = config.services.nginx.group;
@@ -222,20 +246,18 @@
                   "pm.min_spare_servers" = 5;
                   "pm.max_spare_servers" = 20;
                   "pm.max_requests" = 500;
-                  
+
                   # Environment variables for Laravel
                   "env[PATH]" = lib.makeBinPath [ pkgs.php ];
                   "php_admin_value[error_log]" = "/var/log/phpfpm/laravel-error.log";
                   "php_admin_flag[log_errors]" = "on";
-                  "LANG" = "en_US.UTF-8";
-                  "LC_ALL" = "en_US.UTF-8";
                 };
               };
 
               # Nginx configuration
               services.nginx = {
                 enable = true;
-                
+
                 recommendedGzipSettings = true;
                 recommendedOptimisation = true;
                 recommendedProxySettings = true;
@@ -243,7 +265,7 @@
 
                 virtualHosts.${cfg.domain} = {
                   root = "${cfg.dataDir}/public";
-                  
+
                   locations = {
                     "/" = {
                       index = "index.php";
@@ -257,7 +279,7 @@
                         fastcgi_param SCRIPT_FILENAME $document_root$fastcgi_script_name;
                         include ${pkgs.nginx}/conf/fastcgi_params;
                         include ${pkgs.nginx}/conf/fastcgi.conf;
-                        
+
                         fastcgi_intercept_errors off;
                         fastcgi_buffer_size 16k;
                         fastcgi_buffers 4 16k;
@@ -276,12 +298,12 @@
                     add_header X-Frame-Options "SAMEORIGIN";
                     add_header X-Content-Type-Options "nosniff";
                     add_header X-XSS-Protection "1; mode=block";
-                    
+
                     charset utf-8;
-                    
+
                     location = /favicon.ico { access_log off; log_not_found off; }
                     location = /robots.txt  { access_log off; log_not_found off; }
-                    
+
                     error_page 404 /index.php;
                   '';
                 };
@@ -290,7 +312,10 @@
               # Systemd service for Laravel queue worker
               systemd.services.laravel-queue = {
                 description = "Laravel Queue Worker";
-                after = [ "postgresql.service" "redis-laravel.service" ];
+                after = [
+                  "mysql.service"
+                  "redis-laravel.service"
+                ];
                 wantedBy = [ "multi-user.target" ];
 
                 serviceConfig = {
@@ -330,32 +355,25 @@
         # Packages
         packages.default = pkgs.stdenv.mkDerivation {
           name = "laravel-app";
-          src = builtins.path {
-            path = ./.;
-            name = "laravel-app-source";
-            filter = path: type:
-              # Exclude .devdata directory and its contents
-              let
-                baseName = baseNameOf path;
-              in
-                baseName != ".devdata" &&
-                baseName != "node_modules" &&
-                baseName != ".git";
-          };
-          
-          buildInputs = [ php composer nodejs ];
-          
+          src = ./.;
+
+          buildInputs = [
+            php
+            composer
+            nodejs
+          ];
+
           buildPhase = ''
             export HOME=$TMPDIR
             composer install --no-dev --optimize-autoloader --no-interaction
             npm ci
             npm run build
           '';
-          
+
           installPhase = ''
             mkdir -p $out
             cp -r * $out/
-            
+
             # Set proper permissions
             chmod -R 755 $out
             chmod -R 775 $out/storage $out/bootstrap/cache

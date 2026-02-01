@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { Link, usePage } from "@inertiajs/react";
 import maplibregl from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
 import { Button } from "@/components/ui/button";
@@ -26,6 +27,7 @@ import {
   Hospital,
   MountainIcon,
   School,
+  Settings2,
 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Header } from "@/components/header";
@@ -83,7 +85,7 @@ const LAYER_CONFIGS: { [key: string]: DataLayer } = {
     id: "schools",
     name: "Data Sekolah",
     type: "points",
-    source: "/data/lebong-sekolah.geojson",
+    source: "/api/geografis/schools",
     description: "Distribusi Sekolah",
     icon: School,
     colorGroups: {
@@ -106,7 +108,7 @@ const LAYER_CONFIGS: { [key: string]: DataLayer } = {
     id: "destinations",
     name: "Destinasi Wisata",
     type: "points",
-    source: "/data/lebong-wisata.geojson",
+    source: "/api/geografis/destinations",
     description: "Tempat Wisata Lebong",
     icon: MountainIcon,
     colorGroups: {
@@ -125,7 +127,7 @@ const LAYER_CONFIGS: { [key: string]: DataLayer } = {
     id: "faskes",
     name: "Fasilitas Kesehatan",
     type: "points",
-    source: "/data/lebong-faskes.geojson",
+    source: "/api/geografis/faskes",
     description: "Puskesmas dan Rumah Sakit",
     icon: Hospital,
     colorGroups: {
@@ -452,21 +454,21 @@ class LayerManager {
           </div>`;
 
       case "destinations":
-        const sampleImages = [
-          "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=300&h=200&fit=crop",
-          "https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=300&h=200&fit=crop",
-          "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=300&h=200&fit=crop",
-          "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=300&h=200&fit=crop",
-        ];
+        const destImages = Array.isArray(props.images) && props.images.length > 0
+          ? props.images
+          : [
+              "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=300&h=200&fit=crop",
+              "https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=300&h=200&fit=crop",
+            ];
         return `
           <div class="font-sans text-sm bg-background/95 rounded-lg p-4 shadow-lg backdrop-blur-md min-w-[320px] border border-border">
             <div class="font-bold mb-3 text-primary text-lg">${props.nama}</div>
             
             <div class="grid grid-cols-2 gap-2 mb-3">
-              ${sampleImages
+              ${destImages
                 .slice(0, 4)
                 .map(
-                  (img) => `
+                  (img: string) => `
                 <div class="relative overflow-hidden rounded-md">
                   <img src="${img}" alt="${props.nama}" class="w-full h-20 object-cover hover:scale-105 transition-transform duration-200" />
                 </div>
@@ -544,23 +546,18 @@ class LayerManager {
           </div>`;
 
       case "faskes":
-        // Generate placeholder images for faskes
-        const faskesImages = [
-          "/images/Faskes/5.jpg",
-          "/images/Faskes/6.png",
-          "/images/Faskes/8.jpg",
-          "/images/Faskes/10.png",
-        ];
+        const faskesImages = Array.isArray(props.images) && props.images.length > 0
+          ? props.images
+          : ["/images/Faskes/5.jpg", "/images/Faskes/6.png", "/images/Faskes/8.jpg", "/images/Faskes/10.png"];
         return `
           <div class="font-sans text-sm bg-background/95 rounded-lg p-4 shadow-lg backdrop-blur-md min-w-[320px] border border-border">
             <div class="font-bold mb-3 text-primary text-lg">${props.nama}</div>
             
-            <!-- Image Gallery -->
             <div class="flex gap-2 mb-3 overflow-x-auto pb-2 scrollbar-thin scrollbar-thumb-gray-300 scrollbar-track-gray-100">
               ${faskesImages
                 .slice(0, 4)
                 .map(
-                  (img) => `
+                  (img: string) => `
                 <div class="relative overflow-hidden rounded-md flex-shrink-0">
                   <img src="${img}" alt="${props.nama}" class="w-24 h-16 object-cover hover:scale-105 transition-transform duration-200" />
                 </div>
@@ -1215,12 +1212,14 @@ const Controls = ({
 
 // Main Component
 export default function GeografisPage() {
+  const { props } = usePage<{ auth?: { user?: { role?: string } } }>();
   const mapManager = useMapManager();
   const [selectedStyle, setSelectedStyle] = useState(MAP_STYLES[0]); // Default to Satellite
   const [selectedDataLayer, setSelectedDataLayer] = useState(DATA_LAYERS[0]);
   const [isLoading, setIsLoading] = useState(false);
   const [showWidgets, setShowWidgets] = useState(true); // State to toggle widget visibility
   const layerManagerRef = useRef<LayerManager | null>(null);
+  const canManageGeografis = props.auth?.user?.role && ["admin", "operator"].includes(props.auth.user.role);
 
   // Load data on mount
   useEffect(() => {
@@ -1349,10 +1348,19 @@ export default function GeografisPage() {
     <div className="flex min-h-screen flex-col">
       <Header />
       <div className="flex-1 space-y-4 p-4 md:p-8 pt-6 mx-auto w-full">
-        <div className="flex items-center justify-between">
+        <div className="flex flex-wrap items-center justify-between gap-2">
           <h2 className="text-2xl md:text-3xl font-bold tracking-tight text-primary">
             Satu Peta Kabupaten Lebong
           </h2>
+          {canManageGeografis && (
+              <Link
+                href="/admin/geografis-facilities"
+                className="inline-flex items-center gap-2 rounded-md bg-secondary px-4 py-2 text-sm font-medium text-secondary-foreground hover:bg-secondary/80"
+              >
+                <Settings2 className="size-4" />
+                Kelola Data Geografis
+              </Link>
+            )}
         </div>
         <div className="relative w-full h-[calc(100vh-160px)] rounded-lg border bg-gray-50 dark:bg-gray-900 overflow-hidden">
           <div

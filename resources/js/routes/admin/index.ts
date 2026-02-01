@@ -3,6 +3,7 @@ import categories08bc8d from './categories'
 import indicators14601b from './indicators'
 import valuesCb1d4d from './values'
 import testimonials3b937d from './testimonials'
+import geografisFacilities from './geografis-facilities'
 /**
 * @see \App\Http\Controllers\AdminController::index
 * @see app/Http/Controllers/AdminController.php:15
@@ -414,6 +415,7 @@ const admin = {
     indicators: Object.assign(indicators, indicators14601b),
     values: Object.assign(values, valuesCb1d4d),
     testimonials: Object.assign(testimonials, testimonials3b937d),
+    geografisFacilities: Object.assign(geografisFacilities, geografisFacilities),
 }
 
 export default admin
