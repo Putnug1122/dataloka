@@ -1,7 +1,7 @@
 import { queryParams, type RouteQueryOptions, type RouteDefinition, type RouteFormDefinition, applyUrlDefaults } from './../../../../wayfinder'
 /**
 * @see \App\Http\Controllers\GeografisFacilityController::geojson
-* @see app/Http/Controllers/GeografisFacilityController.php:117
+* @see app/Http/Controllers/GeografisFacilityController.php:139
 * @route '/api/geografis/{layer}'
 */
 export const geojson = (args: { layer: string | number } | [layer: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -16,7 +16,7 @@ geojson.definition = {
 
 /**
 * @see \App\Http\Controllers\GeografisFacilityController::geojson
-* @see app/Http/Controllers/GeografisFacilityController.php:117
+* @see app/Http/Controllers/GeografisFacilityController.php:139
 * @route '/api/geografis/{layer}'
 */
 geojson.url = (args: { layer: string | number } | [layer: string | number ] | string | number, options?: RouteQueryOptions) => {
@@ -43,7 +43,7 @@ geojson.url = (args: { layer: string | number } | [layer: string | number ] | st
 
 /**
 * @see \App\Http\Controllers\GeografisFacilityController::geojson
-* @see app/Http/Controllers/GeografisFacilityController.php:117
+* @see app/Http/Controllers/GeografisFacilityController.php:139
 * @route '/api/geografis/{layer}'
 */
 geojson.get = (args: { layer: string | number } | [layer: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -53,7 +53,7 @@ geojson.get = (args: { layer: string | number } | [layer: string | number ] | st
 
 /**
 * @see \App\Http\Controllers\GeografisFacilityController::geojson
-* @see app/Http/Controllers/GeografisFacilityController.php:117
+* @see app/Http/Controllers/GeografisFacilityController.php:139
 * @route '/api/geografis/{layer}'
 */
 geojson.head = (args: { layer: string | number } | [layer: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -63,7 +63,7 @@ geojson.head = (args: { layer: string | number } | [layer: string | number ] | s
 
 /**
 * @see \App\Http\Controllers\GeografisFacilityController::geojson
-* @see app/Http/Controllers/GeografisFacilityController.php:117
+* @see app/Http/Controllers/GeografisFacilityController.php:139
 * @route '/api/geografis/{layer}'
 */
 const geojsonForm = (args: { layer: string | number } | [layer: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -73,7 +73,7 @@ const geojsonForm = (args: { layer: string | number } | [layer: string | number 
 
 /**
 * @see \App\Http\Controllers\GeografisFacilityController::geojson
-* @see app/Http/Controllers/GeografisFacilityController.php:117
+* @see app/Http/Controllers/GeografisFacilityController.php:139
 * @route '/api/geografis/{layer}'
 */
 geojsonForm.get = (args: { layer: string | number } | [layer: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -83,7 +83,7 @@ geojsonForm.get = (args: { layer: string | number } | [layer: string | number ] 
 
 /**
 * @see \App\Http\Controllers\GeografisFacilityController::geojson
-* @see app/Http/Controllers/GeografisFacilityController.php:117
+* @see app/Http/Controllers/GeografisFacilityController.php:139
 * @route '/api/geografis/{layer}'
 */
 geojsonForm.head = (args: { layer: string | number } | [layer: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -237,7 +237,7 @@ store.form = storeForm
 
 /**
 * @see \App\Http\Controllers\GeografisFacilityController::update
-* @see app/Http/Controllers/GeografisFacilityController.php:75
+* @see app/Http/Controllers/GeografisFacilityController.php:87
 * @route '/admin/geografis-facilities/{id}'
 */
 export const update = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'put'> => ({
@@ -252,7 +252,7 @@ update.definition = {
 
 /**
 * @see \App\Http\Controllers\GeografisFacilityController::update
-* @see app/Http/Controllers/GeografisFacilityController.php:75
+* @see app/Http/Controllers/GeografisFacilityController.php:87
 * @route '/admin/geografis-facilities/{id}'
 */
 update.url = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions) => {
@@ -279,7 +279,7 @@ update.url = (args: { id: string | number } | [id: string | number ] | string | 
 
 /**
 * @see \App\Http\Controllers\GeografisFacilityController::update
-* @see app/Http/Controllers/GeografisFacilityController.php:75
+* @see app/Http/Controllers/GeografisFacilityController.php:87
 * @route '/admin/geografis-facilities/{id}'
 */
 update.put = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'put'> => ({
@@ -289,7 +289,7 @@ update.put = (args: { id: string | number } | [id: string | number ] | string | 
 
 /**
 * @see \App\Http\Controllers\GeografisFacilityController::update
-* @see app/Http/Controllers/GeografisFacilityController.php:75
+* @see app/Http/Controllers/GeografisFacilityController.php:87
 * @route '/admin/geografis-facilities/{id}'
 */
 const updateForm = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -304,7 +304,7 @@ const updateForm = (args: { id: string | number } | [id: string | number ] | str
 
 /**
 * @see \App\Http\Controllers\GeografisFacilityController::update
-* @see app/Http/Controllers/GeografisFacilityController.php:75
+* @see app/Http/Controllers/GeografisFacilityController.php:87
 * @route '/admin/geografis-facilities/{id}'
 */
 updateForm.put = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -321,7 +321,7 @@ update.form = updateForm
 
 /**
 * @see \App\Http\Controllers\GeografisFacilityController::destroy
-* @see app/Http/Controllers/GeografisFacilityController.php:106
+* @see app/Http/Controllers/GeografisFacilityController.php:128
 * @route '/admin/geografis-facilities/{id}'
 */
 export const destroy = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
@@ -336,7 +336,7 @@ destroy.definition = {
 
 /**
 * @see \App\Http\Controllers\GeografisFacilityController::destroy
-* @see app/Http/Controllers/GeografisFacilityController.php:106
+* @see app/Http/Controllers/GeografisFacilityController.php:128
 * @route '/admin/geografis-facilities/{id}'
 */
 destroy.url = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions) => {
@@ -363,7 +363,7 @@ destroy.url = (args: { id: string | number } | [id: string | number ] | string |
 
 /**
 * @see \App\Http\Controllers\GeografisFacilityController::destroy
-* @see app/Http/Controllers/GeografisFacilityController.php:106
+* @see app/Http/Controllers/GeografisFacilityController.php:128
 * @route '/admin/geografis-facilities/{id}'
 */
 destroy.delete = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
@@ -373,7 +373,7 @@ destroy.delete = (args: { id: string | number } | [id: string | number ] | strin
 
 /**
 * @see \App\Http\Controllers\GeografisFacilityController::destroy
-* @see app/Http/Controllers/GeografisFacilityController.php:106
+* @see app/Http/Controllers/GeografisFacilityController.php:128
 * @route '/admin/geografis-facilities/{id}'
 */
 const destroyForm = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -388,7 +388,7 @@ const destroyForm = (args: { id: string | number } | [id: string | number ] | st
 
 /**
 * @see \App\Http\Controllers\GeografisFacilityController::destroy
-* @see app/Http/Controllers/GeografisFacilityController.php:106
+* @see app/Http/Controllers/GeografisFacilityController.php:128
 * @route '/admin/geografis-facilities/{id}'
 */
 destroyForm.delete = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -405,7 +405,7 @@ destroy.form = destroyForm
 
 /**
 * @see \App\Http\Controllers\GeografisFacilityController::downloadTemplate
-* @see app/Http/Controllers/GeografisFacilityController.php:140
+* @see app/Http/Controllers/GeografisFacilityController.php:162
 * @route '/admin/geografis-facilities/template/{layer}'
 */
 export const downloadTemplate = (args: { layer: string | number } | [layer: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -420,7 +420,7 @@ downloadTemplate.definition = {
 
 /**
 * @see \App\Http\Controllers\GeografisFacilityController::downloadTemplate
-* @see app/Http/Controllers/GeografisFacilityController.php:140
+* @see app/Http/Controllers/GeografisFacilityController.php:162
 * @route '/admin/geografis-facilities/template/{layer}'
 */
 downloadTemplate.url = (args: { layer: string | number } | [layer: string | number ] | string | number, options?: RouteQueryOptions) => {
@@ -447,7 +447,7 @@ downloadTemplate.url = (args: { layer: string | number } | [layer: string | numb
 
 /**
 * @see \App\Http\Controllers\GeografisFacilityController::downloadTemplate
-* @see app/Http/Controllers/GeografisFacilityController.php:140
+* @see app/Http/Controllers/GeografisFacilityController.php:162
 * @route '/admin/geografis-facilities/template/{layer}'
 */
 downloadTemplate.get = (args: { layer: string | number } | [layer: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -457,7 +457,7 @@ downloadTemplate.get = (args: { layer: string | number } | [layer: string | numb
 
 /**
 * @see \App\Http\Controllers\GeografisFacilityController::downloadTemplate
-* @see app/Http/Controllers/GeografisFacilityController.php:140
+* @see app/Http/Controllers/GeografisFacilityController.php:162
 * @route '/admin/geografis-facilities/template/{layer}'
 */
 downloadTemplate.head = (args: { layer: string | number } | [layer: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -467,7 +467,7 @@ downloadTemplate.head = (args: { layer: string | number } | [layer: string | num
 
 /**
 * @see \App\Http\Controllers\GeografisFacilityController::downloadTemplate
-* @see app/Http/Controllers/GeografisFacilityController.php:140
+* @see app/Http/Controllers/GeografisFacilityController.php:162
 * @route '/admin/geografis-facilities/template/{layer}'
 */
 const downloadTemplateForm = (args: { layer: string | number } | [layer: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -477,7 +477,7 @@ const downloadTemplateForm = (args: { layer: string | number } | [layer: string 
 
 /**
 * @see \App\Http\Controllers\GeografisFacilityController::downloadTemplate
-* @see app/Http/Controllers/GeografisFacilityController.php:140
+* @see app/Http/Controllers/GeografisFacilityController.php:162
 * @route '/admin/geografis-facilities/template/{layer}'
 */
 downloadTemplateForm.get = (args: { layer: string | number } | [layer: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -487,7 +487,7 @@ downloadTemplateForm.get = (args: { layer: string | number } | [layer: string | 
 
 /**
 * @see \App\Http\Controllers\GeografisFacilityController::downloadTemplate
-* @see app/Http/Controllers/GeografisFacilityController.php:140
+* @see app/Http/Controllers/GeografisFacilityController.php:162
 * @route '/admin/geografis-facilities/template/{layer}'
 */
 downloadTemplateForm.head = (args: { layer: string | number } | [layer: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -504,7 +504,7 @@ downloadTemplate.form = downloadTemplateForm
 
 /**
 * @see \App\Http\Controllers\GeografisFacilityController::importMethod
-* @see app/Http/Controllers/GeografisFacilityController.php:169
+* @see app/Http/Controllers/GeografisFacilityController.php:191
 * @route '/admin/geografis-facilities/import/{layer}'
 */
 export const importMethod = (args: { layer: string | number } | [layer: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -519,7 +519,7 @@ importMethod.definition = {
 
 /**
 * @see \App\Http\Controllers\GeografisFacilityController::importMethod
-* @see app/Http/Controllers/GeografisFacilityController.php:169
+* @see app/Http/Controllers/GeografisFacilityController.php:191
 * @route '/admin/geografis-facilities/import/{layer}'
 */
 importMethod.url = (args: { layer: string | number } | [layer: string | number ] | string | number, options?: RouteQueryOptions) => {
@@ -546,7 +546,7 @@ importMethod.url = (args: { layer: string | number } | [layer: string | number ]
 
 /**
 * @see \App\Http\Controllers\GeografisFacilityController::importMethod
-* @see app/Http/Controllers/GeografisFacilityController.php:169
+* @see app/Http/Controllers/GeografisFacilityController.php:191
 * @route '/admin/geografis-facilities/import/{layer}'
 */
 importMethod.post = (args: { layer: string | number } | [layer: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -556,7 +556,7 @@ importMethod.post = (args: { layer: string | number } | [layer: string | number 
 
 /**
 * @see \App\Http\Controllers\GeografisFacilityController::importMethod
-* @see app/Http/Controllers/GeografisFacilityController.php:169
+* @see app/Http/Controllers/GeografisFacilityController.php:191
 * @route '/admin/geografis-facilities/import/{layer}'
 */
 const importMethodForm = (args: { layer: string | number } | [layer: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -566,7 +566,7 @@ const importMethodForm = (args: { layer: string | number } | [layer: string | nu
 
 /**
 * @see \App\Http\Controllers\GeografisFacilityController::importMethod
-* @see app/Http/Controllers/GeografisFacilityController.php:169
+* @see app/Http/Controllers/GeografisFacilityController.php:191
 * @route '/admin/geografis-facilities/import/{layer}'
 */
 importMethodForm.post = (args: { layer: string | number } | [layer: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({

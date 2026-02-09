@@ -11,6 +11,7 @@ use App\Http\Controllers\IKUController;
 use App\Http\Controllers\GeografisController;
 use App\Http\Controllers\DokumentasiController;
 use App\Http\Controllers\AdminController;
+use App\Http\Controllers\UserManagementController;
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
 
@@ -89,6 +90,13 @@ Route::middleware(['auth', 'verified', 'admin.or.operator'])->prefix('admin')->n
     Route::delete('/geografis-facilities/{id}', [App\Http\Controllers\GeografisFacilityController::class, 'destroy'])->name('geografis-facilities.destroy');
     Route::get('/geografis-facilities/template/{layer}', [App\Http\Controllers\GeografisFacilityController::class, 'downloadTemplate'])->name('geografis-facilities.template');
     Route::post('/geografis-facilities/import/{layer}', [App\Http\Controllers\GeografisFacilityController::class, 'import'])->name('geografis-facilities.import');
+});
+
+// Super admin routes - manage users & organizations
+Route::middleware(['auth', 'verified', 'super_admin'])->prefix('super-admin')->name('super-admin.')->group(function () {
+    Route::get('/users', [UserManagementController::class, 'index'])->name('users.index');
+    Route::get('/users/list', [UserManagementController::class, 'list'])->name('users.list');
+    Route::put('/users/{user}', [UserManagementController::class, 'update'])->name('users.update');
 });
 
 require __DIR__.'/settings.php';

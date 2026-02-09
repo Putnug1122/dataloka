@@ -8,6 +8,7 @@ import GeografisController from './GeografisController'
 import GeografisFacilityController from './GeografisFacilityController'
 import DokumentasiController from './DokumentasiController'
 import AdminController from './AdminController'
+import UserManagementController from './UserManagementController'
 import Settings from './Settings'
 
 const Controllers = {
@@ -21,6 +22,7 @@ const Controllers = {
     GeografisFacilityController: Object.assign(GeografisFacilityController, GeografisFacilityController),
     DokumentasiController: Object.assign(DokumentasiController, DokumentasiController),
     AdminController: Object.assign(AdminController, AdminController),
+    UserManagementController: Object.assign(UserManagementController, UserManagementController),
     Settings: Object.assign(Settings, Settings),
 }
 

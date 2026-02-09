@@ -49,6 +49,16 @@ class GeografisFacilityController extends Controller
 
     public function store(Request $request)
     {
+        // Frontend sends properties as JSON string in multipart requests – decode to array before validation
+        if ($request->has('properties') && is_string($request->properties)) {
+            $decoded = json_decode($request->properties, true);
+            if (json_last_error() === JSON_ERROR_NONE && is_array($decoded)) {
+                $request->merge(['properties' => $decoded]);
+            } else {
+                $request->merge(['properties' => []]);
+            }
+        }
+
         $validated = $request->validate([
             'layer_slug' => 'required|in:schools,faskes,destinations',
             'name' => 'required|string|max:255',
@@ -60,6 +70,8 @@ class GeografisFacilityController extends Controller
 
         $facility = GeografisFacility::create([
             'layer_slug' => $validated['layer_slug'],
+            'organization' => optional(auth()->user())->organization,
+            'created_by' => optional(auth()->user())->id,
             'name' => $validated['name'],
             'lat' => $validated['lat'],
             'lng' => $validated['lng'],
@@ -75,6 +87,16 @@ class GeografisFacilityController extends Controller
     public function update(Request $request, $id)
     {
         $facility = GeografisFacility::findOrFail($id);
+
+        // Decode JSON string properties into array before validation when coming from multipart form-data
+        if ($request->has('properties') && is_string($request->properties)) {
+            $decoded = json_decode($request->properties, true);
+            if (json_last_error() === JSON_ERROR_NONE && is_array($decoded)) {
+                $request->merge(['properties' => $decoded]);
+            } else {
+                $request->merge(['properties' => []]);
+            }
+        }
 
         $validated = $request->validate([
             'name' => 'sometimes|required|string|max:255',
@@ -232,6 +254,8 @@ class GeografisFacilityController extends Controller
             try {
                 GeografisFacility::create([
                     'layer_slug' => $layer,
+                    'organization' => optional(auth()->user())->organization,
+                    'created_by' => optional(auth()->user())->id,
                     'name' => $name,
                     'lat' => $lat,
                     'lng' => $lng,

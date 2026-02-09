@@ -85,6 +85,7 @@ export default function GeografisFacilitiesPage() {
   const [uploading, setUploading] = useState(false);
   const [importFile, setImportFile] = useState<File | null>(null);
   const [importResult, setImportResult] = useState<{ created: number; errors: string[] } | null>(null);
+  const [formErrors, setFormErrors] = useState<Record<string, string>>({});
 
   const fetchData = async () => {
     setLoading(true);
@@ -152,6 +153,23 @@ export default function GeografisFacilitiesPage() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    const errors: Record<string, string> = {};
+    if (!formData.name.trim()) {
+      errors.name = 'Nama wajib diisi';
+    }
+    const latNum = Number(formData.lat);
+    if (!formData.lat.trim() || Number.isNaN(latNum) || latNum < -90 || latNum > 90) {
+      errors.lat = 'Latitude harus antara -90 dan 90';
+    }
+    const lngNum = Number(formData.lng);
+    if (!formData.lng.trim() || Number.isNaN(lngNum) || lngNum < -180 || lngNum > 180) {
+      errors.lng = 'Longitude harus antara -180 dan 180';
+    }
+    if (Object.keys(errors).length > 0) {
+      setFormErrors(errors);
+      return;
+    }
+    setFormErrors({});
     setUploading(true);
     try {
       const body = new FormData();
@@ -172,6 +190,13 @@ export default function GeografisFacilitiesPage() {
         });
         if (!response.ok) {
           const err = await response.json().catch(() => ({}));
+          if (err.errors) {
+            const fe: Record<string, string> = {};
+            Object.entries(err.errors as Record<string, string[]>).forEach(([k, v]) => {
+              if (v && v.length) fe[k] = v[0];
+            });
+            setFormErrors(fe);
+          }
           throw new Error(err.message || 'Failed to update');
         }
       } else {
@@ -184,6 +209,13 @@ export default function GeografisFacilitiesPage() {
         });
         if (!response.ok) {
           const err = await response.json().catch(() => ({}));
+          if (err.errors) {
+            const fe: Record<string, string> = {};
+            Object.entries(err.errors as Record<string, string[]>).forEach(([k, v]) => {
+              if (v && v.length) fe[k] = v[0];
+            });
+            setFormErrors(fe);
+          }
           throw new Error(err.message || 'Failed to create');
         }
       }
@@ -404,7 +436,7 @@ export default function GeografisFacilitiesPage() {
               </DialogHeader>
               <div className="space-y-4 py-4">
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                  <div className="space-y-2">
+              <div className="space-y-2">
                     <Label htmlFor="name">Nama *</Label>
                     <Input
                       id="name"
@@ -412,6 +444,7 @@ export default function GeografisFacilitiesPage() {
                       onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                       required
                     />
+                {formErrors.name && <p className="text-xs text-red-500">{formErrors.name}</p>}
                   </div>
                   <div className="flex gap-2">
                     <div className="space-y-2 flex-1">
@@ -425,6 +458,7 @@ export default function GeografisFacilitiesPage() {
                         placeholder="-3.1879"
                         required
                       />
+                    {formErrors.lat && <p className="text-xs text-red-500">{formErrors.lat}</p>}
                     </div>
                     <div className="space-y-2 flex-1">
                       <Label htmlFor="lng">Longitude *</Label>
@@ -437,6 +471,7 @@ export default function GeografisFacilitiesPage() {
                         placeholder="102.3303"
                         required
                       />
+                    {formErrors.lng && <p className="text-xs text-red-500">{formErrors.lng}</p>}
                     </div>
                   </div>
                 </div>

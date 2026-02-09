@@ -258,6 +258,35 @@ const useMapManager = () => {
       .setLngLat(lngLat)
       .setHTML(html)
       .addTo(map.current!);
+
+    // Attach click handler for images to open a simple fullscreen modal
+    const el = popup.current.getElement();
+    el.querySelectorAll<HTMLImageElement>('.geo-photo').forEach((img) => {
+      img.onclick = () => {
+        const src = img.src;
+        const overlay = document.createElement('div');
+        overlay.style.position = 'fixed';
+        overlay.style.inset = '0';
+        overlay.style.background = 'rgba(0,0,0,0.85)';
+        overlay.style.display = 'flex';
+        overlay.style.alignItems = 'center';
+        overlay.style.justifyContent = 'center';
+        overlay.style.zIndex = '9999';
+        overlay.style.cursor = 'zoom-out';
+
+        const bigImg = document.createElement('img');
+        bigImg.src = src;
+        bigImg.alt = img.alt || '';
+        bigImg.style.maxWidth = '90%';
+        bigImg.style.maxHeight = '90%';
+        bigImg.style.borderRadius = '0.5rem';
+        bigImg.style.boxShadow = '0 10px 40px rgba(0,0,0,0.6)';
+
+        overlay.appendChild(bigImg);
+        overlay.onclick = () => overlay.remove();
+        document.body.appendChild(overlay);
+      };
+    });
   };
 
   const removePopup = () => {
@@ -448,6 +477,7 @@ class LayerManager {
             <div class="mb-1 text-muted-foreground"><strong>Siswa:</strong> ${props.pd} (${props.pd_laki} L, ${props.pd_perempuan} P)</div>
             <div class="mb-1 text-muted-foreground"><strong>Guru:</strong> ${props.ptk} (${props.ptk_laki} L, ${props.ptk_perempuan} P)</div>
             <div class="text-muted-foreground"><strong>Rombel:</strong> ${props.rombel}</div>
+            <div class="mt-2 text-xs text-gray-500"><strong>Organisasi/Sumber:</strong> ${props.organization ?? props.source ?? "BPS"}</div>
             <div class="mt-2 pt-2 border-t border-border text-xs text-gray-500">
               Klik di mana saja pada peta untuk menutup popup ini
             </div>
@@ -470,7 +500,7 @@ class LayerManager {
                 .map(
                   (img: string) => `
                 <div class="relative overflow-hidden rounded-md">
-                  <img src="${img}" alt="${props.nama}" class="w-full h-20 object-cover hover:scale-105 transition-transform duration-200" />
+                  <img src="${img}" alt="${props.nama}" class="geo-photo w-full h-20 object-cover hover:scale-105 transition-transform duration-200 cursor-zoom-in" />
                 </div>
               `
                 )
@@ -539,6 +569,7 @@ class LayerManager {
                 </div>
               </div>
             </div>
+            <div class="mt-3 text-xs text-gray-500"><strong>Organisasi/Sumber:</strong> ${props.organization ?? props.source ?? "BPS"}</div>
             
             <div class="mt-3 pt-2 border-t border-border text-xs text-gray-500">
               Klik di mana saja pada peta untuk menutup popup ini
@@ -559,7 +590,7 @@ class LayerManager {
                 .map(
                   (img: string) => `
                 <div class="relative overflow-hidden rounded-md flex-shrink-0">
-                  <img src="${img}" alt="${props.nama}" class="w-24 h-16 object-cover hover:scale-105 transition-transform duration-200" />
+                  <img src="${img}" alt="${props.nama}" class="geo-photo w-24 h-16 object-cover hover:scale-105 transition-transform duration-200 cursor-zoom-in" />
                 </div>
               `
                 )
@@ -622,6 +653,7 @@ class LayerManager {
                   : ""
               }
             </div>
+            <div class="mt-3 text-xs text-gray-500"><strong>Organisasi/Sumber:</strong> ${props.organization ?? props.source ?? "BPS"}</div>
             
             <div class="mt-3 pt-2 border-t border-border text-xs text-gray-500">
               Klik di mana saja pada peta untuk menutup popup ini

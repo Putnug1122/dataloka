@@ -23,6 +23,7 @@ class User extends Authenticatable
         'email',
         'password',
         'role',
+        'organization',
     ];
 
     /**
@@ -56,7 +57,7 @@ class User extends Authenticatable
      */
     public function isAdmin(): bool
     {
-        return $this->role === 'admin';
+        return in_array($this->role, ['admin', 'super_admin']);
     }
 
     /**
@@ -72,6 +73,14 @@ class User extends Authenticatable
      */
     public function isAdminOrOperator(): bool
     {
-        return in_array($this->role, ['admin', 'operator']);
+        return in_array($this->role, ['admin', 'operator', 'super_admin']);
+    }
+
+    /**
+     * Check if user is a super admin
+     */
+    public function isSuperAdmin(): bool
+    {
+        return $this->role === 'super_admin';
     }
 }
