@@ -27,10 +27,11 @@ class UserManagementController extends Controller
         }
 
         if ($request->filled('role')) {
+            $request->validate(['role' => 'nullable|in:user,operator,admin,super_admin']);
             $query->where('role', $request->role);
         }
 
-        $perPage = $request->get('per_page', 15);
+        $perPage = min(100, max(1, (int) $request->get('per_page', 15)));
 
         return response()->json(
             $query->orderBy('name')->paginate($perPage)

@@ -866,7 +866,7 @@ dokumentasiForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'>
 dokumentasi.form = dokumentasiForm
 
 /**
-* @see routes/web.php:48
+* @see routes/web.php:49
 * @route '/unauthorized'
 */
 export const unauthorized = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -880,7 +880,7 @@ unauthorized.definition = {
 } satisfies RouteDefinition<["get","head"]>
 
 /**
-* @see routes/web.php:48
+* @see routes/web.php:49
 * @route '/unauthorized'
 */
 unauthorized.url = (options?: RouteQueryOptions) => {
@@ -888,7 +888,7 @@ unauthorized.url = (options?: RouteQueryOptions) => {
 }
 
 /**
-* @see routes/web.php:48
+* @see routes/web.php:49
 * @route '/unauthorized'
 */
 unauthorized.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -897,7 +897,7 @@ unauthorized.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 })
 
 /**
-* @see routes/web.php:48
+* @see routes/web.php:49
 * @route '/unauthorized'
 */
 unauthorized.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -906,7 +906,7 @@ unauthorized.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 })
 
 /**
-* @see routes/web.php:48
+* @see routes/web.php:49
 * @route '/unauthorized'
 */
 const unauthorizedForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -915,7 +915,7 @@ const unauthorizedForm = (options?: RouteQueryOptions): RouteFormDefinition<'get
 })
 
 /**
-* @see routes/web.php:48
+* @see routes/web.php:49
 * @route '/unauthorized'
 */
 unauthorizedForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -924,7 +924,7 @@ unauthorizedForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'>
 })
 
 /**
-* @see routes/web.php:48
+* @see routes/web.php:49
 * @route '/unauthorized'
 */
 unauthorizedForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({

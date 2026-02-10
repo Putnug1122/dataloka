@@ -163,7 +163,7 @@ list.form = listForm
 
 /**
 * @see \App\Http\Controllers\UserManagementController::update
-* @see app/Http/Controllers/UserManagementController.php:40
+* @see app/Http/Controllers/UserManagementController.php:41
 * @route '/super-admin/users/{user}'
 */
 export const update = (args: { user: number | { id: number } } | [user: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'put'> => ({
@@ -178,7 +178,7 @@ update.definition = {
 
 /**
 * @see \App\Http\Controllers\UserManagementController::update
-* @see app/Http/Controllers/UserManagementController.php:40
+* @see app/Http/Controllers/UserManagementController.php:41
 * @route '/super-admin/users/{user}'
 */
 update.url = (args: { user: number | { id: number } } | [user: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
@@ -211,7 +211,7 @@ update.url = (args: { user: number | { id: number } } | [user: number | { id: nu
 
 /**
 * @see \App\Http\Controllers\UserManagementController::update
-* @see app/Http/Controllers/UserManagementController.php:40
+* @see app/Http/Controllers/UserManagementController.php:41
 * @route '/super-admin/users/{user}'
 */
 update.put = (args: { user: number | { id: number } } | [user: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'put'> => ({
@@ -221,7 +221,7 @@ update.put = (args: { user: number | { id: number } } | [user: number | { id: nu
 
 /**
 * @see \App\Http\Controllers\UserManagementController::update
-* @see app/Http/Controllers/UserManagementController.php:40
+* @see app/Http/Controllers/UserManagementController.php:41
 * @route '/super-admin/users/{user}'
 */
 const updateForm = (args: { user: number | { id: number } } | [user: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -236,7 +236,7 @@ const updateForm = (args: { user: number | { id: number } } | [user: number | { 
 
 /**
 * @see \App\Http\Controllers\UserManagementController::update
-* @see app/Http/Controllers/UserManagementController.php:40
+* @see app/Http/Controllers/UserManagementController.php:41
 * @route '/super-admin/users/{user}'
 */
 updateForm.put = (args: { user: number | { id: number } } | [user: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({

@@ -37,9 +37,10 @@ Route::get('/iku', [IKUController::class, 'index'])->name('iku');
 // Geografis routes
 Route::get('/geografis', [GeografisController::class, 'index'])->name('geografis');
 
-// Public API: GeoJSON for map (point layers from DB)
+// Public API: GeoJSON for map (point layers from DB) – throttled to prevent DDoS
 Route::get('/api/geografis/{layer}', [App\Http\Controllers\GeografisFacilityController::class, 'geojson'])
-    ->where('layer', 'schools|faskes|destinations');
+    ->where('layer', 'schools|faskes|destinations')
+    ->middleware('throttle:geografis-api');
 
 // Dokumentasi routes
 Route::get('/dokumentasi', [DokumentasiController::class, 'index'])->name('dokumentasi');
@@ -49,8 +50,8 @@ Route::get('/unauthorized', function () {
     return Inertia::render('unauthorized');
 })->name('unauthorized');
 
-// Admin routes - require authentication and admin role
-Route::middleware(['auth', 'verified', 'admin'])->prefix('admin')->name('admin.')->group(function () {
+// Admin routes - require authentication and admin role; throttle to limit abuse
+Route::middleware(['auth', 'verified', 'admin', 'throttle:admin-api'])->prefix('admin')->name('admin.')->group(function () {
     Route::get('/', [AdminController::class, 'index'])->name('index');
     
     // Categories
@@ -82,18 +83,20 @@ Route::middleware(['auth', 'verified', 'admin'])->prefix('admin')->name('admin.'
     Route::get('/indicators-list', [AdminController::class, 'getIndicators'])->name('indicators.list');
 });
 
-// Geografis facilities (admin or operator)
-Route::middleware(['auth', 'verified', 'admin.or.operator'])->prefix('admin')->name('admin.')->group(function () {
+// Geografis facilities (admin or operator) – throttle list/store/update; stricter on import
+Route::middleware(['auth', 'verified', 'admin.or.operator', 'throttle:admin-api'])->prefix('admin')->name('admin.')->group(function () {
     Route::get('/geografis-facilities', [App\Http\Controllers\GeografisFacilityController::class, 'index'])->name('geografis-facilities.index');
     Route::post('/geografis-facilities', [App\Http\Controllers\GeografisFacilityController::class, 'store'])->name('geografis-facilities.store');
     Route::put('/geografis-facilities/{id}', [App\Http\Controllers\GeografisFacilityController::class, 'update'])->name('geografis-facilities.update');
     Route::delete('/geografis-facilities/{id}', [App\Http\Controllers\GeografisFacilityController::class, 'destroy'])->name('geografis-facilities.destroy');
     Route::get('/geografis-facilities/template/{layer}', [App\Http\Controllers\GeografisFacilityController::class, 'downloadTemplate'])->name('geografis-facilities.template');
-    Route::post('/geografis-facilities/import/{layer}', [App\Http\Controllers\GeografisFacilityController::class, 'import'])->name('geografis-facilities.import');
+    Route::post('/geografis-facilities/import/{layer}', [App\Http\Controllers\GeografisFacilityController::class, 'import'])
+        ->name('geografis-facilities.import')
+        ->middleware('throttle:import-upload');
 });
 
 // Super admin routes - manage users & organizations
-Route::middleware(['auth', 'verified', 'super_admin'])->prefix('super-admin')->name('super-admin.')->group(function () {
+Route::middleware(['auth', 'verified', 'super_admin', 'throttle:admin-api'])->prefix('super-admin')->name('super-admin.')->group(function () {
     Route::get('/users', [UserManagementController::class, 'index'])->name('users.index');
     Route::get('/users/list', [UserManagementController::class, 'list'])->name('users.list');
     Route::put('/users/{user}', [UserManagementController::class, 'update'])->name('users.update');

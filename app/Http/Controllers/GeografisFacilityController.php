@@ -23,7 +23,10 @@ class GeografisFacilityController extends Controller
             return Inertia::render('admin/geografis-facilities');
         }
 
-        $request->validate(['layer_slug' => 'required|in:schools,faskes,destinations']);
+        $request->validate([
+            'layer_slug' => 'required|in:schools,faskes,destinations',
+            'search' => 'nullable|string|max:255',
+        ]);
         $layer = $request->layer_slug;
 
         $query = GeografisFacility::with('images')
@@ -41,7 +44,7 @@ class GeografisFacilityController extends Controller
             $query->where('is_active', $request->is_active === 'true');
         }
 
-        $perPage = $request->get('per_page', 15);
+        $perPage = min(100, max(1, (int) $request->get('per_page', 15)));
         $items = $query->paginate($perPage);
 
         return response()->json($items);
@@ -67,6 +70,7 @@ class GeografisFacilityController extends Controller
             'properties' => 'nullable|array',
             'is_active' => 'boolean',
         ]);
+        $this->validateImageUploads($request);
 
         $facility = GeografisFacility::create([
             'layer_slug' => $validated['layer_slug'],
@@ -112,6 +116,7 @@ class GeografisFacilityController extends Controller
         $facility->fill(array_filter($validated, fn ($v) => $v !== null));
         $facility->save();
 
+        $this->validateImageUploads($request);
         if ($request->has('remove_image_ids')) {
             foreach ((array) $request->remove_image_ids as $imgId) {
                 $img = GeografisFacilityImage::where('geografis_facility_id', $facility->id)->find($imgId);
@@ -187,7 +192,7 @@ class GeografisFacilityController extends Controller
         };
     }
 
-    /** Bulk import from CSV (Excel-compatible) */
+    /** Bulk import from CSV (Excel-compatible) – max 10MB, row limit enforced in importFromCsv */
     public function import(Request $request, string $layer)
     {
         $request->validate([
@@ -207,6 +212,10 @@ class GeografisFacilityController extends Controller
         $rows = array_map('str_getcsv', file($path));
         if (empty($rows)) {
             return response()->json(['message' => 'File is empty', 'created' => 0, 'errors' => []], 422);
+        }
+        $maxRows = 5000;
+        if (count($rows) > $maxRows + 1) {
+            $rows = array_slice($rows, 0, $maxRows + 1);
         }
         $headers = array_map('trim', $rows[0]);
         $nameIdx = array_search('name', $headers, true);
@@ -281,14 +290,35 @@ class GeografisFacilityController extends Controller
         return $properties;
     }
 
+    private function validateImageUploads(Request $request): void
+    {
+        if (!$request->hasFile('images')) {
+            return;
+        }
+        $files = $request->file('images');
+        if (!is_array($files)) {
+            $files = [$files];
+        }
+        if (count($files) > 10) {
+            abort(422, 'Maximum 10 images per facility.');
+        }
+        $request->validate([
+            'images.*' => 'image|mimes:jpeg,png,gif,webp|max:5120',
+        ], [
+            'images.*.image' => 'Each file must be an image (jpeg, png, gif, webp).',
+            'images.*.max' => 'Each image must not exceed 5MB.',
+        ]);
+    }
+
     private function handleImageUploads(Request $request, GeografisFacility $facility): void
     {
         if (!$request->hasFile('images')) {
             return;
         }
         $order = $facility->images()->max('sort_order') ?? 0;
+        $allowed = ['image/jpeg', 'image/png', 'image/gif', 'image/webp'];
         foreach ($request->file('images') as $file) {
-            if ($file->isValid()) {
+            if ($file->isValid() && in_array($file->getMimeType(), $allowed, true)) {
                 GeografisFacilityImage::storeUpload($facility, $file, $order++, null);
             }
         }

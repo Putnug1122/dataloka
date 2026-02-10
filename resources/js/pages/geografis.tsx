@@ -41,7 +41,7 @@ interface DataLayer {
   description: string;
   icon: any;
   colorGroups: {
-    [key: string]: { name: string; color: string; count: number };
+    [key: string]: { name: string; color: string; count: number; values?: string[] };
   };
   searchConfig: {
     placeholder: string;
@@ -63,6 +63,18 @@ interface Feature {
     coordinates: [number, number];
   };
   properties: any;
+}
+
+/** Escape user content for safe HTML to prevent XSS in map popups */
+function escapeHtml(s: unknown): string {
+  if (s == null) return "";
+  const t = String(s);
+  return t
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#039;");
 }
 
 // Layer Configurations
@@ -89,14 +101,37 @@ const LAYER_CONFIGS: { [key: string]: DataLayer } = {
     description: "Distribusi Sekolah",
     icon: School,
     colorGroups: {
-      KB: { name: "KB", color: "#FF6B6B", count: 215 },
-      MA: { name: "MA", color: "#4ECDC4", count: 27 },
-      MI: { name: "MI", color: "#45B7D1", count: 77 },
-      MTs: { name: "MTs", color: "#96CEB4", count: 34 },
-      PKBM: { name: "PKBM", color: "#FFEAA7", count: 62 },
-      RA: { name: "RA", color: "#DDA0DD", count: 65 },
-      SD: { name: "SD", color: "#98D8C8", count: 2376 },
-      Others: { name: "Others", color: "#F7DC6F", count: 1854 },
+      // Grouped to reduce legend/noise: colors are by jenjang-category
+      paud: {
+        name: "PAUD / Playgroup / TK",
+        color: "#F97316",
+        count: 0,
+        values: ["KB", "TPA", "SPS", "TK", "RA"],
+      },
+      sd: {
+        name: "Setara SD",
+        color: "#22C55E",
+        count: 0,
+        values: ["SD", "MI"],
+      },
+      smp: {
+        name: "Setara SMP",
+        color: "#3B82F6",
+        count: 0,
+        values: ["SMP", "MTs"],
+      },
+      sma: {
+        name: "Setara SMA/SMK",
+        color: "#8B5CF6",
+        count: 0,
+        values: ["SMA", "MA", "SMK"],
+      },
+      khusus_nonformal: {
+        name: "Khusus & Nonformal",
+        color: "#64748B",
+        count: 0,
+        values: ["SLB", "SKB", "PKBM"],
+      },
     },
     searchConfig: {
       placeholder: "Cari sekolah...",
@@ -455,29 +490,23 @@ class LayerManager {
       case "population":
         return `
           <div class="font-sans text-sm bg-background/95 rounded-lg p-2 shadow-lg backdrop-blur-md border border-border">
-            <div class="font-bold mb-1 text-primary">${
-              props.village || props.name || "Unknown Area"
-            }</div>
-            <div class="text-muted-foreground">Populasi: ${
-              typeof props.population === "number"
-                ? props.population.toLocaleString()
-                : props.population
-            }</div>
+            <div class="font-bold mb-1 text-primary">${escapeHtml(props.village || props.name || "Unknown Area")}</div>
+            <div class="text-muted-foreground">Populasi: ${escapeHtml(typeof props.population === "number" ? props.population.toLocaleString() : props.population)}</div>
           </div>`;
 
       case "schools":
         return `
           <div class="font-sans text-sm bg-background/95 rounded-lg p-3 shadow-lg backdrop-blur-md min-w-[200px] border border-border">
-            <div class="font-bold mb-2 text-primary text-base">${props.nama}</div>
-            <div class="mb-1 text-muted-foreground"><strong>NPSN:</strong> ${props.npsn}</div>
-            <div class="mb-1 text-muted-foreground"><strong>Alamat:</strong> ${props.alamat}</div>
-            <div class="mb-1 text-muted-foreground"><strong>Jenjang:</strong> ${props.jenjang}</div>
-            <div class="mb-1 text-muted-foreground"><strong>Status:</strong> ${props.status}</div>
-            <div class="mb-1 text-muted-foreground"><strong>Akreditasi:</strong> ${props.akreditasi}</div>
-            <div class="mb-1 text-muted-foreground"><strong>Siswa:</strong> ${props.pd} (${props.pd_laki} L, ${props.pd_perempuan} P)</div>
-            <div class="mb-1 text-muted-foreground"><strong>Guru:</strong> ${props.ptk} (${props.ptk_laki} L, ${props.ptk_perempuan} P)</div>
-            <div class="text-muted-foreground"><strong>Rombel:</strong> ${props.rombel}</div>
-            <div class="mt-2 text-xs text-gray-500"><strong>Organisasi/Sumber:</strong> ${props.organization ?? props.source ?? "BPS"}</div>
+            <div class="font-bold mb-2 text-primary text-base">${escapeHtml(props.nama)}</div>
+            <div class="mb-1 text-muted-foreground"><strong>NPSN:</strong> ${escapeHtml(props.npsn)}</div>
+            <div class="mb-1 text-muted-foreground"><strong>Alamat:</strong> ${escapeHtml(props.alamat)}</div>
+            <div class="mb-1 text-muted-foreground"><strong>Jenjang:</strong> ${escapeHtml(props.jenjang)}</div>
+            <div class="mb-1 text-muted-foreground"><strong>Status:</strong> ${escapeHtml(props.status)}</div>
+            <div class="mb-1 text-muted-foreground"><strong>Akreditasi:</strong> ${escapeHtml(props.akreditasi)}</div>
+            <div class="mb-1 text-muted-foreground"><strong>Siswa:</strong> ${escapeHtml(props.pd)} (${escapeHtml(props.pd_laki)} L, ${escapeHtml(props.pd_perempuan)} P)</div>
+            <div class="mb-1 text-muted-foreground"><strong>Guru:</strong> ${escapeHtml(props.ptk)} (${escapeHtml(props.ptk_laki)} L, ${escapeHtml(props.ptk_perempuan)} P)</div>
+            <div class="text-muted-foreground"><strong>Rombel:</strong> ${escapeHtml(props.rombel)}</div>
+            <div class="mt-2 text-xs text-gray-500"><strong>Organisasi/Sumber:</strong> ${escapeHtml(props.organization ?? props.source ?? "BPS")}</div>
             <div class="mt-2 pt-2 border-t border-border text-xs text-gray-500">
               Klik di mana saja pada peta untuk menutup popup ini
             </div>
@@ -492,7 +521,7 @@ class LayerManager {
             ];
         return `
           <div class="font-sans text-sm bg-background/95 rounded-lg p-4 shadow-lg backdrop-blur-md min-w-[320px] border border-border">
-            <div class="font-bold mb-3 text-primary text-lg">${props.nama}</div>
+            <div class="font-bold mb-3 text-primary text-lg">${escapeHtml(props.nama)}</div>
             
             <div class="grid grid-cols-2 gap-2 mb-3">
               ${destImages
@@ -500,7 +529,7 @@ class LayerManager {
                 .map(
                   (img: string) => `
                 <div class="relative overflow-hidden rounded-md">
-                  <img src="${img}" alt="${props.nama}" class="geo-photo w-full h-20 object-cover hover:scale-105 transition-transform duration-200 cursor-zoom-in" />
+                  <img src="${img}" alt="${escapeHtml(props.nama)}" class="geo-photo w-full h-20 object-cover hover:scale-105 transition-transform duration-200 cursor-zoom-in" />
                 </div>
               `
                 )
@@ -515,26 +544,24 @@ class LayerManager {
                 }20; color: ${
           config.colorGroups[props.jenis]?.color || "#6B7280"
         }">
-                  ${props.jenis}
+                  ${escapeHtml(props.jenis)}
                 </span>
               </div>
               <div class="flex items-start gap-2">
                 <span class="font-medium text-muted-foreground min-w-[80px]">Lokasi:</span>
-                <span>${props.desa || props.kelurahan}, ${
-          props.kecamatan
-        }</span>
+                <span>${escapeHtml(props.desa || props.kelurahan)}${escapeHtml(props.kecamatan) ? ", " + escapeHtml(props.kecamatan) : ""}</span>
               </div>
               <div class="flex items-start gap-2">
                 <span class="font-medium text-muted-foreground min-w-[80px]">Jarak:</span>
-                <span>${props.jarak_ibukota}</span>
+                <span>${escapeHtml(props.jarak_ibukota)}</span>
               </div>
               <div class="flex items-start gap-2">
                 <span class="font-medium text-muted-foreground min-w-[80px]">Transportasi:</span>
-                <span>${props.transportasi}</span>
+                <span>${escapeHtml(props.transportasi)}</span>
               </div>
               <div class="mt-3">
                 <span class="font-medium text-muted-foreground">Deskripsi:</span>
-                <p class="text-xs mt-1 leading-relaxed">${props.deskripsi}</p>
+                <p class="text-xs mt-1 leading-relaxed">${escapeHtml(props.deskripsi)}</p>
               </div>
               <div class="mt-3">
                 <span class="font-medium text-muted-foreground">Fasilitas:</span>
@@ -543,15 +570,13 @@ class LayerManager {
                     ?.slice(0, 3)
                     .map(
                       (facility: string) => `
-                    <span class="px-2 py-1 bg-accent text-accent-foreground rounded text-xs">${facility}</span>
+                    <span class="px-2 py-1 bg-accent text-accent-foreground rounded text-xs">${escapeHtml(facility)}</span>
                   `
                     )
                     .join("")}
                   ${
                     props.fasilitas?.length > 3
-                      ? `<span class="px-2 py-1 bg-muted text-muted-foreground rounded text-xs">+${
-                          props.fasilitas.length - 3
-                        } lainnya</span>`
+                      ? `<span class="px-2 py-1 bg-muted text-muted-foreground rounded text-xs">+${escapeHtml(String(props.fasilitas.length - 3))} lainnya</span>`
                       : ""
                   }
                 </div>
@@ -562,14 +587,14 @@ class LayerManager {
                   ${props.kegiatan
                     ?.map(
                       (activity: string) => `
-                    <span class="px-2 py-1 bg-primary/10 text-primary rounded text-xs">${activity}</span>
+                    <span class="px-2 py-1 bg-primary/10 text-primary rounded text-xs">${escapeHtml(activity)}</span>
                   `
                     )
                     .join("")}
                 </div>
               </div>
             </div>
-            <div class="mt-3 text-xs text-gray-500"><strong>Organisasi/Sumber:</strong> ${props.organization ?? props.source ?? "BPS"}</div>
+            <div class="mt-3 text-xs text-gray-500"><strong>Organisasi/Sumber:</strong> ${escapeHtml(props.organization ?? props.source ?? "BPS")}</div>
             
             <div class="mt-3 pt-2 border-t border-border text-xs text-gray-500">
               Klik di mana saja pada peta untuk menutup popup ini
@@ -582,7 +607,7 @@ class LayerManager {
           : ["/images/Faskes/5.jpg", "/images/Faskes/6.png", "/images/Faskes/8.jpg", "/images/Faskes/10.png"];
         return `
           <div class="font-sans text-sm bg-background/95 rounded-lg p-4 shadow-lg backdrop-blur-md min-w-[320px] border border-border">
-            <div class="font-bold mb-3 text-primary text-lg">${props.nama}</div>
+            <div class="font-bold mb-3 text-primary text-lg">${escapeHtml(props.nama)}</div>
             
             <div class="flex gap-2 mb-3 overflow-x-auto pb-2 scrollbar-thin scrollbar-thumb-gray-300 scrollbar-track-gray-100">
               ${faskesImages
@@ -590,7 +615,7 @@ class LayerManager {
                 .map(
                   (img: string) => `
                 <div class="relative overflow-hidden rounded-md flex-shrink-0">
-                  <img src="${img}" alt="${props.nama}" class="geo-photo w-24 h-16 object-cover hover:scale-105 transition-transform duration-200 cursor-zoom-in" />
+                  <img src="${img}" alt="${escapeHtml(props.nama)}" class="geo-photo w-24 h-16 object-cover hover:scale-105 transition-transform duration-200 cursor-zoom-in" />
                 </div>
               `
                 )
@@ -605,19 +630,19 @@ class LayerManager {
                 }20; color: ${
           config.colorGroups[props.tipe]?.color || "#6B7280"
         }">
-                  ${props.tipe}
+                  ${escapeHtml(props.tipe)}
                 </span>
               </div>
               <div class="flex items-start gap-2">
                 <span class="font-medium text-muted-foreground min-w-[80px]">Alamat:</span>
-                <span>${props.alamat}</span>
+                <span>${escapeHtml(props.alamat)}</span>
               </div>
               ${
                 props.kelas
                   ? `
                 <div class="flex items-start gap-2">
                   <span class="font-medium text-muted-foreground min-w-[80px]">Kelas:</span>
-                  <span>${props.kelas}</span>
+                  <span>${escapeHtml(props.kelas)}</span>
                 </div>
               `
                   : ""
@@ -627,7 +652,7 @@ class LayerManager {
                   ? `
                 <div class="flex items-start gap-2">
                   <span class="font-medium text-muted-foreground min-w-[80px]">Staf:</span>
-                  <span>${props.staf} orang</span>
+                  <span>${escapeHtml(props.staf)} orang</span>
                 </div>
               `
                   : ""
@@ -637,7 +662,7 @@ class LayerManager {
                   ? `
                 <div class="flex items-start gap-2">
                   <span class="font-medium text-muted-foreground min-w-[80px]">Tempat Tidur:</span>
-                  <span>${props.tempat_tidur}</span>
+                  <span>${escapeHtml(props.tempat_tidur)}</span>
                 </div>
               `
                   : ""
@@ -647,13 +672,13 @@ class LayerManager {
                   ? `
                 <div class="flex items-start gap-2">
                   <span class="font-medium text-muted-foreground min-w-[80px]">Akreditasi:</span>
-                  <span class="px-2 py-1 bg-green-100 text-green-800 rounded text-xs font-medium">${props.akreditasi}</span>
+                  <span class="px-2 py-1 bg-green-100 text-green-800 rounded text-xs font-medium">${escapeHtml(props.akreditasi)}</span>
                 </div>
               `
                   : ""
               }
             </div>
-            <div class="mt-3 text-xs text-gray-500"><strong>Organisasi/Sumber:</strong> ${props.organization ?? props.source ?? "BPS"}</div>
+            <div class="mt-3 text-xs text-gray-500"><strong>Organisasi/Sumber:</strong> ${escapeHtml(props.organization ?? props.source ?? "BPS")}</div>
             
             <div class="mt-3 pt-2 border-t border-border text-xs text-gray-500">
               Klik di mana saja pada peta untuk menutup popup ini
@@ -663,9 +688,7 @@ class LayerManager {
       default:
         return `
           <div class="font-sans text-sm bg-background/95 rounded-lg p-2 shadow-lg backdrop-blur-md border border-border">
-            <div class="font-bold mb-1 text-primary">${
-              props.nama || props.name || "Unknown"
-            }</div>
+            <div class="font-bold mb-1 text-primary">${escapeHtml(props.nama || props.name || "Unknown")}</div>
             <div class="text-muted-foreground">No additional information available</div>
           </div>`;
     }
@@ -795,6 +818,14 @@ class LayerManager {
       },
     });
 
+    // Click to focus/zoom + keep popup open
+    this.map.on("click", `${layerId}-points`, (e: any) => {
+      if (e.features && e.features.length > 0) {
+        const feature = e.features[0];
+        this.highlightFeature(feature, layerId);
+      }
+    });
+
     this.map.on(
       "mousemove",
       `${layerId}-points`,
@@ -811,20 +842,25 @@ class LayerManager {
     const config = LAYER_CONFIGS[layerId];
     if (!config || !config.colorGroups) return "#6B7280";
 
-    const colorGroups = Object.entries(config.colorGroups).map(
-      ([key, group]) => [key, group.color]
-    );
     const expression: any[] = ["case"];
-    colorGroups.forEach(([key, color]) => {
-      const fieldName =
-        layerId === "schools"
-          ? "jenjang"
-          : layerId === "destinations"
-          ? "jenis"
-          : layerId === "faskes"
-          ? "tipe"
-          : "type";
-      expression.push(["==", ["get", fieldName], key], color);
+    const fieldName =
+      layerId === "schools"
+        ? "jenjang"
+        : layerId === "destinations"
+        ? "jenis"
+        : layerId === "faskes"
+        ? "tipe"
+        : "type";
+
+    Object.entries(config.colorGroups).forEach(([key, group]) => {
+      if (Array.isArray(group.values) && group.values.length > 0) {
+        expression.push(
+          ["in", ["get", fieldName], ["literal", group.values]],
+          group.color
+        );
+      } else {
+        expression.push(["==", ["get", fieldName], key], group.color);
+      }
     });
     expression.push("#6B7280"); // default color
     return expression;
@@ -1287,9 +1323,15 @@ export default function GeografisPage() {
         }
       });
 
-      // Add click handler to clear highlights
-      mapManager.map.current.on("click", () => {
-        layerManager.clearHighlight();
+      // Click empty map to clear highlight; clicking a point focuses it
+      mapManager.map.current.on("click", (e) => {
+        const pointLayers = ["schools-points", "destinations-points", "faskes-points"];
+        const hit = mapManager.map.current?.queryRenderedFeatures(e.point, {
+          layers: pointLayers.filter((l) => mapManager.map.current?.getLayer(l)),
+        });
+        if (!hit || hit.length === 0) {
+          layerManager.clearHighlight();
+        }
       });
 
       mapManager.map.current.on("error", (e) => {

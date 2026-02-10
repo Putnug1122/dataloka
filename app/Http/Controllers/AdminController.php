@@ -36,8 +36,8 @@ class AdminController extends Controller
             $query->where('is_active', $request->is_active === 'true');
         }
 
-        // Pagination
-        $perPage = $request->get('per_page', 15);
+        // Pagination (cap to prevent DoS)
+        $perPage = min(100, max(1, (int) $request->get('per_page', 15)));
         $categories = $query->orderBy('display_order')->orderBy('name')->paginate($perPage);
 
         return response()->json($categories);
@@ -119,8 +119,8 @@ class AdminController extends Controller
             $query->where('is_active', $request->is_active === 'true');
         }
 
-        // Pagination
-        $perPage = $request->get('per_page', 15);
+        // Pagination (cap to prevent DoS)
+        $perPage = min(100, max(1, (int) $request->get('per_page', 15)));
         $indicators = $query->orderBy('display_order')->orderBy('name')->paginate($perPage);
 
         return response()->json($indicators);
@@ -220,8 +220,8 @@ class AdminController extends Controller
             $query->where('year', $request->year);
         }
 
-        // Pagination
-        $perPage = $request->get('per_page', 15);
+        // Pagination (cap to prevent DoS)
+        $perPage = min(100, max(1, (int) $request->get('per_page', 15)));
         $values = $query->orderBy('year', 'desc')->orderBy('created_at', 'desc')->paginate($perPage);
 
         return response()->json($values);
@@ -301,8 +301,8 @@ class AdminController extends Controller
             $query->where('is_active', $request->is_active === 'true');
         }
 
-        // Pagination
-        $perPage = $request->get('per_page', 15);
+        // Pagination (cap to prevent DoS)
+        $perPage = min(100, max(1, (int) $request->get('per_page', 15)));
         $testimonials = $query->orderBy('created_at', 'desc')->paginate($perPage);
 
         return response()->json($testimonials);
