@@ -99,7 +99,9 @@ Route::middleware(['auth', 'verified', 'admin.or.operator', 'throttle:admin-api'
 Route::middleware(['auth', 'verified', 'super_admin', 'throttle:admin-api'])->prefix('super-admin')->name('super-admin.')->group(function () {
     Route::get('/users', [UserManagementController::class, 'index'])->name('users.index');
     Route::get('/users/list', [UserManagementController::class, 'list'])->name('users.list');
+    Route::post('/users', [UserManagementController::class, 'store'])->name('users.store');
     Route::put('/users/{user}', [UserManagementController::class, 'update'])->name('users.update');
+    Route::delete('/users/{user}', [UserManagementController::class, 'destroy'])->name('users.destroy');
 });
 
 require __DIR__.'/settings.php';

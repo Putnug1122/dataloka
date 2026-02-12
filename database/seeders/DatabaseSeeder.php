@@ -35,5 +35,28 @@ class DatabaseSeeder extends Seeder
                 'role' => 'admin',
             ]
         );
+
+        // Create operator users (BPS & Bappeda)
+        User::firstOrCreate(
+            ['email' => 'operator-bps@example.com'],
+            [
+                'name' => 'Operator BPS',
+                'password' => 'password',
+                'email_verified_at' => now(),
+                'role' => 'operator',
+                'organization' => 'BPS',
+            ]
+        );
+
+        User::firstOrCreate(
+            ['email' => 'operator-bappeda@example.com'],
+            [
+                'name' => 'Operator Bappeda',
+                'password' => 'password',
+                'email_verified_at' => now(),
+                'role' => 'operator',
+                'organization' => 'Bappeda',
+            ]
+        );
     }
 }

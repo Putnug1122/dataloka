@@ -1,7 +1,7 @@
 import { queryParams, type RouteQueryOptions, type RouteDefinition, type RouteFormDefinition, applyUrlDefaults } from './../../../../wayfinder'
 /**
 * @see \App\Http\Controllers\UserManagementController::index
-* @see app/Http/Controllers/UserManagementController.php:11
+* @see app/Http/Controllers/UserManagementController.php:13
 * @route '/super-admin/users'
 */
 export const index = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -16,7 +16,7 @@ index.definition = {
 
 /**
 * @see \App\Http\Controllers\UserManagementController::index
-* @see app/Http/Controllers/UserManagementController.php:11
+* @see app/Http/Controllers/UserManagementController.php:13
 * @route '/super-admin/users'
 */
 index.url = (options?: RouteQueryOptions) => {
@@ -25,7 +25,7 @@ index.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\UserManagementController::index
-* @see app/Http/Controllers/UserManagementController.php:11
+* @see app/Http/Controllers/UserManagementController.php:13
 * @route '/super-admin/users'
 */
 index.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -35,7 +35,7 @@ index.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 
 /**
 * @see \App\Http\Controllers\UserManagementController::index
-* @see app/Http/Controllers/UserManagementController.php:11
+* @see app/Http/Controllers/UserManagementController.php:13
 * @route '/super-admin/users'
 */
 index.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -45,7 +45,7 @@ index.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
 /**
 * @see \App\Http\Controllers\UserManagementController::index
-* @see app/Http/Controllers/UserManagementController.php:11
+* @see app/Http/Controllers/UserManagementController.php:13
 * @route '/super-admin/users'
 */
 const indexForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -55,7 +55,7 @@ const indexForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => (
 
 /**
 * @see \App\Http\Controllers\UserManagementController::index
-* @see app/Http/Controllers/UserManagementController.php:11
+* @see app/Http/Controllers/UserManagementController.php:13
 * @route '/super-admin/users'
 */
 indexForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -65,7 +65,7 @@ indexForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
 
 /**
 * @see \App\Http\Controllers\UserManagementController::index
-* @see app/Http/Controllers/UserManagementController.php:11
+* @see app/Http/Controllers/UserManagementController.php:13
 * @route '/super-admin/users'
 */
 indexForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -82,7 +82,7 @@ index.form = indexForm
 
 /**
 * @see \App\Http\Controllers\UserManagementController::list
-* @see app/Http/Controllers/UserManagementController.php:16
+* @see app/Http/Controllers/UserManagementController.php:18
 * @route '/super-admin/users/list'
 */
 export const list = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -97,7 +97,7 @@ list.definition = {
 
 /**
 * @see \App\Http\Controllers\UserManagementController::list
-* @see app/Http/Controllers/UserManagementController.php:16
+* @see app/Http/Controllers/UserManagementController.php:18
 * @route '/super-admin/users/list'
 */
 list.url = (options?: RouteQueryOptions) => {
@@ -106,7 +106,7 @@ list.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\UserManagementController::list
-* @see app/Http/Controllers/UserManagementController.php:16
+* @see app/Http/Controllers/UserManagementController.php:18
 * @route '/super-admin/users/list'
 */
 list.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -116,7 +116,7 @@ list.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 
 /**
 * @see \App\Http\Controllers\UserManagementController::list
-* @see app/Http/Controllers/UserManagementController.php:16
+* @see app/Http/Controllers/UserManagementController.php:18
 * @route '/super-admin/users/list'
 */
 list.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -126,7 +126,7 @@ list.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
 /**
 * @see \App\Http\Controllers\UserManagementController::list
-* @see app/Http/Controllers/UserManagementController.php:16
+* @see app/Http/Controllers/UserManagementController.php:18
 * @route '/super-admin/users/list'
 */
 const listForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -136,7 +136,7 @@ const listForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
 
 /**
 * @see \App\Http\Controllers\UserManagementController::list
-* @see app/Http/Controllers/UserManagementController.php:16
+* @see app/Http/Controllers/UserManagementController.php:18
 * @route '/super-admin/users/list'
 */
 listForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -146,7 +146,7 @@ listForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
 
 /**
 * @see \App\Http\Controllers\UserManagementController::list
-* @see app/Http/Controllers/UserManagementController.php:16
+* @see app/Http/Controllers/UserManagementController.php:18
 * @route '/super-admin/users/list'
 */
 listForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -163,7 +163,7 @@ list.form = listForm
 
 /**
 * @see \App\Http\Controllers\UserManagementController::update
-* @see app/Http/Controllers/UserManagementController.php:41
+* @see app/Http/Controllers/UserManagementController.php:65
 * @route '/super-admin/users/{user}'
 */
 export const update = (args: { user: number | { id: number } } | [user: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'put'> => ({
@@ -178,7 +178,7 @@ update.definition = {
 
 /**
 * @see \App\Http\Controllers\UserManagementController::update
-* @see app/Http/Controllers/UserManagementController.php:41
+* @see app/Http/Controllers/UserManagementController.php:65
 * @route '/super-admin/users/{user}'
 */
 update.url = (args: { user: number | { id: number } } | [user: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
@@ -211,7 +211,7 @@ update.url = (args: { user: number | { id: number } } | [user: number | { id: nu
 
 /**
 * @see \App\Http\Controllers\UserManagementController::update
-* @see app/Http/Controllers/UserManagementController.php:41
+* @see app/Http/Controllers/UserManagementController.php:65
 * @route '/super-admin/users/{user}'
 */
 update.put = (args: { user: number | { id: number } } | [user: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'put'> => ({
@@ -221,7 +221,7 @@ update.put = (args: { user: number | { id: number } } | [user: number | { id: nu
 
 /**
 * @see \App\Http\Controllers\UserManagementController::update
-* @see app/Http/Controllers/UserManagementController.php:41
+* @see app/Http/Controllers/UserManagementController.php:65
 * @route '/super-admin/users/{user}'
 */
 const updateForm = (args: { user: number | { id: number } } | [user: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -236,7 +236,7 @@ const updateForm = (args: { user: number | { id: number } } | [user: number | { 
 
 /**
 * @see \App\Http\Controllers\UserManagementController::update
-* @see app/Http/Controllers/UserManagementController.php:41
+* @see app/Http/Controllers/UserManagementController.php:65
 * @route '/super-admin/users/{user}'
 */
 updateForm.put = (args: { user: number | { id: number } } | [user: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({

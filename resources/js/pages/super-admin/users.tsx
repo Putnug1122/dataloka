@@ -20,7 +20,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
-import { Pencil } from 'lucide-react';
+import { Pencil, Plus, Trash2 } from 'lucide-react';
 
 interface User {
   id: number;
@@ -46,10 +46,27 @@ export default function SuperAdminUsersPage() {
   const [totalItems, setTotalItems] = useState(0);
   const [itemsPerPage, setItemsPerPage] = useState(15);
 
-  const [dialogOpen, setDialogOpen] = useState(false);
+  // Edit dialog state
+  const [editDialogOpen, setEditDialogOpen] = useState(false);
   const [editingUser, setEditingUser] = useState<User | null>(null);
   const [formRole, setFormRole] = useState<User['role']>('user');
   const [formOrg, setFormOrg] = useState('');
+
+  // Add user dialog state
+  const [addDialogOpen, setAddDialogOpen] = useState(false);
+  const [addName, setAddName] = useState('');
+  const [addEmail, setAddEmail] = useState('');
+  const [addPassword, setAddPassword] = useState('');
+  const [addPasswordConfirmation, setAddPasswordConfirmation] = useState('');
+  const [addRole, setAddRole] = useState<User['role']>('user');
+  const [addOrg, setAddOrg] = useState('');
+  const [addErrors, setAddErrors] = useState<Record<string, string[]>>({});
+  const [addSubmitting, setAddSubmitting] = useState(false);
+
+  // Delete dialog state
+  const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
+  const [deletingUser, setDeletingUser] = useState<User | null>(null);
+  const [deleteSubmitting, setDeleteSubmitting] = useState(false);
 
   const fetchData = async () => {
     setLoading(true);
@@ -78,11 +95,12 @@ export default function SuperAdminUsersPage() {
     fetchData();
   }, [currentPage, itemsPerPage, search, roleFilter]);
 
+  // --- Edit ---
   const openEdit = (user: User) => {
     setEditingUser(user);
     setFormRole(user.role);
     setFormOrg(user.organization ?? '');
-    setDialogOpen(true);
+    setEditDialogOpen(true);
   };
 
   const handleSave = async (e: React.FormEvent) => {
@@ -103,12 +121,103 @@ export default function SuperAdminUsersPage() {
         alert(err.message || 'Failed to update user');
         return;
       }
-      setDialogOpen(false);
+      setEditDialogOpen(false);
       setEditingUser(null);
       fetchData();
     } catch (e) {
       console.error('Error updating user', e);
       alert('Failed to update user');
+    }
+  };
+
+  // --- Add User ---
+  const resetAddForm = () => {
+    setAddName('');
+    setAddEmail('');
+    setAddPassword('');
+    setAddPasswordConfirmation('');
+    setAddRole('user');
+    setAddOrg('');
+    setAddErrors({});
+    setAddSubmitting(false);
+  };
+
+  const openAdd = () => {
+    resetAddForm();
+    setAddDialogOpen(true);
+  };
+
+  const handleAdd = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setAddErrors({});
+    setAddSubmitting(true);
+    try {
+      const res = await fetch('/super-admin/users', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+          'X-CSRF-TOKEN': getCsrfToken(),
+        },
+        body: JSON.stringify({
+          name: addName,
+          email: addEmail,
+          password: addPassword,
+          password_confirmation: addPasswordConfirmation,
+          role: addRole,
+          organization: addOrg || null,
+        }),
+      });
+      if (!res.ok) {
+        const err = await res.json().catch(() => ({}));
+        if (err.errors) {
+          setAddErrors(err.errors);
+        } else {
+          alert(err.message || 'Failed to create user');
+        }
+        return;
+      }
+      setAddDialogOpen(false);
+      resetAddForm();
+      fetchData();
+    } catch (e) {
+      console.error('Error creating user', e);
+      alert('Failed to create user');
+    } finally {
+      setAddSubmitting(false);
+    }
+  };
+
+  // --- Delete ---
+  const openDelete = (user: User) => {
+    setDeletingUser(user);
+    setDeleteDialogOpen(true);
+  };
+
+  const handleDelete = async () => {
+    if (!deletingUser) return;
+    setDeleteSubmitting(true);
+    try {
+      const res = await fetch(`/super-admin/users/${deletingUser.id}`, {
+        method: 'DELETE',
+        headers: {
+          Accept: 'application/json',
+          'X-CSRF-TOKEN': getCsrfToken(),
+        },
+      });
+      if (!res.ok) {
+        const err = await res.json().catch(() => ({}));
+        alert(err.message || 'Failed to delete user');
+        return;
+      }
+      setDeleteDialogOpen(false);
+      setDeletingUser(null);
+      fetchData();
+    } catch (e) {
+      console.error('Error deleting user', e);
+      alert('Failed to delete user');
+    } finally {
+      setDeleteSubmitting(false);
     }
   };
 
@@ -135,9 +244,13 @@ export default function SuperAdminUsersPage() {
           <div>
             <h1 className="text-3xl font-bold">User Management</h1>
             <p className="text-muted-foreground">
-              Super admin can manage roles and organizations for all users.
+              Manage users, roles, and organizations.
             </p>
           </div>
+          <Button onClick={openAdd}>
+            <Plus className="mr-2 size-4" />
+            Add User
+          </Button>
         </div>
 
         <DataTable
@@ -171,20 +284,26 @@ export default function SuperAdminUsersPage() {
             },
           ]}
           actions={(row: User) => (
-            <Button variant="ghost" size="icon" onClick={() => openEdit(row)} title="Edit user">
-              <Pencil className="size-4" />
-            </Button>
+            <div className="flex items-center gap-1">
+              <Button variant="ghost" size="icon" onClick={() => openEdit(row)} title="Edit user">
+                <Pencil className="size-4" />
+              </Button>
+              <Button variant="ghost" size="icon" onClick={() => openDelete(row)} title="Delete user" className="text-destructive hover:text-destructive">
+                <Trash2 className="size-4" />
+              </Button>
+            </div>
           )}
           emptyMessage="No users found"
         />
 
-        <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
+        {/* Edit User Dialog */}
+        <Dialog open={editDialogOpen} onOpenChange={setEditDialogOpen}>
           <DialogContent>
             <form onSubmit={handleSave}>
               <DialogHeader>
                 <DialogTitle>Edit User</DialogTitle>
                 <DialogDescription>
-                  Update the user&apos;s role and organization. Only super admins can access this page.
+                  Update the user&apos;s role and organization.
                 </DialogDescription>
               </DialogHeader>
               <div className="space-y-4 py-4">
@@ -197,9 +316,9 @@ export default function SuperAdminUsersPage() {
                   <p className="text-sm text-muted-foreground">{editingUser?.email}</p>
                 </div>
                 <div className="space-y-2">
-                  <Label htmlFor="role">Role</Label>
+                  <Label htmlFor="edit-role">Role</Label>
                   <Select value={formRole} onValueChange={(v) => setFormRole(v as User['role'])}>
-                    <SelectTrigger id="role">
+                    <SelectTrigger id="edit-role">
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent>
@@ -211,9 +330,9 @@ export default function SuperAdminUsersPage() {
                   </Select>
                 </div>
                 <div className="space-y-2">
-                  <Label htmlFor="org">Organization</Label>
+                  <Label htmlFor="edit-org">Organization</Label>
                   <Input
-                    id="org"
+                    id="edit-org"
                     value={formOrg}
                     onChange={(e) => setFormOrg(e.target.value)}
                     placeholder="e.g. BPS, Bappeda"
@@ -221,7 +340,7 @@ export default function SuperAdminUsersPage() {
                 </div>
               </div>
               <DialogFooter>
-                <Button type="button" variant="outline" onClick={() => setDialogOpen(false)}>
+                <Button type="button" variant="outline" onClick={() => setEditDialogOpen(false)}>
                   Cancel
                 </Button>
                 <Button type="submit">Save</Button>
@@ -229,8 +348,133 @@ export default function SuperAdminUsersPage() {
             </form>
           </DialogContent>
         </Dialog>
+
+        {/* Add User Dialog */}
+        <Dialog open={addDialogOpen} onOpenChange={setAddDialogOpen}>
+          <DialogContent>
+            <form onSubmit={handleAdd}>
+              <DialogHeader>
+                <DialogTitle>Add User</DialogTitle>
+                <DialogDescription>
+                  Create a new user account. The user will be marked as verified immediately.
+                </DialogDescription>
+              </DialogHeader>
+              <div className="space-y-4 py-4">
+                <div className="space-y-2">
+                  <Label htmlFor="add-name">Name</Label>
+                  <Input
+                    id="add-name"
+                    value={addName}
+                    onChange={(e) => setAddName(e.target.value)}
+                    placeholder="Full name"
+                    required
+                  />
+                  {addErrors.name && (
+                    <p className="text-sm text-destructive">{addErrors.name[0]}</p>
+                  )}
+                </div>
+                <div className="space-y-2">
+                  <Label htmlFor="add-email">Email</Label>
+                  <Input
+                    id="add-email"
+                    type="email"
+                    value={addEmail}
+                    onChange={(e) => setAddEmail(e.target.value)}
+                    placeholder="email@example.com"
+                    required
+                  />
+                  {addErrors.email && (
+                    <p className="text-sm text-destructive">{addErrors.email[0]}</p>
+                  )}
+                </div>
+                <div className="space-y-2">
+                  <Label htmlFor="add-password">Password</Label>
+                  <Input
+                    id="add-password"
+                    type="password"
+                    value={addPassword}
+                    onChange={(e) => setAddPassword(e.target.value)}
+                    placeholder="Password"
+                    required
+                  />
+                  {addErrors.password && (
+                    <p className="text-sm text-destructive">{addErrors.password[0]}</p>
+                  )}
+                </div>
+                <div className="space-y-2">
+                  <Label htmlFor="add-password-confirmation">Confirm Password</Label>
+                  <Input
+                    id="add-password-confirmation"
+                    type="password"
+                    value={addPasswordConfirmation}
+                    onChange={(e) => setAddPasswordConfirmation(e.target.value)}
+                    placeholder="Confirm password"
+                    required
+                  />
+                </div>
+                <div className="space-y-2">
+                  <Label htmlFor="add-role">Role</Label>
+                  <Select value={addRole} onValueChange={(v) => setAddRole(v as User['role'])}>
+                    <SelectTrigger id="add-role">
+                      <SelectValue />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="user">User</SelectItem>
+                      <SelectItem value="operator">Operator</SelectItem>
+                      <SelectItem value="admin">Admin</SelectItem>
+                      <SelectItem value="super_admin">Super Admin</SelectItem>
+                    </SelectContent>
+                  </Select>
+                  {addErrors.role && (
+                    <p className="text-sm text-destructive">{addErrors.role[0]}</p>
+                  )}
+                </div>
+                <div className="space-y-2">
+                  <Label htmlFor="add-org">Organization</Label>
+                  <Input
+                    id="add-org"
+                    value={addOrg}
+                    onChange={(e) => setAddOrg(e.target.value)}
+                    placeholder="e.g. BPS, Bappeda (optional)"
+                  />
+                </div>
+              </div>
+              <DialogFooter>
+                <Button type="button" variant="outline" onClick={() => setAddDialogOpen(false)}>
+                  Cancel
+                </Button>
+                <Button type="submit" disabled={addSubmitting}>
+                  {addSubmitting ? 'Creating...' : 'Create User'}
+                </Button>
+              </DialogFooter>
+            </form>
+          </DialogContent>
+        </Dialog>
+
+        {/* Delete Confirmation Dialog */}
+        <Dialog open={deleteDialogOpen} onOpenChange={setDeleteDialogOpen}>
+          <DialogContent>
+            <DialogHeader>
+              <DialogTitle>Delete User</DialogTitle>
+              <DialogDescription>
+                Are you sure you want to delete <strong>{deletingUser?.name}</strong> ({deletingUser?.email})? This action cannot be undone.
+              </DialogDescription>
+            </DialogHeader>
+            <DialogFooter>
+              <Button type="button" variant="outline" onClick={() => setDeleteDialogOpen(false)}>
+                Cancel
+              </Button>
+              <Button
+                variant="destructive"
+                onClick={handleDelete}
+                disabled={deleteSubmitting}
+              >
+                {deleteSubmitting ? 'Deleting...' : 'Delete'}
+              </Button>
+            </DialogFooter>
+          </DialogContent>
+        </Dialog>
       </div>
     </AppLayout>
   );
 }
-
