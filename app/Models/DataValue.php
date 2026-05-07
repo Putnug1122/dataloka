@@ -31,4 +31,5 @@ class DataValue extends Model
     {
         return $this->belongsTo(DataIndicator::class, 'indicator_id');
     }
+
 }

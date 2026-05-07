@@ -56,11 +56,13 @@ interface Indicator {
   dataType: string;
   categoryName: string;
   categorySlug: string;
+  organization?: string | null;
 }
 
 interface ApiResponse {
   success: boolean;
   data: {
+    organizations: string[];
     indicators: Indicator[];
     transformedData: Record<string, any>[];
     dataLabels: Record<string, string>;
@@ -68,6 +70,9 @@ interface ApiResponse {
 }
 
 export default function DataSelectionPage() {
+  const [selectedOrganizations, setSelectedOrganizations] = useState<string[]>(
+    []
+  );
   const [selectedMetrics, setSelectedMetrics] = useState<
     Record<string, boolean>
   >({});
@@ -78,6 +83,7 @@ export default function DataSelectionPage() {
   const [error, setError] = useState<string | null>(null);
 
   // Data from API
+  const [organizations, setOrganizations] = useState<string[]>([]);
   const [indicators, setIndicators] = useState<Indicator[]>([]);
   const [transformedData, setTransformedData] = useState<Record<string, any>[]>(
     []
@@ -94,13 +100,21 @@ export default function DataSelectionPage() {
       setLoading(true);
       setError(null);
 
-      const response = await fetch(`/api/data-selection`);
+      const params = new URLSearchParams();
+      if (selectedOrganizations.length > 0) {
+        params.set("organizations", selectedOrganizations.join(","));
+      }
+
+      const response = await fetch(
+        `/api/data-selection${params.toString() ? `?${params.toString()}` : ""}`
+      );
       const result: ApiResponse = await response.json();
 
       if (!result.success) {
         throw new Error("Failed to fetch data");
       }
 
+      setOrganizations(result.data.organizations ?? []);
       setIndicators(result.data.indicators);
       setTransformedData(result.data.transformedData);
       setDataLabels(result.data.dataLabels);
@@ -120,6 +134,13 @@ export default function DataSelectionPage() {
       setLoading(false);
     }
   };
+
+  // Refetch when organization filter changes
+  useEffect(() => {
+    if (!mounted) return;
+    fetchData();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [selectedOrganizations]);
 
   // Filter data berdasarkan rentang waktu
   const filteredData = (() => {
@@ -282,6 +303,7 @@ export default function DataSelectionPage() {
     localStorage.setItem(
       "dataSelectionPreferences",
       JSON.stringify({
+        selectedOrganizations,
         selectedMetrics,
         chartType,
         timeRange,
@@ -296,6 +318,7 @@ export default function DataSelectionPage() {
     if (savedPreferences) {
       try {
         const preferences = JSON.parse(savedPreferences);
+        setSelectedOrganizations(preferences.selectedOrganizations || []);
         setSelectedMetrics(preferences.selectedMetrics || selectedMetrics);
         setChartType(preferences.chartType || chartType);
         setTimeRange(preferences.timeRange || timeRange);
@@ -426,6 +449,27 @@ export default function DataSelectionPage() {
                 </CardDescription>
               </CardHeader>
               <CardContent>
+                <div className="space-y-2 mb-4">
+                  <Label htmlFor="organization">Organisasi Data</Label>
+                  <Select
+                    value={selectedOrganizations[0] ?? "all"}
+                    onValueChange={(value) =>
+                      setSelectedOrganizations(value === "all" ? [] : [value])
+                    }
+                  >
+                    <SelectTrigger id="organization">
+                      <SelectValue placeholder="Pilih organisasi" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="all">Semua Organisasi</SelectItem>
+                      {organizations.map((org) => (
+                        <SelectItem key={org} value={org}>
+                          {org}
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                </div>
                 <div className="space-y-4 max-h-[400px] overflow-y-auto">
                   {indicators.map((indicator) => (
                     <div

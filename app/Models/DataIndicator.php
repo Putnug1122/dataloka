@@ -42,4 +42,5 @@ class DataIndicator extends Model
     {
         return $this->hasMany(DataValue::class, 'indicator_id');
     }
+
 }

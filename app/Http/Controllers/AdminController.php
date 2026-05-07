@@ -8,6 +8,7 @@ use App\Models\DataValue;
 use App\Models\Testimonial;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
+use Illuminate\Validation\Rule;
 use Inertia\Inertia;
 
 class AdminController extends Controller
@@ -47,8 +48,8 @@ class AdminController extends Controller
     {
         $validated = $request->validate([
             'name' => 'required|string|max:255',
-            'description' => 'nullable|string',
-            'display_order' => 'nullable|integer',
+            'description' => 'nullable|string|max:2000',
+            'display_order' => 'nullable|integer|min:0|max:10000',
             'is_active' => 'boolean',
         ]);
 
@@ -59,7 +60,7 @@ class AdminController extends Controller
             'description' => $validated['description'] ?? null,
             'display_order' => $validated['display_order'] ?? 0,
             'is_active' => $validated['is_active'] ?? true,
-            'created_by' => auth()->id(),
+            'created_by' => auth()->user()?->organization ?? 'bps',
         ]);
 
         return response()->json($category, 201);
@@ -71,8 +72,8 @@ class AdminController extends Controller
 
         $validated = $request->validate([
             'name' => 'required|string|max:255',
-            'description' => 'nullable|string',
-            'display_order' => 'nullable|integer',
+            'description' => 'nullable|string|max:2000',
+            'display_order' => 'nullable|integer|min:0|max:10000',
             'is_active' => 'boolean',
         ]);
 
@@ -130,11 +131,11 @@ class AdminController extends Controller
     {
         $validated = $request->validate([
             'category_id' => 'required|exists:data_categories,id',
-            'name' => 'required|string|max:255',
-            'description' => 'nullable|string',
-            'unit' => 'nullable|string|max:50',
-            'data_type' => 'nullable|string|max:50',
-            'display_order' => 'nullable|integer',
+            'name' => ['required', 'string', 'max:255', Rule::unique('data_indicators', 'name')],
+            'description' => 'nullable|string|max:5000',
+            'unit' => 'nullable|string|max:100',
+            'data_type' => 'required|string|max:50',
+            'display_order' => 'nullable|integer|min:0|max:10000',
             'is_active' => 'boolean',
             'metadata' => 'nullable|array',
         ]);
@@ -150,7 +151,7 @@ class AdminController extends Controller
             'display_order' => $validated['display_order'] ?? 0,
             'is_active' => $validated['is_active'] ?? true,
             'metadata' => $validated['metadata'] ?? null,
-            'created_by' => auth()->id(),
+            'created_by' => auth()->user()?->organization ?? 'bps',
         ]);
 
         return response()->json($indicator->load('category'), 201);
@@ -162,11 +163,11 @@ class AdminController extends Controller
 
         $validated = $request->validate([
             'category_id' => 'required|exists:data_categories,id',
-            'name' => 'required|string|max:255',
-            'description' => 'nullable|string',
-            'unit' => 'nullable|string|max:50',
-            'data_type' => 'nullable|string|max:50',
-            'display_order' => 'nullable|integer',
+            'name' => ['required', 'string', 'max:255', Rule::unique('data_indicators', 'name')->ignore($indicator->id)],
+            'description' => 'nullable|string|max:5000',
+            'unit' => 'nullable|string|max:100',
+            'data_type' => 'required|string|max:50',
+            'display_order' => 'nullable|integer|min:0|max:10000',
             'is_active' => 'boolean',
             'metadata' => 'nullable|array',
         ]);
@@ -229,9 +230,16 @@ class AdminController extends Controller
 
     public function storeValue(Request $request)
     {
+        $maxYear = now()->year + 1;
         $validated = $request->validate([
             'indicator_id' => 'required|exists:data_indicators,id',
-            'year' => 'required|integer|min:1900|max:2100',
+            'year' => [
+                'required',
+                'integer',
+                'min:1900',
+                "max:{$maxYear}",
+                Rule::unique('data_values', 'year')->where(fn ($q) => $q->where('indicator_id', $request->input('indicator_id'))),
+            ],
             'value' => 'required|numeric',
             'metadata' => 'nullable|array',
         ]);
@@ -242,7 +250,7 @@ class AdminController extends Controller
             'year' => $validated['year'],
             'value' => $validated['value'],
             'metadata' => $validated['metadata'] ?? null,
-            'created_by' => auth()->id(),
+            'created_by' => auth()->user()?->organization ?? 'bps',
         ]);
 
         return response()->json($value->load('indicator.category'), 201);
@@ -252,9 +260,18 @@ class AdminController extends Controller
     {
         $value = DataValue::findOrFail($id);
 
+        $maxYear = now()->year + 1;
         $validated = $request->validate([
             'indicator_id' => 'required|exists:data_indicators,id',
-            'year' => 'required|integer|min:1900|max:2100',
+            'year' => [
+                'required',
+                'integer',
+                'min:1900',
+                "max:{$maxYear}",
+                Rule::unique('data_values', 'year')
+                    ->ignore($value->id)
+                    ->where(fn ($q) => $q->where('indicator_id', $request->input('indicator_id'))),
+            ],
             'value' => 'required|numeric',
             'metadata' => 'nullable|array',
         ]);

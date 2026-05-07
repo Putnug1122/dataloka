@@ -21,10 +21,12 @@ class DataSelectionController extends Controller
         try {
             $selectedMetrics = $request->get('selectedMetrics', '');
             $selectedCategories = $request->get('selectedCategories', '');
+            $selectedOrganizations = $request->get('organizations', '');
 
             // Parse selected metrics and categories
             $metricsArray = $selectedMetrics ? explode(',', $selectedMetrics) : [];
             $categoriesArray = $selectedCategories ? explode(',', $selectedCategories) : [];
+            $organizationsArray = $selectedOrganizations ? array_values(array_filter(explode(',', $selectedOrganizations))) : [];
 
             // Build query for indicators
             $query = DataIndicator::where('is_active', true)
@@ -40,6 +42,11 @@ class DataSelectionController extends Controller
                 $query->whereHas('category', function ($q) use ($categoriesArray) {
                     $q->whereIn('slug', $categoriesArray);
                 });
+            }
+
+            // If specific organizations are requested, filter by organization in created_by
+            if (count($organizationsArray) > 0) {
+                $query->whereIn('created_by', $organizationsArray);
             }
 
             $indicators = $query->orderBy('display_order')
@@ -58,13 +65,25 @@ class DataSelectionController extends Controller
                         'categorySlug' => $indicator->category->slug ?? null,
                         'categoryDescription' => $indicator->category->description ?? null,
                         'categoryDisplayOrder' => $indicator->category->display_order ?? 0,
+                        'organization' => $indicator->created_by,
                     ];
                 });
+
+            // Provide list of organizations available in the dataset
+            $organizations = DataIndicator::query()
+                ->whereNotNull('created_by')
+                ->where('created_by', '!=', '')
+                ->distinct()
+                ->orderBy('created_by')
+                ->pluck('created_by')
+                ->values()
+                ->toArray();
 
             if ($indicators->isEmpty()) {
                 return response()->json([
                     'success' => true,
                     'data' => [
+                        'organizations' => $organizations,
                         'categories' => [],
                         'indicators' => [],
                         'values' => [],
@@ -151,6 +170,7 @@ class DataSelectionController extends Controller
             return response()->json([
                 'success' => true,
                 'data' => [
+                    'organizations' => $organizations,
                     'categories' => array_values($categoriesMap),
                     'indicators' => $indicators->toArray(),
                     'values' => $values->toArray(),

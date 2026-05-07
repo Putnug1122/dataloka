@@ -18,7 +18,9 @@ return [
     |
     */
 
-    'driver' => env('SESSION_DRIVER', 'database'),
+    // Shared hosting (e.g. cPanel) often deploys without a writable DB sessions table.
+    // Defaulting to "file" avoids CSRF/session loss that manifests as 419 errors.
+    'driver' => env('SESSION_DRIVER', 'file'),
 
     /*
     |--------------------------------------------------------------------------
