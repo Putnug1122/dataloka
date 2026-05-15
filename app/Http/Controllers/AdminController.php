@@ -54,7 +54,6 @@ class AdminController extends Controller
         ]);
 
         $category = DataCategory::create([
-            'id' => (string) Str::uuid(),
             'name' => $validated['name'],
             'slug' => Str::slug($validated['name']),
             'description' => $validated['description'] ?? null,
@@ -141,7 +140,6 @@ class AdminController extends Controller
         ]);
 
         $indicator = DataIndicator::create([
-            'id' => (string) Str::uuid(),
             'category_id' => $validated['category_id'],
             'name' => $validated['name'],
             'slug' => Str::slug($validated['name']),
@@ -245,7 +243,6 @@ class AdminController extends Controller
         ]);
 
         $value = DataValue::create([
-            'id' => (string) Str::uuid(),
             'indicator_id' => $validated['indicator_id'],
             'year' => $validated['year'],
             'value' => $validated['value'],

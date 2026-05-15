@@ -1,5 +1,4 @@
 import { useState, useEffect } from 'react';
-import { router } from '@inertiajs/react';
 import { DataTable } from './data-table';
 import { Button } from '@/components/ui/button';
 import {
@@ -17,6 +16,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Plus, Pencil, Trash2 } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
+import { laravelJsonFetchHeaders } from '@/lib/utils';
 
 interface Category {
   id: string;
@@ -77,7 +77,10 @@ export function CategoriesTable() {
     if (!confirm('Are you sure you want to delete this category?')) return;
 
     try {
-      await fetch(`/admin/categories/${id}`, { method: 'DELETE' });
+      await fetch(`/admin/categories/${id}`, {
+        method: 'DELETE',
+        headers: laravelJsonFetchHeaders(),
+      });
       fetchData();
     } catch (error) {
       console.error('Error deleting category:', error);
@@ -94,7 +97,7 @@ export function CategoriesTable() {
       const method = editingCategory ? 'PUT' : 'POST';
       const response = await fetch(url, {
         method,
-        headers: { 'Content-Type': 'application/json' },
+        headers: laravelJsonFetchHeaders(),
         body: JSON.stringify(formData),
       });
       if (!response.ok) {

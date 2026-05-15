@@ -168,7 +168,7 @@ categories.form = categoriesForm
 
 /**
 * @see \App\Http\Controllers\AdminController::indicators
-* @see app/Http/Controllers/AdminController.php:100
+* @see app/Http/Controllers/AdminController.php:99
 * @route '/admin/indicators'
 */
 export const indicators = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -183,7 +183,7 @@ indicators.definition = {
 
 /**
 * @see \App\Http\Controllers\AdminController::indicators
-* @see app/Http/Controllers/AdminController.php:100
+* @see app/Http/Controllers/AdminController.php:99
 * @route '/admin/indicators'
 */
 indicators.url = (options?: RouteQueryOptions) => {
@@ -192,7 +192,7 @@ indicators.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\AdminController::indicators
-* @see app/Http/Controllers/AdminController.php:100
+* @see app/Http/Controllers/AdminController.php:99
 * @route '/admin/indicators'
 */
 indicators.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -202,7 +202,7 @@ indicators.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 
 /**
 * @see \App\Http\Controllers\AdminController::indicators
-* @see app/Http/Controllers/AdminController.php:100
+* @see app/Http/Controllers/AdminController.php:99
 * @route '/admin/indicators'
 */
 indicators.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -212,7 +212,7 @@ indicators.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
 /**
 * @see \App\Http\Controllers\AdminController::indicators
-* @see app/Http/Controllers/AdminController.php:100
+* @see app/Http/Controllers/AdminController.php:99
 * @route '/admin/indicators'
 */
 const indicatorsForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -222,7 +222,7 @@ const indicatorsForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'>
 
 /**
 * @see \App\Http\Controllers\AdminController::indicators
-* @see app/Http/Controllers/AdminController.php:100
+* @see app/Http/Controllers/AdminController.php:99
 * @route '/admin/indicators'
 */
 indicatorsForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -232,7 +232,7 @@ indicatorsForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> =
 
 /**
 * @see \App\Http\Controllers\AdminController::indicators
-* @see app/Http/Controllers/AdminController.php:100
+* @see app/Http/Controllers/AdminController.php:99
 * @route '/admin/indicators'
 */
 indicatorsForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -249,7 +249,7 @@ indicators.form = indicatorsForm
 
 /**
 * @see \App\Http\Controllers\AdminController::values
-* @see app/Http/Controllers/AdminController.php:199
+* @see app/Http/Controllers/AdminController.php:197
 * @route '/admin/values'
 */
 export const values = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -264,7 +264,7 @@ values.definition = {
 
 /**
 * @see \App\Http\Controllers\AdminController::values
-* @see app/Http/Controllers/AdminController.php:199
+* @see app/Http/Controllers/AdminController.php:197
 * @route '/admin/values'
 */
 values.url = (options?: RouteQueryOptions) => {
@@ -273,7 +273,7 @@ values.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\AdminController::values
-* @see app/Http/Controllers/AdminController.php:199
+* @see app/Http/Controllers/AdminController.php:197
 * @route '/admin/values'
 */
 values.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -283,7 +283,7 @@ values.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 
 /**
 * @see \App\Http\Controllers\AdminController::values
-* @see app/Http/Controllers/AdminController.php:199
+* @see app/Http/Controllers/AdminController.php:197
 * @route '/admin/values'
 */
 values.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -293,7 +293,7 @@ values.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
 /**
 * @see \App\Http\Controllers\AdminController::values
-* @see app/Http/Controllers/AdminController.php:199
+* @see app/Http/Controllers/AdminController.php:197
 * @route '/admin/values'
 */
 const valuesForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -303,7 +303,7 @@ const valuesForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => 
 
 /**
 * @see \App\Http\Controllers\AdminController::values
-* @see app/Http/Controllers/AdminController.php:199
+* @see app/Http/Controllers/AdminController.php:197
 * @route '/admin/values'
 */
 valuesForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -313,7 +313,7 @@ valuesForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
 
 /**
 * @see \App\Http\Controllers\AdminController::values
-* @see app/Http/Controllers/AdminController.php:199
+* @see app/Http/Controllers/AdminController.php:197
 * @route '/admin/values'
 */
 valuesForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -330,7 +330,7 @@ values.form = valuesForm
 
 /**
 * @see \App\Http\Controllers\AdminController::testimonials
-* @see app/Http/Controllers/AdminController.php:298
+* @see app/Http/Controllers/AdminController.php:295
 * @route '/admin/testimonials'
 */
 export const testimonials = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -345,7 +345,7 @@ testimonials.definition = {
 
 /**
 * @see \App\Http\Controllers\AdminController::testimonials
-* @see app/Http/Controllers/AdminController.php:298
+* @see app/Http/Controllers/AdminController.php:295
 * @route '/admin/testimonials'
 */
 testimonials.url = (options?: RouteQueryOptions) => {
@@ -354,7 +354,7 @@ testimonials.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\AdminController::testimonials
-* @see app/Http/Controllers/AdminController.php:298
+* @see app/Http/Controllers/AdminController.php:295
 * @route '/admin/testimonials'
 */
 testimonials.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -364,7 +364,7 @@ testimonials.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 
 /**
 * @see \App\Http\Controllers\AdminController::testimonials
-* @see app/Http/Controllers/AdminController.php:298
+* @see app/Http/Controllers/AdminController.php:295
 * @route '/admin/testimonials'
 */
 testimonials.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -374,7 +374,7 @@ testimonials.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
 /**
 * @see \App\Http\Controllers\AdminController::testimonials
-* @see app/Http/Controllers/AdminController.php:298
+* @see app/Http/Controllers/AdminController.php:295
 * @route '/admin/testimonials'
 */
 const testimonialsForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -384,7 +384,7 @@ const testimonialsForm = (options?: RouteQueryOptions): RouteFormDefinition<'get
 
 /**
 * @see \App\Http\Controllers\AdminController::testimonials
-* @see app/Http/Controllers/AdminController.php:298
+* @see app/Http/Controllers/AdminController.php:295
 * @route '/admin/testimonials'
 */
 testimonialsForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -394,7 +394,7 @@ testimonialsForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'>
 
 /**
 * @see \App\Http\Controllers\AdminController::testimonials
-* @see app/Http/Controllers/AdminController.php:298
+* @see app/Http/Controllers/AdminController.php:295
 * @route '/admin/testimonials'
 */
 testimonialsForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({

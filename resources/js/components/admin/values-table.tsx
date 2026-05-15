@@ -20,6 +20,7 @@ import {
   SelectValue,
 } from '@/components/ui/select';
 import { Plus, Pencil, Trash2 } from 'lucide-react';
+import { laravelJsonFetchHeaders } from '@/lib/utils';
 
 interface DataValue {
   id: string;
@@ -99,7 +100,10 @@ export function ValuesTable() {
     if (!confirm('Are you sure you want to delete this value?')) return;
 
     try {
-      await fetch(`/admin/values/${id}`, { method: 'DELETE' });
+      await fetch(`/admin/values/${id}`, {
+        method: 'DELETE',
+        headers: laravelJsonFetchHeaders(),
+      });
       fetchData();
     } catch (error) {
       console.error('Error deleting value:', error);
@@ -120,7 +124,7 @@ export function ValuesTable() {
       };
       const response = await fetch(url, {
         method,
-        headers: { 'Content-Type': 'application/json' },
+        headers: laravelJsonFetchHeaders(),
         body: JSON.stringify(payload),
       });
       if (!response.ok) {

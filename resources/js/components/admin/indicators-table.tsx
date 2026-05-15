@@ -23,6 +23,7 @@ import {
 } from '@/components/ui/select';
 import { Plus, Pencil, Trash2 } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
+import { laravelJsonFetchHeaders } from '@/lib/utils';
 
 interface Indicator {
   id: string;
@@ -106,7 +107,10 @@ export function IndicatorsTable() {
     if (!confirm('Are you sure you want to delete this indicator?')) return;
 
     try {
-      await fetch(`/admin/indicators/${id}`, { method: 'DELETE' });
+      await fetch(`/admin/indicators/${id}`, {
+        method: 'DELETE',
+        headers: laravelJsonFetchHeaders(),
+      });
       fetchData();
     } catch (error) {
       console.error('Error deleting indicator:', error);
@@ -123,7 +127,7 @@ export function IndicatorsTable() {
       const method = editingIndicator ? 'PUT' : 'POST';
       const response = await fetch(url, {
         method,
-        headers: { 'Content-Type': 'application/json' },
+        headers: laravelJsonFetchHeaders(),
         body: JSON.stringify(formData),
       });
       if (!response.ok) {
