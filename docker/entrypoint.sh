@@ -3,14 +3,22 @@ set -e
 
 echo "==> Starting Dataloka..."
 
-# Wait for MySQL to be ready (TCP check — no credentials needed)
+# Wait for MySQL to be ready (using actual DB credentials)
 if [ -n "$DB_HOST" ]; then
     echo "==> Waiting for MySQL at $DB_HOST:${DB_PORT:-3306}..."
     timeout=60
     while ! php -r "
-        \$c = @fsockopen('$DB_HOST', ${DB_PORT:-3306}, \$e, \$m, 2);
-        if (!\$c) exit(1);
-        fclose(\$c);
+        try {
+            new PDO(
+                'mysql:host=${DB_HOST};port=${DB_PORT:-3306};dbname=${DB_DATABASE}',
+                '${DB_USERNAME}',
+                '${DB_PASSWORD}',
+                [PDO::ATTR_TIMEOUT => 3]
+            );
+            exit(0);
+        } catch (Exception \$e) {
+            exit(1);
+        }
     " 2>/dev/null; do
         timeout=$((timeout - 1))
         if [ $timeout -le 0 ]; then
