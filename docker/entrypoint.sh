@@ -57,13 +57,17 @@ QUEUE_CONNECTION=${QUEUE_CONNECTION:-redis}
 EOF
 chown app:app .env
 
-# Generate key if not set
-if [ -z "$APP_KEY" ] || [ "$APP_KEY" = "base64:" ]; then
-    echo "==> Generating application key..."
-    php artisan key:generate --force
-    # Export the generated key so config:cache picks it up
-    export APP_KEY=$(grep '^APP_KEY=' .env | cut -d '=' -f2-)
-fi
+# Generate key if not set or invalid (must start with "base64:" and be long enough)
+case "$APP_KEY" in
+    base64:?????????*) ;; # valid — at least base64: + 9 chars
+    *)
+        echo "==> Generating application key..."
+        php artisan key:generate --force
+        # Export the generated key so config:cache picks it up
+        export APP_KEY=$(grep '^APP_KEY=' .env | cut -d '=' -f2-)
+        echo "==> APP_KEY set to: $APP_KEY"
+        ;;
+esac
 
 # Cache config/routes/views for performance
 echo "==> Caching configuration..."
