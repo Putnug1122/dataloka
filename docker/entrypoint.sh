@@ -32,6 +32,31 @@ fi
 
 cd /var/www/html
 
+# Create .env from container environment (Laravel requires this file to exist)
+echo "==> Writing .env from environment..."
+cat > .env <<EOF
+APP_NAME=${APP_NAME:-Dataloka}
+APP_ENV=${APP_ENV:-production}
+APP_DEBUG=${APP_DEBUG:-false}
+APP_URL=${APP_URL:-http://localhost}
+APP_KEY=${APP_KEY:-}
+
+DB_CONNECTION=${DB_CONNECTION:-mysql}
+DB_HOST=${DB_HOST:-mysql}
+DB_PORT=${DB_PORT:-3306}
+DB_DATABASE=${DB_DATABASE:-dataloka}
+DB_USERNAME=${DB_USERNAME:-dataloka}
+DB_PASSWORD=${DB_PASSWORD:-secret}
+
+REDIS_HOST=${REDIS_HOST:-redis}
+REDIS_PORT=${REDIS_PORT:-6379}
+
+CACHE_STORE=${CACHE_STORE:-redis}
+SESSION_DRIVER=${SESSION_DRIVER:-redis}
+QUEUE_CONNECTION=${QUEUE_CONNECTION:-redis}
+EOF
+chown app:app .env
+
 # Generate key if not set
 if [ -z "$APP_KEY" ] || [ "$APP_KEY" = "base64:" ]; then
     echo "==> Generating application key..."
