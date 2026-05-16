@@ -61,6 +61,8 @@ chown app:app .env
 if [ -z "$APP_KEY" ] || [ "$APP_KEY" = "base64:" ]; then
     echo "==> Generating application key..."
     php artisan key:generate --force
+    # Export the generated key so config:cache picks it up
+    export APP_KEY=$(grep '^APP_KEY=' .env | cut -d '=' -f2-)
 fi
 
 # Cache config/routes/views for performance
