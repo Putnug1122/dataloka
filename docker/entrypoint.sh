@@ -3,11 +3,15 @@ set -e
 
 echo "==> Starting Dataloka..."
 
-# Wait for MySQL to be ready
+# Wait for MySQL to be ready (TCP check — no credentials needed)
 if [ -n "$DB_HOST" ]; then
     echo "==> Waiting for MySQL at $DB_HOST:${DB_PORT:-3306}..."
     timeout=60
-    while ! mysqladmin ping -h "$DB_HOST" -P "${DB_PORT:-3306}" --silent 2>/dev/null; do
+    while ! php -r "
+        \$c = @fsockopen('$DB_HOST', ${DB_PORT:-3306}, \$e, \$m, 2);
+        if (!\$c) exit(1);
+        fclose(\$c);
+    " 2>/dev/null; do
         timeout=$((timeout - 1))
         if [ $timeout -le 0 ]; then
             echo "ERROR: MySQL did not become ready in time"
