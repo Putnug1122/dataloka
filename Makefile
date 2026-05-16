@@ -10,6 +10,7 @@
 COMPOSE = docker compose
 APP     = $(COMPOSE) exec app
 MYSQL   = $(COMPOSE) exec mysql
+MYSQL_T = $(COMPOSE) exec -T mysql
 
 # Default
 help: ## Show this help
@@ -71,24 +72,24 @@ TIMESTAMP  = $(shell date +%Y%m%d_%H%M%S)
 
 db-dump: ## Dump the database to database/backups/
 	@mkdir -p $(BACKUP_DIR)
-	$(MYSQL) sh -c 'mysqldump -u "$$MYSQL_USER" -p"$$MYSQL_PASSWORD" "$$MYSQL_DATABASE" --single-transaction --routines --triggers' \
+	$(MYSQL_T) sh -c 'mysqldump -u "$$MYSQL_USER" -p"$$MYSQL_PASSWORD" "$$MYSQL_DATABASE" --single-transaction --routines --triggers' \
 		> $(BACKUP_DIR)/dump_$(TIMESTAMP).sql
 	@echo "✅ Dumped to $(BACKUP_DIR)/dump_$(TIMESTAMP).sql"
 
 db-dump-gz: ## Dump the database (gzipped)
 	@mkdir -p $(BACKUP_DIR)
-	$(MYSQL) sh -c 'mysqldump -u "$$MYSQL_USER" -p"$$MYSQL_PASSWORD" "$$MYSQL_DATABASE" --single-transaction --routines --triggers' \
+	$(MYSQL_T) sh -c 'mysqldump -u "$$MYSQL_USER" -p"$$MYSQL_PASSWORD" "$$MYSQL_DATABASE" --single-transaction --routines --triggers' \
 		| gzip > $(BACKUP_DIR)/dump_$(TIMESTAMP).sql.gz
 	@echo "✅ Dumped to $(BACKUP_DIR)/dump_$(TIMESTAMP).sql.gz"
 
 db-import: ## Import a SQL file: make db-import FILE=database/backups/dump.sql
 	@if [ -z "$(FILE)" ]; then echo "Usage: make db-import FILE=path/to/file.sql"; exit 1; fi
-	$(MYSQL) sh -c 'mysql -u "$$MYSQL_USER" -p"$$MYSQL_PASSWORD" "$$MYSQL_DATABASE"' < $(FILE)
+	$(MYSQL_T) sh -c 'mysql -u "$$MYSQL_USER" -p"$$MYSQL_PASSWORD" "$$MYSQL_DATABASE"' < $(FILE)
 	@echo "✅ Imported $(FILE)"
 
 db-import-gz: ## Import a gzipped SQL: make db-import-gz FILE=path/to/dump.sql.gz
 	@if [ -z "$(FILE)" ]; then echo "Usage: make db-import-gz FILE=path/to/file.sql.gz"; exit 1; fi
-	gunzip -c $(FILE) | $(MYSQL) sh -c 'mysql -u "$$MYSQL_USER" -p"$$MYSQL_PASSWORD" "$$MYSQL_DATABASE"'
+	gunzip -c $(FILE) | $(MYSQL_T) sh -c 'mysql -u "$$MYSQL_USER" -p"$$MYSQL_PASSWORD" "$$MYSQL_DATABASE"'
 	@echo "✅ Imported $(FILE)"
 
 db-seed: ## Run database seeders
