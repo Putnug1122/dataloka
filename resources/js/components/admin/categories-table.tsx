@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { usePage } from '@inertiajs/react';
 import { DataTable } from './data-table';
 import { Button } from '@/components/ui/button';
 import {
@@ -14,9 +15,11 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { Checkbox } from '@/components/ui/checkbox';
-import { Plus, Pencil, Trash2 } from 'lucide-react';
+import { Plus, Pencil, Trash2, Check, XCircle } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { laravelJsonFetchHeaders } from '@/lib/utils';
+
+type ApprovalStatus = 'approved' | 'pending' | 'rejected';
 
 interface Category {
   id: string;
@@ -25,15 +28,23 @@ interface Category {
   description: string | null;
   display_order: number;
   is_active: boolean;
+  approval_status: ApprovalStatus;
+  pending_changes: Record<string, unknown> | null;
+  rejection_reason?: string | null;
+  submitter?: { id: number; name: string } | null;
   created_at: string;
   updated_at: string;
 }
 
 export function CategoriesTable() {
+  const page = usePage<{ auth?: { user?: { role?: string } } }>();
+  const isSuperAdmin = page.props.auth?.user?.role === 'super_admin';
+
   const [data, setData] = useState<Category[]>([]);
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState('');
   const [isActiveFilter, setIsActiveFilter] = useState('');
+  const [approvalFilter, setApprovalFilter] = useState('');
   const [currentPage, setCurrentPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
   const [totalItems, setTotalItems] = useState(0);
@@ -55,6 +66,7 @@ export function CategoriesTable() {
         per_page: String(itemsPerPage),
         ...(search && { search }),
         ...(isActiveFilter && { is_active: isActiveFilter }),
+        ...(approvalFilter && { approval_status: approvalFilter }),
       });
 
       const response = await fetch(`/admin/categories?${params}`);
@@ -71,16 +83,65 @@ export function CategoriesTable() {
 
   useEffect(() => {
     fetchData();
-  }, [currentPage, itemsPerPage, search, isActiveFilter]);
+  }, [currentPage, itemsPerPage, search, isActiveFilter, approvalFilter]);
+
+  const canDeleteRow = (row: Category) =>
+    isSuperAdmin ||
+    row.approval_status === 'pending' ||
+    row.approval_status === 'rejected';
+
+  const needsSuperAdminReview = (row: Category) =>
+    row.approval_status === 'pending' ||
+    (row.approval_status === 'approved' && row.pending_changes);
+
+  const handleApprove = async (id: string) => {
+    try {
+      const response = await fetch(`/admin/categories/${id}/approve`, {
+        method: 'POST',
+        headers: laravelJsonFetchHeaders(),
+        body: '{}',
+      });
+      if (!response.ok) {
+        const err = await response.json().catch(() => ({}));
+        throw new Error(err.message || 'Approve failed');
+      }
+      fetchData();
+    } catch (e: unknown) {
+      alert(e instanceof Error ? e.message : 'Approve failed');
+    }
+  };
+
+  const handleReject = async (id: string) => {
+    const reason = window.prompt('Optional rejection reason:') ?? '';
+    try {
+      const response = await fetch(`/admin/categories/${id}/reject`, {
+        method: 'POST',
+        headers: laravelJsonFetchHeaders(),
+        body: JSON.stringify({ reason: reason.trim() || undefined }),
+      });
+      if (!response.ok) {
+        const err = await response.json().catch(() => ({}));
+        throw new Error(err.message || 'Reject failed');
+      }
+      fetchData();
+    } catch (e: unknown) {
+      alert(e instanceof Error ? e.message : 'Reject failed');
+    }
+  };
 
   const handleDelete = async (id: string) => {
     if (!confirm('Are you sure you want to delete this category?')) return;
 
     try {
-      await fetch(`/admin/categories/${id}`, {
+      const response = await fetch(`/admin/categories/${id}`, {
         method: 'DELETE',
         headers: laravelJsonFetchHeaders(),
       });
+      if (!response.ok) {
+        const err = await response.json().catch(() => ({}));
+        alert(err.message || 'Failed to delete category');
+        return;
+      }
       fetchData();
     } catch (error) {
       console.error('Error deleting category:', error);
@@ -104,6 +165,10 @@ export function CategoriesTable() {
         const error = await response.json();
         throw new Error(error.message || 'Failed to save category');
       }
+      const payload = await response.json();
+      if (payload.approval_notice) {
+        alert(payload.approval_notice);
+      }
       setDialogOpen(false);
       setEditingCategory(null);
       setFormData({
@@ -121,11 +186,17 @@ export function CategoriesTable() {
 
   const openEditDialog = (category: Category) => {
     setEditingCategory(category);
+    const merged = {
+      ...category,
+      ...(category.pending_changes && typeof category.pending_changes === 'object'
+        ? category.pending_changes
+        : {}),
+    } as Category;
     setFormData({
-      name: category.name,
-      description: category.description || '',
-      display_order: category.display_order,
-      is_active: category.is_active,
+      name: merged.name,
+      description: merged.description || '',
+      display_order: merged.display_order,
+      is_active: merged.is_active,
     });
     setDialogOpen(true);
   };
@@ -168,6 +239,22 @@ export function CategoriesTable() {
       ),
       className: 'w-[100px]',
     },
+    {
+      header: 'Approval',
+      accessor: (row: Category) => {
+        if (row.approval_status === 'pending') {
+          return <Badge variant="secondary">Pending (new)</Badge>;
+        }
+        if (row.approval_status === 'rejected') {
+          return <Badge variant="destructive">Rejected</Badge>;
+        }
+        if (row.pending_changes) {
+          return <Badge variant="outline">Pending change</Badge>;
+        }
+        return <Badge variant="default">Approved</Badge>;
+      },
+      className: 'w-[140px]',
+    },
   ];
 
   return (
@@ -189,8 +276,12 @@ export function CategoriesTable() {
                 </DialogTitle>
                 <DialogDescription>
                   {editingCategory
-                    ? 'Update the category details below.'
-                    : 'Create a new data category.'}
+                    ? isSuperAdmin
+                      ? 'Update the category details below.'
+                      : 'Changes may require super admin approval before they appear publicly.'
+                    : isSuperAdmin
+                      ? 'Create a new data category.'
+                      : 'New categories require super admin approval before they appear publicly.'}
                 </DialogDescription>
               </DialogHeader>
               <div className="space-y-4 py-4">
@@ -284,9 +375,40 @@ export function CategoriesTable() {
             value: isActiveFilter,
             onChange: setIsActiveFilter,
           },
+          {
+            key: 'approval_status',
+            label: 'Approval',
+            options: [
+              { value: 'approved', label: 'Approved' },
+              { value: 'pending', label: 'Pending' },
+              { value: 'rejected', label: 'Rejected' },
+            ],
+            value: approvalFilter,
+            onChange: setApprovalFilter,
+          },
         ]}
         actions={(row) => (
-          <div className="flex gap-2">
+          <div className="flex flex-wrap items-center gap-1">
+            {isSuperAdmin && needsSuperAdminReview(row) && (
+              <>
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  title="Approve"
+                  onClick={() => handleApprove(row.id)}
+                >
+                  <Check className="size-4 text-green-600" />
+                </Button>
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  title="Reject"
+                  onClick={() => handleReject(row.id)}
+                >
+                  <XCircle className="size-4 text-destructive" />
+                </Button>
+              </>
+            )}
             <Button
               variant="ghost"
               size="icon"
@@ -297,6 +419,12 @@ export function CategoriesTable() {
             <Button
               variant="ghost"
               size="icon"
+              disabled={!canDeleteRow(row)}
+              title={
+                canDeleteRow(row)
+                  ? 'Delete'
+                  : 'Only super admins can delete approved categories'
+              }
               onClick={() => handleDelete(row.id)}
             >
               <Trash2 className="size-4 text-destructive" />

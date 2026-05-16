@@ -12,6 +12,7 @@ use App\Http\Controllers\GeografisController;
 use App\Http\Controllers\DokumentasiController;
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\UserManagementController;
+use App\Http\Controllers\SuperAdminDataApprovalController;
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
 
@@ -58,18 +59,24 @@ Route::middleware(['auth', 'verified', 'admin', 'throttle:admin-api'])->prefix('
     Route::get('/categories', [AdminController::class, 'categories'])->name('categories');
     Route::post('/categories', [AdminController::class, 'storeCategory'])->name('categories.store');
     Route::put('/categories/{id}', [AdminController::class, 'updateCategory'])->name('categories.update');
+    Route::post('/categories/{id}/approve', [AdminController::class, 'approveCategory'])->name('categories.approve');
+    Route::post('/categories/{id}/reject', [AdminController::class, 'rejectCategory'])->name('categories.reject');
     Route::delete('/categories/{id}', [AdminController::class, 'deleteCategory'])->name('categories.delete');
     
     // Indicators
     Route::get('/indicators', [AdminController::class, 'indicators'])->name('indicators');
     Route::post('/indicators', [AdminController::class, 'storeIndicator'])->name('indicators.store');
     Route::put('/indicators/{id}', [AdminController::class, 'updateIndicator'])->name('indicators.update');
+    Route::post('/indicators/{id}/approve', [AdminController::class, 'approveIndicator'])->name('indicators.approve');
+    Route::post('/indicators/{id}/reject', [AdminController::class, 'rejectIndicator'])->name('indicators.reject');
     Route::delete('/indicators/{id}', [AdminController::class, 'deleteIndicator'])->name('indicators.delete');
     
     // Values
     Route::get('/values', [AdminController::class, 'values'])->name('values');
     Route::post('/values', [AdminController::class, 'storeValue'])->name('values.store');
     Route::put('/values/{id}', [AdminController::class, 'updateValue'])->name('values.update');
+    Route::post('/values/{id}/approve', [AdminController::class, 'approveValue'])->name('values.approve');
+    Route::post('/values/{id}/reject', [AdminController::class, 'rejectValue'])->name('values.reject');
     Route::delete('/values/{id}', [AdminController::class, 'deleteValue'])->name('values.delete');
     
     // Testimonials
@@ -102,6 +109,9 @@ Route::middleware(['auth', 'verified', 'super_admin', 'throttle:admin-api'])->pr
     Route::post('/users', [UserManagementController::class, 'store'])->name('users.store');
     Route::put('/users/{user}', [UserManagementController::class, 'update'])->name('users.update');
     Route::delete('/users/{user}', [UserManagementController::class, 'destroy'])->name('users.destroy');
+
+    Route::get('/data-approvals', [SuperAdminDataApprovalController::class, 'index'])->name('data-approvals.index');
+    Route::get('/data-approvals/pending', [SuperAdminDataApprovalController::class, 'pending'])->name('data-approvals.pending');
 });
 
 require __DIR__.'/settings.php';

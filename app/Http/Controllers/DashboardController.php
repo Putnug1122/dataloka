@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\DataCategory;
 use App\Models\DataIndicator;
 use App\Models\DataValue;
 use Illuminate\Support\Facades\Log;
@@ -13,7 +14,10 @@ class DashboardController extends Controller
     {
         try {
             // Get ALL indicators first (remove is_active filter for debugging)
-            $allIndicators = DataIndicator::orderBy('display_order', 'asc')->get();
+            $allIndicators = DataIndicator::orderBy('display_order', 'asc')
+                ->where('approval_status', DataIndicator::APPROVAL_APPROVED)
+                ->whereHas('category', fn ($q) => $q->where('approval_status', DataCategory::APPROVAL_APPROVED))
+                ->get();
             
             Log::info('Total indicators in database: ' . $allIndicators->count());
             Log::info('Active indicators: ' . $allIndicators->where('is_active', true)->count());
@@ -25,8 +29,10 @@ class DashboardController extends Controller
             // Get only active indicators
             $indicators = $allIndicators->where('is_active', true)->keyBy('id');
 
-            // Get all data values ordered by year
-            $values = DataValue::orderBy('year', 'asc')->get();
+            // Get all data values ordered by year (approved only)
+            $values = DataValue::where('approval_status', DataValue::APPROVAL_APPROVED)
+                ->orderBy('year', 'asc')
+                ->get();
 
             Log::info('Data values count: ' . $values->count());
             

@@ -1,7 +1,7 @@
 import { queryParams, type RouteQueryOptions, type RouteDefinition, type RouteFormDefinition, applyUrlDefaults } from './../../../wayfinder'
 /**
 * @see \App\Http\Controllers\AdminController::update
-* @see app/Http/Controllers/AdminController.php:325
+* @see app/Http/Controllers/AdminController.php:778
 * @route '/admin/testimonials/{id}'
 */
 export const update = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'put'> => ({
@@ -16,7 +16,7 @@ update.definition = {
 
 /**
 * @see \App\Http\Controllers\AdminController::update
-* @see app/Http/Controllers/AdminController.php:325
+* @see app/Http/Controllers/AdminController.php:778
 * @route '/admin/testimonials/{id}'
 */
 update.url = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions) => {
@@ -43,7 +43,7 @@ update.url = (args: { id: string | number } | [id: string | number ] | string | 
 
 /**
 * @see \App\Http\Controllers\AdminController::update
-* @see app/Http/Controllers/AdminController.php:325
+* @see app/Http/Controllers/AdminController.php:778
 * @route '/admin/testimonials/{id}'
 */
 update.put = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'put'> => ({
@@ -53,7 +53,7 @@ update.put = (args: { id: string | number } | [id: string | number ] | string | 
 
 /**
 * @see \App\Http\Controllers\AdminController::update
-* @see app/Http/Controllers/AdminController.php:325
+* @see app/Http/Controllers/AdminController.php:778
 * @route '/admin/testimonials/{id}'
 */
 const updateForm = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -68,7 +68,7 @@ const updateForm = (args: { id: string | number } | [id: string | number ] | str
 
 /**
 * @see \App\Http\Controllers\AdminController::update
-* @see app/Http/Controllers/AdminController.php:325
+* @see app/Http/Controllers/AdminController.php:778
 * @route '/admin/testimonials/{id}'
 */
 updateForm.put = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -85,7 +85,7 @@ update.form = updateForm
 
 /**
 * @see \App\Http\Controllers\AdminController::toggle
-* @see app/Http/Controllers/AdminController.php:342
+* @see app/Http/Controllers/AdminController.php:795
 * @route '/admin/testimonials/{id}/toggle-visibility'
 */
 export const toggle = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'patch'> => ({
@@ -100,7 +100,7 @@ toggle.definition = {
 
 /**
 * @see \App\Http\Controllers\AdminController::toggle
-* @see app/Http/Controllers/AdminController.php:342
+* @see app/Http/Controllers/AdminController.php:795
 * @route '/admin/testimonials/{id}/toggle-visibility'
 */
 toggle.url = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions) => {
@@ -127,7 +127,7 @@ toggle.url = (args: { id: string | number } | [id: string | number ] | string | 
 
 /**
 * @see \App\Http\Controllers\AdminController::toggle
-* @see app/Http/Controllers/AdminController.php:342
+* @see app/Http/Controllers/AdminController.php:795
 * @route '/admin/testimonials/{id}/toggle-visibility'
 */
 toggle.patch = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'patch'> => ({
@@ -137,7 +137,7 @@ toggle.patch = (args: { id: string | number } | [id: string | number ] | string 
 
 /**
 * @see \App\Http\Controllers\AdminController::toggle
-* @see app/Http/Controllers/AdminController.php:342
+* @see app/Http/Controllers/AdminController.php:795
 * @route '/admin/testimonials/{id}/toggle-visibility'
 */
 const toggleForm = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -152,7 +152,7 @@ const toggleForm = (args: { id: string | number } | [id: string | number ] | str
 
 /**
 * @see \App\Http\Controllers\AdminController::toggle
-* @see app/Http/Controllers/AdminController.php:342
+* @see app/Http/Controllers/AdminController.php:795
 * @route '/admin/testimonials/{id}/toggle-visibility'
 */
 toggleForm.patch = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -169,7 +169,7 @@ toggle.form = toggleForm
 
 /**
 * @see \App\Http\Controllers\AdminController::deleteMethod
-* @see app/Http/Controllers/AdminController.php:351
+* @see app/Http/Controllers/AdminController.php:804
 * @route '/admin/testimonials/{id}'
 */
 export const deleteMethod = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
@@ -184,7 +184,7 @@ deleteMethod.definition = {
 
 /**
 * @see \App\Http\Controllers\AdminController::deleteMethod
-* @see app/Http/Controllers/AdminController.php:351
+* @see app/Http/Controllers/AdminController.php:804
 * @route '/admin/testimonials/{id}'
 */
 deleteMethod.url = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions) => {
@@ -211,7 +211,7 @@ deleteMethod.url = (args: { id: string | number } | [id: string | number ] | str
 
 /**
 * @see \App\Http\Controllers\AdminController::deleteMethod
-* @see app/Http/Controllers/AdminController.php:351
+* @see app/Http/Controllers/AdminController.php:804
 * @route '/admin/testimonials/{id}'
 */
 deleteMethod.delete = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
@@ -221,7 +221,7 @@ deleteMethod.delete = (args: { id: string | number } | [id: string | number ] | 
 
 /**
 * @see \App\Http\Controllers\AdminController::deleteMethod
-* @see app/Http/Controllers/AdminController.php:351
+* @see app/Http/Controllers/AdminController.php:804
 * @route '/admin/testimonials/{id}'
 */
 const deleteMethodForm = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -236,7 +236,7 @@ const deleteMethodForm = (args: { id: string | number } | [id: string | number ]
 
 /**
 * @see \App\Http\Controllers\AdminController::deleteMethod
-* @see app/Http/Controllers/AdminController.php:351
+* @see app/Http/Controllers/AdminController.php:804
 * @route '/admin/testimonials/{id}'
 */
 deleteMethodForm.delete = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({

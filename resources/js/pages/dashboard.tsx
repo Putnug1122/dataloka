@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { DashboardSidebar } from "@/components/dashboard/dashboard-sidebar";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import {
   Select,
@@ -55,11 +56,14 @@ export default function DashboardPage({ chartData, error }: DashboardProps) {
 
   if (error) {
     return (
-      <div className="flex min-h-screen flex-col">
-        <Header />
-        <div className="flex-1 flex items-center justify-center">
-          <div className="text-center">
-            <p className="text-destructive">{error}</p>
+      <div className="flex min-h-screen">
+        <DashboardSidebar />
+        <div className="flex min-h-screen min-w-0 flex-1 flex-col">
+          <Header />
+          <div className="flex flex-1 items-center justify-center p-4">
+            <div className="text-center">
+              <p className="text-destructive">{error}</p>
+            </div>
           </div>
         </div>
       </div>
@@ -67,27 +71,29 @@ export default function DashboardPage({ chartData, error }: DashboardProps) {
   }
 
   return (
-    <div className="flex min-h-screen flex-col">
-      <Header />
-      <div className="flex-1 space-y-4 p-4 md:p-8 pt-6 mx-auto w-full">
-        <div className="flex items-center justify-between">
-          <h2 className="text-2xl md:text-3xl font-bold tracking-tight text-primary">
-            Dashboard Data Strategis Kabupaten Lebong
-          </h2>
-          <div className="flex items-center gap-2">
-            <Select value={timeRange} onValueChange={setTimeRange}>
-              <SelectTrigger className="w-[180px]">
-                <SelectValue placeholder="Pilih rentang waktu" />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="all">Semua Tahun</SelectItem>
-                <SelectItem value="3">3 Tahun Terakhir</SelectItem>
-                <SelectItem value="5">5 Tahun Terakhir</SelectItem>
-              </SelectContent>
-            </Select>
+    <div className="flex min-h-screen">
+      <DashboardSidebar />
+      <div className="flex min-h-screen min-w-0 flex-1 flex-col">
+        <Header />
+        <div className="mx-auto w-full flex-1 space-y-4 p-4 pt-6 md:p-8">
+          <div className="flex items-center justify-between">
+            <h2 className="text-2xl md:text-3xl font-bold tracking-tight text-primary">
+              Dashboard Data Strategis Kabupaten Lebong
+            </h2>
+            <div className="flex items-center gap-2">
+              <Select value={timeRange} onValueChange={setTimeRange}>
+                <SelectTrigger className="w-[180px]">
+                  <SelectValue placeholder="Pilih rentang waktu" />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="all">Semua Tahun</SelectItem>
+                  <SelectItem value="3">3 Tahun Terakhir</SelectItem>
+                  <SelectItem value="5">5 Tahun Terakhir</SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
           </div>
-        </div>
-        <div className="grid gap-4 md:grid-cols-4">
+          <div className="grid gap-4 md:grid-cols-4">
           {selectedTab === "detail" ? (
             <div className="md:col-span-4 space-y-4">
               <Tabs
@@ -143,6 +149,7 @@ export default function DashboardPage({ chartData, error }: DashboardProps) {
               </Tabs>
             </div>
           )}
+          </div>
         </div>
       </div>
     </div>

@@ -28,8 +28,12 @@ class DataSelectionController extends Controller
             $categoriesArray = $selectedCategories ? explode(',', $selectedCategories) : [];
             $organizationsArray = $selectedOrganizations ? array_values(array_filter(explode(',', $selectedOrganizations))) : [];
 
-            // Build query for indicators
+            // Build query for indicators (only super-admin–approved data is public)
             $query = DataIndicator::where('is_active', true)
+                ->where('approval_status', DataIndicator::APPROVAL_APPROVED)
+                ->whereHas('category', function ($q) {
+                    $q->where('approval_status', DataCategory::APPROVAL_APPROVED);
+                })
                 ->with('category');
 
             // If specific metrics are requested, filter by them
@@ -71,6 +75,7 @@ class DataSelectionController extends Controller
 
             // Provide list of organizations available in the dataset
             $organizations = DataIndicator::query()
+                ->where('approval_status', DataIndicator::APPROVAL_APPROVED)
                 ->whereNotNull('created_by')
                 ->where('created_by', '!=', '')
                 ->distinct()
@@ -97,6 +102,7 @@ class DataSelectionController extends Controller
 
             // Get all data values for these indicators
             $values = DataValue::whereIn('indicator_id', $indicatorIds)
+                ->where('approval_status', DataValue::APPROVAL_APPROVED)
                 ->orderBy('year')
                 ->get()
                 ->map(function ($value) {

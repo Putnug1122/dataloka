@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Head } from '@inertiajs/react';
+import { Head, Link } from '@inertiajs/react';
 import AppLayout from '@/layouts/app-layout';
 import { DataTable } from '@/components/admin/data-table';
 import { Button } from '@/components/ui/button';
@@ -20,7 +20,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
-import { Pencil, Plus, Trash2 } from 'lucide-react';
+import { Pencil, Plus, Trash2, ClipboardList } from 'lucide-react';
 
 interface User {
   id: number;
@@ -240,17 +240,25 @@ export default function SuperAdminUsersPage() {
     <AppLayout>
       <Head title="User Management" />
       <div className="space-y-6 p-4 md:p-6 lg:p-8">
-        <div className="flex items-center justify-between">
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <h1 className="text-3xl font-bold">User Management</h1>
             <p className="text-muted-foreground">
               Manage users, roles, and organizations.
             </p>
           </div>
-          <Button onClick={openAdd}>
-            <Plus className="mr-2 size-4" />
-            Add User
-          </Button>
+          <div className="flex flex-wrap gap-2">
+            <Button variant="outline" asChild>
+              <Link href="/super-admin/data-approvals">
+                <ClipboardList className="mr-2 size-4" />
+                Data approvals
+              </Link>
+            </Button>
+            <Button onClick={openAdd}>
+              <Plus className="mr-2 size-4" />
+              Add User
+            </Button>
+          </div>
         </div>
 
         <DataTable

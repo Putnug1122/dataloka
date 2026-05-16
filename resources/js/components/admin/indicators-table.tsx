@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { usePage } from '@inertiajs/react';
 import { DataTable } from './data-table';
 import { Button } from '@/components/ui/button';
 import {
@@ -21,9 +22,11 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
-import { Plus, Pencil, Trash2 } from 'lucide-react';
+import { Plus, Pencil, Trash2, Check, XCircle } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { laravelJsonFetchHeaders } from '@/lib/utils';
+
+type ApprovalStatus = 'approved' | 'pending' | 'rejected';
 
 interface Indicator {
   id: string;
@@ -35,7 +38,9 @@ interface Indicator {
   data_type: string | null;
   display_order: number;
   is_active: boolean;
-  metadata: any;
+  approval_status: ApprovalStatus;
+  pending_changes: Record<string, unknown> | null;
+  metadata: unknown;
   category?: {
     id: string;
     name: string;
@@ -48,12 +53,16 @@ interface Category {
 }
 
 export function IndicatorsTable() {
+  const page = usePage<{ auth?: { user?: { role?: string } } }>();
+  const isSuperAdmin = page.props.auth?.user?.role === 'super_admin';
+
   const [data, setData] = useState<Indicator[]>([]);
   const [categories, setCategories] = useState<Category[]>([]);
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState('');
   const [categoryFilter, setCategoryFilter] = useState('');
   const [isActiveFilter, setIsActiveFilter] = useState('');
+  const [approvalFilter, setApprovalFilter] = useState('');
   const [currentPage, setCurrentPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
   const [totalItems, setTotalItems] = useState(0);
@@ -85,6 +94,7 @@ export function IndicatorsTable() {
         ...(search && { search }),
         ...(categoryFilter && { category_id: categoryFilter }),
         ...(isActiveFilter && { is_active: isActiveFilter }),
+        ...(approvalFilter && { approval_status: approvalFilter }),
       });
 
       const response = await fetch(`/admin/indicators?${params}`);
@@ -101,16 +111,65 @@ export function IndicatorsTable() {
 
   useEffect(() => {
     fetchData();
-  }, [currentPage, itemsPerPage, search, categoryFilter, isActiveFilter]);
+  }, [currentPage, itemsPerPage, search, categoryFilter, isActiveFilter, approvalFilter]);
+
+  const canDeleteRow = (row: Indicator) =>
+    isSuperAdmin ||
+    row.approval_status === 'pending' ||
+    row.approval_status === 'rejected';
+
+  const needsSuperAdminReview = (row: Indicator) =>
+    row.approval_status === 'pending' ||
+    (row.approval_status === 'approved' && row.pending_changes);
+
+  const handleApprove = async (id: string) => {
+    try {
+      const response = await fetch(`/admin/indicators/${id}/approve`, {
+        method: 'POST',
+        headers: laravelJsonFetchHeaders(),
+        body: '{}',
+      });
+      if (!response.ok) {
+        const err = await response.json().catch(() => ({}));
+        throw new Error(err.message || 'Approve failed');
+      }
+      fetchData();
+    } catch (e: unknown) {
+      alert(e instanceof Error ? e.message : 'Approve failed');
+    }
+  };
+
+  const handleReject = async (id: string) => {
+    const reason = window.prompt('Optional rejection reason:') ?? '';
+    try {
+      const response = await fetch(`/admin/indicators/${id}/reject`, {
+        method: 'POST',
+        headers: laravelJsonFetchHeaders(),
+        body: JSON.stringify({ reason: reason.trim() || undefined }),
+      });
+      if (!response.ok) {
+        const err = await response.json().catch(() => ({}));
+        throw new Error(err.message || 'Reject failed');
+      }
+      fetchData();
+    } catch (e: unknown) {
+      alert(e instanceof Error ? e.message : 'Reject failed');
+    }
+  };
 
   const handleDelete = async (id: string) => {
     if (!confirm('Are you sure you want to delete this indicator?')) return;
 
     try {
-      await fetch(`/admin/indicators/${id}`, {
+      const response = await fetch(`/admin/indicators/${id}`, {
         method: 'DELETE',
         headers: laravelJsonFetchHeaders(),
       });
+      if (!response.ok) {
+        const err = await response.json().catch(() => ({}));
+        alert(err.message || 'Failed to delete indicator');
+        return;
+      }
       fetchData();
     } catch (error) {
       console.error('Error deleting indicator:', error);
@@ -134,6 +193,10 @@ export function IndicatorsTable() {
         const error = await response.json();
         throw new Error(error.message || 'Failed to save indicator');
       }
+      const payload = await response.json();
+      if (payload.approval_notice) {
+        alert(payload.approval_notice);
+      }
       setDialogOpen(false);
       setEditingIndicator(null);
       setFormData({
@@ -154,14 +217,20 @@ export function IndicatorsTable() {
 
   const openEditDialog = (indicator: Indicator) => {
     setEditingIndicator(indicator);
+    const merged = {
+      ...indicator,
+      ...(indicator.pending_changes && typeof indicator.pending_changes === 'object'
+        ? indicator.pending_changes
+        : {}),
+    } as Indicator;
     setFormData({
-      category_id: indicator.category_id,
-      name: indicator.name,
-      description: indicator.description || '',
-      unit: indicator.unit || '',
-      data_type: indicator.data_type || '',
-      display_order: indicator.display_order,
-      is_active: indicator.is_active,
+      category_id: merged.category_id,
+      name: merged.name,
+      description: merged.description || '',
+      unit: merged.unit || '',
+      data_type: merged.data_type || '',
+      display_order: merged.display_order,
+      is_active: merged.is_active,
     });
     setDialogOpen(true);
   };
@@ -213,6 +282,22 @@ export function IndicatorsTable() {
       ),
       className: 'w-[100px]',
     },
+    {
+      header: 'Approval',
+      accessor: (row: Indicator) => {
+        if (row.approval_status === 'pending') {
+          return <Badge variant="secondary">Pending (new)</Badge>;
+        }
+        if (row.approval_status === 'rejected') {
+          return <Badge variant="destructive">Rejected</Badge>;
+        }
+        if (row.pending_changes) {
+          return <Badge variant="outline">Pending change</Badge>;
+        }
+        return <Badge variant="default">Approved</Badge>;
+      },
+      className: 'w-[140px]',
+    },
   ];
 
   return (
@@ -234,8 +319,12 @@ export function IndicatorsTable() {
                 </DialogTitle>
                 <DialogDescription>
                   {editingIndicator
-                    ? 'Update the indicator details below.'
-                    : 'Create a new data indicator.'}
+                    ? isSuperAdmin
+                      ? 'Update the indicator details below.'
+                      : 'Changes may require super admin approval before they appear publicly.'
+                    : isSuperAdmin
+                      ? 'Create a new data indicator.'
+                      : 'New indicators require super admin approval before they appear publicly.'}
                 </DialogDescription>
               </DialogHeader>
               <div className="space-y-4 py-4">
@@ -382,9 +471,40 @@ export function IndicatorsTable() {
             value: isActiveFilter,
             onChange: setIsActiveFilter,
           },
+          {
+            key: 'approval_status',
+            label: 'Approval',
+            options: [
+              { value: 'approved', label: 'Approved' },
+              { value: 'pending', label: 'Pending' },
+              { value: 'rejected', label: 'Rejected' },
+            ],
+            value: approvalFilter,
+            onChange: setApprovalFilter,
+          },
         ]}
         actions={(row) => (
-          <div className="flex gap-2">
+          <div className="flex flex-wrap items-center gap-1">
+            {isSuperAdmin && needsSuperAdminReview(row) && (
+              <>
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  title="Approve"
+                  onClick={() => handleApprove(row.id)}
+                >
+                  <Check className="size-4 text-green-600" />
+                </Button>
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  title="Reject"
+                  onClick={() => handleReject(row.id)}
+                >
+                  <XCircle className="size-4 text-destructive" />
+                </Button>
+              </>
+            )}
             <Button
               variant="ghost"
               size="icon"
@@ -395,6 +515,12 @@ export function IndicatorsTable() {
             <Button
               variant="ghost"
               size="icon"
+              disabled={!canDeleteRow(row)}
+              title={
+                canDeleteRow(row)
+                  ? 'Delete'
+                  : 'Only super admins can delete approved indicators'
+              }
               onClick={() => handleDelete(row.id)}
             >
               <Trash2 className="size-4 text-destructive" />
