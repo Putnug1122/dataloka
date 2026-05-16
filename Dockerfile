@@ -34,8 +34,11 @@ FROM node:20-alpine AS node-builder
 WORKDIR /build
 
 # Install PHP (needed by wayfinder vite plugin during build)
-RUN apk add --no-cache php83 php83-tokenizer php83-mbstring php83-openssl \
-    php83-phar php83-json php83-fileinfo php83-dom php83-xml php83-xmlwriter \
+# Note: php83-json is built-in since PHP 8.0; include ctype/session for Laravel bootstrap
+RUN apk add --no-cache \
+    php83 php83-tokenizer php83-mbstring php83-openssl php83-phar \
+    php83-fileinfo php83-dom php83-xml php83-xmlwriter php83-ctype \
+    php83-session php83-curl php83-iconv \
     && ln -sf /usr/bin/php83 /usr/bin/php
 
 # Install node deps first (cached unless package files change)
@@ -46,8 +49,15 @@ RUN npm ci --prefer-offline --no-audit
 COPY . .
 COPY --from=composer-builder /build/vendor ./vendor
 
+# Create a minimal .env so artisan can bootstrap during build
+# (the real .env is mounted at runtime, not available during docker build)
+RUN echo "APP_KEY=base64:$(head -c 32 /dev/urandom | base64)" > .env
+
 # Build frontend assets
 RUN npm run build
+
+# Remove build-time .env (runtime .env is injected via docker-compose)
+RUN rm -f .env
 
 
 # ---------------------------------------------------------------------------
