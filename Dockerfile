@@ -4,30 +4,13 @@
 # =============================================================================
 
 # ---------------------------------------------------------------------------
-# Stage 1: Node.js — build frontend assets
-# ---------------------------------------------------------------------------
-FROM node:20-alpine AS node-builder
-
-WORKDIR /build
-
-# Install deps first (cached unless package files change)
-COPY package.json package-lock.json* ./
-RUN npm ci --prefer-offline --no-audit
-
-# Copy source and build
-COPY resources ./resources
-COPY vite.config.* tsconfig* tailwind* postcss* ./
-RUN npm run build
-
-
-# ---------------------------------------------------------------------------
-# Stage 2: Composer — install PHP dependencies
+# Stage 1: Composer — install PHP dependencies
 # ---------------------------------------------------------------------------
 FROM composer:2 AS composer-builder
 
 WORKDIR /build
 
-# Copy only what composer needs
+# Copy only what composer needs first (better layer caching)
 COPY composer.json composer.lock ./
 RUN composer install \
     --no-dev \
@@ -40,6 +23,31 @@ RUN composer install \
 # Copy full source for post-install scripts (package:discover, etc.)
 COPY . .
 RUN composer dump-autoload --optimize --no-dev
+
+
+# ---------------------------------------------------------------------------
+# Stage 2: Node.js — build frontend assets
+# Requires PHP because @laravel/vite-plugin-wayfinder calls php artisan
+# ---------------------------------------------------------------------------
+FROM node:20-alpine AS node-builder
+
+WORKDIR /build
+
+# Install PHP (needed by wayfinder vite plugin during build)
+RUN apk add --no-cache php83 php83-tokenizer php83-mbstring php83-openssl \
+    php83-phar php83-json php83-fileinfo php83-dom php83-xml php83-xmlwriter \
+    && ln -sf /usr/bin/php83 /usr/bin/php
+
+# Install node deps first (cached unless package files change)
+COPY package.json package-lock.json* ./
+RUN npm ci --prefer-offline --no-audit
+
+# Copy full application source (artisan + routes needed by wayfinder)
+COPY . .
+COPY --from=composer-builder /build/vendor ./vendor
+
+# Build frontend assets
+RUN npm run build
 
 
 # ---------------------------------------------------------------------------
