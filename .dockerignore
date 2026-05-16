@@ -1,0 +1,45 @@
+# Dependencies (rebuilt in Docker)
+node_modules
+vendor
+
+# Build output (rebuilt in Docker)
+public/build
+public/hot
+
+# Dev/IDE
+.git
+.github
+.idea
+.vscode
+.windsurf
+*.swp
+*.swo
+
+# Environment (mounted at runtime)
+.env
+.env.local
+.env.*.local
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Nix
+flake.lock
+result
+
+# Tests & dev tools
+tests
+phpunit.xml
+.phpunit.cache
+coverage
+
+# Database backups (mounted as volume)
+database/backups/*.sql
+database/backups/*.sql.gz
+
+# Docker files (not needed inside image)
+docker-compose*.yml
+
+# Logs
+storage/logs/*.log

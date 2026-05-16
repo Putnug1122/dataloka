@@ -21,6 +21,7 @@ import {
   SelectValue,
 } from '@/components/ui/select';
 import { Pencil, Plus, Trash2, ClipboardList } from 'lucide-react';
+import { csrfFetch, laravelJsonFetchHeaders } from '@/lib/utils';
 
 interface User {
   id: number;
@@ -32,9 +33,6 @@ interface User {
   updated_at: string;
 }
 
-function getCsrfToken(): string {
-  return document.querySelector<HTMLMetaElement>('meta[name="csrf-token"]')?.content ?? '';
-}
 
 export default function SuperAdminUsersPage() {
   const [data, setData] = useState<User[]>([]);
@@ -107,13 +105,9 @@ export default function SuperAdminUsersPage() {
     e.preventDefault();
     if (!editingUser) return;
     try {
-      const res = await fetch(`/super-admin/users/${editingUser.id}`, {
+      const res = await csrfFetch(`/super-admin/users/${editingUser.id}`, {
         method: 'PUT',
-        headers: {
-          'Content-Type': 'application/json',
-          Accept: 'application/json',
-          'X-CSRF-TOKEN': getCsrfToken(),
-        },
+        headers: laravelJsonFetchHeaders(),
         body: JSON.stringify({ role: formRole, organization: formOrg || null }),
       });
       if (!res.ok) {
@@ -152,13 +146,9 @@ export default function SuperAdminUsersPage() {
     setAddErrors({});
     setAddSubmitting(true);
     try {
-      const res = await fetch('/super-admin/users', {
+      const res = await csrfFetch('/super-admin/users', {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Accept: 'application/json',
-          'X-CSRF-TOKEN': getCsrfToken(),
-        },
+        headers: laravelJsonFetchHeaders(),
         body: JSON.stringify({
           name: addName,
           email: addEmail,
@@ -198,12 +188,9 @@ export default function SuperAdminUsersPage() {
     if (!deletingUser) return;
     setDeleteSubmitting(true);
     try {
-      const res = await fetch(`/super-admin/users/${deletingUser.id}`, {
+      const res = await csrfFetch(`/super-admin/users/${deletingUser.id}`, {
         method: 'DELETE',
-        headers: {
-          Accept: 'application/json',
-          'X-CSRF-TOKEN': getCsrfToken(),
-        },
+        headers: laravelJsonFetchHeaders(),
       });
       if (!res.ok) {
         const err = await res.json().catch(() => ({}));

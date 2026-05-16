@@ -1,5 +1,4 @@
 import { useState, useEffect } from "react";
-import { DashboardSidebar } from "@/components/dashboard/dashboard-sidebar";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import {
   Select,
@@ -57,7 +56,6 @@ export default function DashboardPage({ chartData, error }: DashboardProps) {
   if (error) {
     return (
       <div className="flex min-h-screen">
-        <DashboardSidebar />
         <div className="flex min-h-screen min-w-0 flex-1 flex-col">
           <Header />
           <div className="flex flex-1 items-center justify-center p-4">
@@ -72,7 +70,6 @@ export default function DashboardPage({ chartData, error }: DashboardProps) {
 
   return (
     <div className="flex min-h-screen">
-      <DashboardSidebar />
       <div className="flex min-h-screen min-w-0 flex-1 flex-col">
         <Header />
         <div className="mx-auto w-full flex-1 space-y-4 p-4 pt-6 md:p-8">

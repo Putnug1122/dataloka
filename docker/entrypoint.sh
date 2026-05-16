@@ -1,0 +1,59 @@
+#!/bin/sh
+set -e
+
+echo "==> Starting Dataloka..."
+
+# Wait for MySQL to be ready
+if [ -n "$DB_HOST" ]; then
+    echo "==> Waiting for MySQL at $DB_HOST:${DB_PORT:-3306}..."
+    timeout=60
+    while ! mysqladmin ping -h "$DB_HOST" -P "${DB_PORT:-3306}" --silent 2>/dev/null; do
+        timeout=$((timeout - 1))
+        if [ $timeout -le 0 ]; then
+            echo "ERROR: MySQL did not become ready in time"
+            exit 1
+        fi
+        sleep 1
+    done
+    echo "==> MySQL is ready."
+fi
+
+cd /var/www/html
+
+# Generate key if not set
+if [ -z "$APP_KEY" ] || [ "$APP_KEY" = "base64:" ]; then
+    echo "==> Generating application key..."
+    php artisan key:generate --force
+fi
+
+# Cache config/routes/views for performance
+echo "==> Caching configuration..."
+php artisan config:cache
+php artisan route:cache
+php artisan view:cache
+php artisan event:cache
+
+# Storage link
+php artisan storage:link 2>/dev/null || true
+
+# Run migrations (safe for production — will not destroy data)
+if [ "${RUN_MIGRATIONS:-true}" = "true" ]; then
+    echo "==> Running migrations..."
+    php artisan migrate --force --no-interaction
+fi
+
+# Seed only if explicitly requested (e.g., first deploy)
+if [ "${RUN_SEEDER:-false}" = "true" ]; then
+    echo "==> Running database seeder..."
+    php artisan db:seed --force --no-interaction
+fi
+
+# Import SQL dump if provided (e.g., mount a .sql file)
+if [ -n "$IMPORT_SQL_FILE" ] && [ -f "$IMPORT_SQL_FILE" ]; then
+    echo "==> Importing SQL dump: $IMPORT_SQL_FILE"
+    mysql -h "$DB_HOST" -P "${DB_PORT:-3306}" -u "$DB_USERNAME" -p"$DB_PASSWORD" "$DB_DATABASE" < "$IMPORT_SQL_FILE"
+    echo "==> SQL import complete."
+fi
+
+echo "==> Application ready. Starting services..."
+exec "$@"

@@ -21,8 +21,8 @@ import {
 } from '@/components/ui/dialog';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
-import { laravelJsonFetchHeaders } from '@/lib/utils';
-import { Check, ClipboardList, RefreshCw, Users, XCircle } from 'lucide-react';
+import { csrfFetch, laravelJsonFetchHeaders } from '@/lib/utils';
+import { AlertCircle, Check, ClipboardList, RefreshCw, Users, XCircle } from 'lucide-react';
 
 type ApprovalStatus = 'approved' | 'pending' | 'rejected';
 
@@ -200,6 +200,18 @@ export default function SuperAdminDataApprovalsPage() {
   const [rejectReason, setRejectReason] = useState('');
   const [actionBusy, setActionBusy] = useState<string | null>(null);
 
+  // Approve confirmation dialog
+  const [approveOpen, setApproveOpen] = useState(false);
+  const [approveTarget, setApproveTarget] = useState<{
+    kind: QueueKind;
+    id: string;
+    title: string;
+  } | null>(null);
+
+  // Notification dialog (replaces browser alert)
+  const [notifyOpen, setNotifyOpen] = useState(false);
+  const [notifyMessage, setNotifyMessage] = useState('');
+
   const fetchPending = useCallback(async () => {
     setLoading(true);
     try {
@@ -221,7 +233,7 @@ export default function SuperAdminDataApprovalsPage() {
       );
     } catch (e) {
       console.error(e);
-      alert('Could not load pending approvals.');
+      showNotify('Could not load pending approvals.');
     } finally {
       setLoading(false);
     }
@@ -239,14 +251,27 @@ export default function SuperAdminDataApprovalsPage() {
 
   const adminPath = (kind: QueueKind, id: string, action: 'approve' | 'reject') => {
     const segment = kind === 'category' ? 'categories' : kind === 'indicator' ? 'indicators' : 'values';
-    return `/admin/${segment}/${id}/${action}`;
+    return `/super-admin/${segment}/${id}/${action}`;
   };
 
-  const handleApprove = async (kind: QueueKind, id: string) => {
+  const showNotify = (msg: string) => {
+    setNotifyMessage(msg);
+    setNotifyOpen(true);
+  };
+
+  const openApprove = (kind: QueueKind, id: string, title: string) => {
+    setApproveTarget({ kind, id, title });
+    setApproveOpen(true);
+  };
+
+  const confirmApprove = async () => {
+    if (!approveTarget) return;
+    const { kind, id } = approveTarget;
+    setApproveOpen(false);
     const key = `${kind}:${id}:approve`;
     setActionBusy(key);
     try {
-      const res = await fetch(adminPath(kind, id, 'approve'), {
+      const res = await csrfFetch(adminPath(kind, id, 'approve'), {
         method: 'POST',
         headers: laravelJsonFetchHeaders(),
         body: '{}',
@@ -257,9 +282,10 @@ export default function SuperAdminDataApprovalsPage() {
       }
       await fetchPending();
     } catch (e) {
-      alert(e instanceof Error ? e.message : 'Approve failed');
+      showNotify(e instanceof Error ? e.message : 'Approve failed');
     } finally {
       setActionBusy(null);
+      setApproveTarget(null);
     }
   };
 
@@ -274,7 +300,7 @@ export default function SuperAdminDataApprovalsPage() {
     const key = `${rejectTarget.kind}:${rejectTarget.id}:reject`;
     setActionBusy(key);
     try {
-      const res = await fetch(adminPath(rejectTarget.kind, rejectTarget.id, 'reject'), {
+      const res = await csrfFetch(adminPath(rejectTarget.kind, rejectTarget.id, 'reject'), {
         method: 'POST',
         headers: laravelJsonFetchHeaders(),
         body: JSON.stringify({
@@ -289,7 +315,7 @@ export default function SuperAdminDataApprovalsPage() {
       setRejectTarget(null);
       await fetchPending();
     } catch (e) {
-      alert(e instanceof Error ? e.message : 'Reject failed');
+      showNotify(e instanceof Error ? e.message : 'Reject failed');
     } finally {
       setActionBusy(null);
     }
@@ -326,7 +352,7 @@ export default function SuperAdminDataApprovalsPage() {
           <div className="flex flex-wrap gap-2 pt-1">
             <Button
               size="sm"
-              onClick={() => handleApprove('category', row.id)}
+              onClick={() => openApprove('category', row.id, row.name)}
               disabled={actionBusy !== null}
             >
               <Check className="mr-1 size-4" />
@@ -380,7 +406,7 @@ export default function SuperAdminDataApprovalsPage() {
           <div className="flex flex-wrap gap-2 pt-1">
             <Button
               size="sm"
-              onClick={() => handleApprove('indicator', row.id)}
+              onClick={() => openApprove('indicator', row.id, row.name)}
               disabled={actionBusy !== null}
             >
               <Check className="mr-1 size-4" />
@@ -440,7 +466,7 @@ export default function SuperAdminDataApprovalsPage() {
           <div className="flex flex-wrap gap-2 pt-1">
             <Button
               size="sm"
-              onClick={() => handleApprove('value', row.id)}
+              onClick={() => openApprove('value', row.id, title)}
               disabled={actionBusy !== null}
             >
               <Check className="mr-1 size-4" />
@@ -550,6 +576,35 @@ export default function SuperAdminDataApprovalsPage() {
           </TabsContent>
         </Tabs>
 
+        {/* Approve confirmation dialog */}
+        <Dialog open={approveOpen} onOpenChange={setApproveOpen}>
+          <DialogContent>
+            <DialogHeader>
+              <DialogTitle>Confirm approval</DialogTitle>
+              <DialogDescription>
+                {approveTarget?.title ? (
+                  <>
+                    Approve <span className="font-medium text-foreground">{approveTarget.title}</span>?
+                    This will publish the changes.
+                  </>
+                ) : (
+                  'Are you sure you want to approve this submission?'
+                )}
+              </DialogDescription>
+            </DialogHeader>
+            <DialogFooter>
+              <Button variant="outline" onClick={() => setApproveOpen(false)}>
+                Cancel
+              </Button>
+              <Button onClick={confirmApprove} disabled={actionBusy !== null}>
+                <Check className="mr-1 size-4" />
+                Approve
+              </Button>
+            </DialogFooter>
+          </DialogContent>
+        </Dialog>
+
+        {/* Reject dialog */}
         <Dialog open={rejectOpen} onOpenChange={setRejectOpen}>
           <DialogContent>
             <DialogHeader>
@@ -585,6 +640,22 @@ export default function SuperAdminDataApprovalsPage() {
               >
                 Reject
               </Button>
+            </DialogFooter>
+          </DialogContent>
+        </Dialog>
+
+        {/* Notification dialog (replaces browser alert) */}
+        <Dialog open={notifyOpen} onOpenChange={setNotifyOpen}>
+          <DialogContent>
+            <DialogHeader>
+              <DialogTitle className="flex items-center gap-2">
+                <AlertCircle className="size-5 text-destructive" />
+                Error
+              </DialogTitle>
+              <DialogDescription>{notifyMessage}</DialogDescription>
+            </DialogHeader>
+            <DialogFooter>
+              <Button onClick={() => setNotifyOpen(false)}>OK</Button>
             </DialogFooter>
           </DialogContent>
         </Dialog>

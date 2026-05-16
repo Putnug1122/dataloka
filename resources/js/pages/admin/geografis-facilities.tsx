@@ -24,10 +24,7 @@ import {
 } from '@/components/ui/select';
 import { Plus, Pencil, Trash2, Download, Upload, MapPin, ImageIcon } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
-
-function getCsrfToken(): string {
-  return document.querySelector<HTMLMetaElement>('meta[name="csrf-token"]')?.content ?? '';
-}
+import { csrfFetch, laravelJsonFetchHeaders } from '@/lib/utils';
 
 const LAYERS = [
   { value: 'schools', label: 'Data Sekolah' },
@@ -98,7 +95,7 @@ export default function GeografisFacilitiesPage() {
         ...(isActiveFilter && { is_active: isActiveFilter }),
       });
       const response = await fetch(`/admin/geografis-facilities?${params}`, {
-        headers: { Accept: 'application/json', 'X-CSRF-TOKEN': getCsrfToken() },
+        headers: { Accept: 'application/json' },
       });
       const result = await response.json();
       setData(result.data ?? []);
@@ -179,33 +176,31 @@ export default function GeografisFacilitiesPage() {
       body.append('is_active', formData.is_active ? '1' : '0');
       body.append('properties', JSON.stringify(formData.properties));
 
+      // For FormData, omit Content-Type (browser sets it with boundary).
+      const csrfHeaders = Object.fromEntries(
+        Object.entries(laravelJsonFetchHeaders()).filter(([k]) => k !== 'Content-Type'),
+      );
+
       if (editingFacility) {
         body.append('_method', 'PUT');
         removeImageIds.forEach((id) => body.append('remove_image_ids[]', String(id)));
         imageFiles.forEach((f) => body.append('images[]', f));
-        const response = await fetch(`/admin/geografis-facilities/${editingFacility.id}`, {
+        const response = await csrfFetch(`/admin/geografis-facilities/${editingFacility.id}`, {
           method: 'POST',
           body,
-          headers: { Accept: 'application/json', 'X-Requested-With': 'XMLHttpRequest', 'X-CSRF-TOKEN': getCsrfToken() },
+          headers: csrfHeaders,
         });
         if (!response.ok) {
           const err = await response.json().catch(() => ({}));
-          if (err.errors) {
-            const fe: Record<string, string> = {};
-            Object.entries(err.errors as Record<string, string[]>).forEach(([k, v]) => {
-              if (v && v.length) fe[k] = v[0];
-            });
-            setFormErrors(fe);
-          }
-          throw new Error(err.message || 'Failed to update');
+          throw new Error(err.message || JSON.stringify(err.errors || 'Update failed'));
         }
       } else {
         body.append('layer_slug', layer);
         imageFiles.forEach((f) => body.append('images[]', f));
-        const response = await fetch('/admin/geografis-facilities', {
+        const response = await csrfFetch('/admin/geografis-facilities', {
           method: 'POST',
           body,
-          headers: { Accept: 'application/json', 'X-Requested-With': 'XMLHttpRequest', 'X-CSRF-TOKEN': getCsrfToken() },
+          headers: csrfHeaders,
         });
         if (!response.ok) {
           const err = await response.json().catch(() => ({}));
@@ -231,10 +226,10 @@ export default function GeografisFacilitiesPage() {
   const handleDelete = async (id: number) => {
     if (!confirm('Hapus fasilitas ini?')) return;
     try {
-      await fetch(`/admin/geografis-facilities/${id}`, {
-      method: 'DELETE',
-      headers: { Accept: 'application/json', 'X-CSRF-TOKEN': getCsrfToken() },
-    });
+      await csrfFetch(`/admin/geografis-facilities/${id}`, {
+        method: 'DELETE',
+        headers: laravelJsonFetchHeaders(),
+      });
       fetchData();
     } catch (error) {
       console.error('Error deleting facility:', error);
@@ -253,10 +248,13 @@ export default function GeografisFacilitiesPage() {
     try {
       const form = new FormData();
       form.append('file', importFile);
-      const response = await fetch(`/admin/geografis-facilities/import/${layer}`, {
+      const csrfHeaders = Object.fromEntries(
+        Object.entries(laravelJsonFetchHeaders()).filter(([k]) => k !== 'Content-Type'),
+      );
+      const response = await csrfFetch(`/admin/geografis-facilities/import/${layer}`, {
         method: 'POST',
         body: form,
-        headers: { Accept: 'application/json', 'X-Requested-With': 'XMLHttpRequest', 'X-CSRF-TOKEN': getCsrfToken() },
+        headers: csrfHeaders,
       });
       const result = await response.json();
       setImportResult({ created: result.created ?? 0, errors: result.errors ?? [] });

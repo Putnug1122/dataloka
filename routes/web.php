@@ -112,6 +112,14 @@ Route::middleware(['auth', 'verified', 'super_admin', 'throttle:admin-api'])->pr
 
     Route::get('/data-approvals', [SuperAdminDataApprovalController::class, 'index'])->name('data-approvals.index');
     Route::get('/data-approvals/pending', [SuperAdminDataApprovalController::class, 'pending'])->name('data-approvals.pending');
+
+    // Approve / reject actions (delegates to AdminController which already guards with assertSuperAdmin)
+    Route::post('/categories/{id}/approve', [AdminController::class, 'approveCategory'])->name('categories.approve');
+    Route::post('/categories/{id}/reject', [AdminController::class, 'rejectCategory'])->name('categories.reject');
+    Route::post('/indicators/{id}/approve', [AdminController::class, 'approveIndicator'])->name('indicators.approve');
+    Route::post('/indicators/{id}/reject', [AdminController::class, 'rejectIndicator'])->name('indicators.reject');
+    Route::post('/values/{id}/approve', [AdminController::class, 'approveValue'])->name('values.approve');
+    Route::post('/values/{id}/reject', [AdminController::class, 'rejectValue'])->name('values.reject');
 });
 
 require __DIR__.'/settings.php';
