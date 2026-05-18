@@ -46,8 +46,8 @@ COPY . .
 # JS bundle doesn't need them at runtime.
 RUN printf '#!/bin/sh\nexit 0\n' > /usr/local/bin/php && chmod +x /usr/local/bin/php
 
-# Build frontend assets
-RUN npm run build
+# Build frontend assets (client + SSR bundle)
+RUN npm run build:ssr
 
 
 # ---------------------------------------------------------------------------
