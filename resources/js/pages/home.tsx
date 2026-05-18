@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Link, router } from "@inertiajs/react";
 import { Button } from "@/components/ui/button";
 import {
@@ -42,7 +42,6 @@ interface HomeProps {
 }
 
 export default function Home({ featuredTestimonials = [] }: HomeProps) {
-  const [mounted, setMounted] = useState(false);
   const [showTestimonialModal, setShowTestimonialModal] = useState(false);
 
   const localPhrases = ["Swarang Patang Stumang"];
@@ -85,11 +84,6 @@ export default function Home({ featuredTestimonials = [] }: HomeProps) {
     },
   ];
 
-  useEffect(() => {
-    setMounted(true);
-  }, []);
-
-  if (!mounted) return null;
 
   const container = {
     hidden: { opacity: 0 },

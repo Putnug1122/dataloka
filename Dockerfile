@@ -63,6 +63,7 @@ ARG GID=1000
 RUN apk add --no-cache \
     nginx \
     supervisor \
+    nodejs \
     curl \
     zip unzip \
     libpng libjpeg-turbo libwebp freetype \
@@ -124,6 +125,7 @@ WORKDIR /var/www/html
 COPY --from=composer-builder --chown=app:app /build/vendor ./vendor
 COPY --chown=app:app . .
 COPY --from=node-builder --chown=app:app /build/public/build ./public/build
+COPY --from=node-builder --chown=app:app /build/bootstrap/ssr ./bootstrap/ssr
 
 # Remove dev files from final image
 RUN rm -rf \

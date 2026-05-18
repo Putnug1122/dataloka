@@ -30,11 +30,11 @@ export function FloatingBatikElements() {
   // Reduced number of elements for cleaner look
   const elements = Array.from({ length: 3 }, (_, i) => ({
     id: i,
-    size: Math.random() * 60 + 40,
-    x: Math.random() * 100,
-    y: Math.random() * 100,
-    duration: Math.random() * 30 + 20,
-    delay: Math.random() * 10,
+    size: 40 + (i * 20) % 60,
+    x: (i * 35 + 10) % 100,
+    y: (i * 40 + 15) % 100,
+    duration: 20 + (i * 10) % 30,
+    delay: (i * 3.5) % 10,
   }));
 
   return (
@@ -189,8 +189,8 @@ export function FloatingGraphicElements() {
             scale: [1, 1.08, 1],
           }}
           transition={{
-            duration: 12 + Math.random() * 8,
-            delay: Math.random() * 5,
+            duration: 12 + (index * 2) % 8,
+            delay: (index * 1.5) % 5,
             repeat: Number.POSITIVE_INFINITY,
             ease: "easeInOut",
           }}

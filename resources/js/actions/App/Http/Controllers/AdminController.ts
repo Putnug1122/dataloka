@@ -302,6 +302,310 @@ updateCategoryForm.put = (args: { id: string | number } | [id: string | number ]
 updateCategory.form = updateCategoryForm
 
 /**
+* @see \App\Http\Controllers\AdminController::approveCategory
+* @see app/Http/Controllers/AdminController.php:166
+* @route '/admin/categories/{id}/approve'
+*/
+const approveCategory6c548732733d5773d351a800fd594e13 = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+    url: approveCategory6c548732733d5773d351a800fd594e13.url(args, options),
+    method: 'post',
+})
+
+approveCategory6c548732733d5773d351a800fd594e13.definition = {
+    methods: ["post"],
+    url: '/admin/categories/{id}/approve',
+} satisfies RouteDefinition<["post"]>
+
+/**
+* @see \App\Http\Controllers\AdminController::approveCategory
+* @see app/Http/Controllers/AdminController.php:166
+* @route '/admin/categories/{id}/approve'
+*/
+approveCategory6c548732733d5773d351a800fd594e13.url = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions) => {
+    if (typeof args === 'string' || typeof args === 'number') {
+        args = { id: args }
+    }
+
+    if (Array.isArray(args)) {
+        args = {
+            id: args[0],
+        }
+    }
+
+    args = applyUrlDefaults(args)
+
+    const parsedArgs = {
+        id: args.id,
+    }
+
+    return approveCategory6c548732733d5773d351a800fd594e13.definition.url
+            .replace('{id}', parsedArgs.id.toString())
+            .replace(/\/+$/, '') + queryParams(options)
+}
+
+/**
+* @see \App\Http\Controllers\AdminController::approveCategory
+* @see app/Http/Controllers/AdminController.php:166
+* @route '/admin/categories/{id}/approve'
+*/
+approveCategory6c548732733d5773d351a800fd594e13.post = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+    url: approveCategory6c548732733d5773d351a800fd594e13.url(args, options),
+    method: 'post',
+})
+
+/**
+* @see \App\Http\Controllers\AdminController::approveCategory
+* @see app/Http/Controllers/AdminController.php:166
+* @route '/admin/categories/{id}/approve'
+*/
+const approveCategory6c548732733d5773d351a800fd594e13Form = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+    action: approveCategory6c548732733d5773d351a800fd594e13.url(args, options),
+    method: 'post',
+})
+
+/**
+* @see \App\Http\Controllers\AdminController::approveCategory
+* @see app/Http/Controllers/AdminController.php:166
+* @route '/admin/categories/{id}/approve'
+*/
+approveCategory6c548732733d5773d351a800fd594e13Form.post = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+    action: approveCategory6c548732733d5773d351a800fd594e13.url(args, options),
+    method: 'post',
+})
+
+approveCategory6c548732733d5773d351a800fd594e13.form = approveCategory6c548732733d5773d351a800fd594e13Form
+/**
+* @see \App\Http\Controllers\AdminController::approveCategory
+* @see app/Http/Controllers/AdminController.php:166
+* @route '/super-admin/categories/{id}/approve'
+*/
+const approveCategoryb024a89244c7e88fe43be00848aecf97 = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+    url: approveCategoryb024a89244c7e88fe43be00848aecf97.url(args, options),
+    method: 'post',
+})
+
+approveCategoryb024a89244c7e88fe43be00848aecf97.definition = {
+    methods: ["post"],
+    url: '/super-admin/categories/{id}/approve',
+} satisfies RouteDefinition<["post"]>
+
+/**
+* @see \App\Http\Controllers\AdminController::approveCategory
+* @see app/Http/Controllers/AdminController.php:166
+* @route '/super-admin/categories/{id}/approve'
+*/
+approveCategoryb024a89244c7e88fe43be00848aecf97.url = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions) => {
+    if (typeof args === 'string' || typeof args === 'number') {
+        args = { id: args }
+    }
+
+    if (Array.isArray(args)) {
+        args = {
+            id: args[0],
+        }
+    }
+
+    args = applyUrlDefaults(args)
+
+    const parsedArgs = {
+        id: args.id,
+    }
+
+    return approveCategoryb024a89244c7e88fe43be00848aecf97.definition.url
+            .replace('{id}', parsedArgs.id.toString())
+            .replace(/\/+$/, '') + queryParams(options)
+}
+
+/**
+* @see \App\Http\Controllers\AdminController::approveCategory
+* @see app/Http/Controllers/AdminController.php:166
+* @route '/super-admin/categories/{id}/approve'
+*/
+approveCategoryb024a89244c7e88fe43be00848aecf97.post = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+    url: approveCategoryb024a89244c7e88fe43be00848aecf97.url(args, options),
+    method: 'post',
+})
+
+/**
+* @see \App\Http\Controllers\AdminController::approveCategory
+* @see app/Http/Controllers/AdminController.php:166
+* @route '/super-admin/categories/{id}/approve'
+*/
+const approveCategoryb024a89244c7e88fe43be00848aecf97Form = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+    action: approveCategoryb024a89244c7e88fe43be00848aecf97.url(args, options),
+    method: 'post',
+})
+
+/**
+* @see \App\Http\Controllers\AdminController::approveCategory
+* @see app/Http/Controllers/AdminController.php:166
+* @route '/super-admin/categories/{id}/approve'
+*/
+approveCategoryb024a89244c7e88fe43be00848aecf97Form.post = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+    action: approveCategoryb024a89244c7e88fe43be00848aecf97.url(args, options),
+    method: 'post',
+})
+
+approveCategoryb024a89244c7e88fe43be00848aecf97.form = approveCategoryb024a89244c7e88fe43be00848aecf97Form
+
+export const approveCategory = {
+    '/admin/categories/{id}/approve': approveCategory6c548732733d5773d351a800fd594e13,
+    '/super-admin/categories/{id}/approve': approveCategoryb024a89244c7e88fe43be00848aecf97,
+}
+
+/**
+* @see \App\Http\Controllers\AdminController::rejectCategory
+* @see app/Http/Controllers/AdminController.php:202
+* @route '/admin/categories/{id}/reject'
+*/
+const rejectCategory4ccd6d745eb2a52fb6054f1b79437a99 = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+    url: rejectCategory4ccd6d745eb2a52fb6054f1b79437a99.url(args, options),
+    method: 'post',
+})
+
+rejectCategory4ccd6d745eb2a52fb6054f1b79437a99.definition = {
+    methods: ["post"],
+    url: '/admin/categories/{id}/reject',
+} satisfies RouteDefinition<["post"]>
+
+/**
+* @see \App\Http\Controllers\AdminController::rejectCategory
+* @see app/Http/Controllers/AdminController.php:202
+* @route '/admin/categories/{id}/reject'
+*/
+rejectCategory4ccd6d745eb2a52fb6054f1b79437a99.url = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions) => {
+    if (typeof args === 'string' || typeof args === 'number') {
+        args = { id: args }
+    }
+
+    if (Array.isArray(args)) {
+        args = {
+            id: args[0],
+        }
+    }
+
+    args = applyUrlDefaults(args)
+
+    const parsedArgs = {
+        id: args.id,
+    }
+
+    return rejectCategory4ccd6d745eb2a52fb6054f1b79437a99.definition.url
+            .replace('{id}', parsedArgs.id.toString())
+            .replace(/\/+$/, '') + queryParams(options)
+}
+
+/**
+* @see \App\Http\Controllers\AdminController::rejectCategory
+* @see app/Http/Controllers/AdminController.php:202
+* @route '/admin/categories/{id}/reject'
+*/
+rejectCategory4ccd6d745eb2a52fb6054f1b79437a99.post = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+    url: rejectCategory4ccd6d745eb2a52fb6054f1b79437a99.url(args, options),
+    method: 'post',
+})
+
+/**
+* @see \App\Http\Controllers\AdminController::rejectCategory
+* @see app/Http/Controllers/AdminController.php:202
+* @route '/admin/categories/{id}/reject'
+*/
+const rejectCategory4ccd6d745eb2a52fb6054f1b79437a99Form = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+    action: rejectCategory4ccd6d745eb2a52fb6054f1b79437a99.url(args, options),
+    method: 'post',
+})
+
+/**
+* @see \App\Http\Controllers\AdminController::rejectCategory
+* @see app/Http/Controllers/AdminController.php:202
+* @route '/admin/categories/{id}/reject'
+*/
+rejectCategory4ccd6d745eb2a52fb6054f1b79437a99Form.post = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+    action: rejectCategory4ccd6d745eb2a52fb6054f1b79437a99.url(args, options),
+    method: 'post',
+})
+
+rejectCategory4ccd6d745eb2a52fb6054f1b79437a99.form = rejectCategory4ccd6d745eb2a52fb6054f1b79437a99Form
+/**
+* @see \App\Http\Controllers\AdminController::rejectCategory
+* @see app/Http/Controllers/AdminController.php:202
+* @route '/super-admin/categories/{id}/reject'
+*/
+const rejectCategory3c0e1109732bfa7172e31b71022b016a = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+    url: rejectCategory3c0e1109732bfa7172e31b71022b016a.url(args, options),
+    method: 'post',
+})
+
+rejectCategory3c0e1109732bfa7172e31b71022b016a.definition = {
+    methods: ["post"],
+    url: '/super-admin/categories/{id}/reject',
+} satisfies RouteDefinition<["post"]>
+
+/**
+* @see \App\Http\Controllers\AdminController::rejectCategory
+* @see app/Http/Controllers/AdminController.php:202
+* @route '/super-admin/categories/{id}/reject'
+*/
+rejectCategory3c0e1109732bfa7172e31b71022b016a.url = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions) => {
+    if (typeof args === 'string' || typeof args === 'number') {
+        args = { id: args }
+    }
+
+    if (Array.isArray(args)) {
+        args = {
+            id: args[0],
+        }
+    }
+
+    args = applyUrlDefaults(args)
+
+    const parsedArgs = {
+        id: args.id,
+    }
+
+    return rejectCategory3c0e1109732bfa7172e31b71022b016a.definition.url
+            .replace('{id}', parsedArgs.id.toString())
+            .replace(/\/+$/, '') + queryParams(options)
+}
+
+/**
+* @see \App\Http\Controllers\AdminController::rejectCategory
+* @see app/Http/Controllers/AdminController.php:202
+* @route '/super-admin/categories/{id}/reject'
+*/
+rejectCategory3c0e1109732bfa7172e31b71022b016a.post = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+    url: rejectCategory3c0e1109732bfa7172e31b71022b016a.url(args, options),
+    method: 'post',
+})
+
+/**
+* @see \App\Http\Controllers\AdminController::rejectCategory
+* @see app/Http/Controllers/AdminController.php:202
+* @route '/super-admin/categories/{id}/reject'
+*/
+const rejectCategory3c0e1109732bfa7172e31b71022b016aForm = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+    action: rejectCategory3c0e1109732bfa7172e31b71022b016a.url(args, options),
+    method: 'post',
+})
+
+/**
+* @see \App\Http\Controllers\AdminController::rejectCategory
+* @see app/Http/Controllers/AdminController.php:202
+* @route '/super-admin/categories/{id}/reject'
+*/
+rejectCategory3c0e1109732bfa7172e31b71022b016aForm.post = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+    action: rejectCategory3c0e1109732bfa7172e31b71022b016a.url(args, options),
+    method: 'post',
+})
+
+rejectCategory3c0e1109732bfa7172e31b71022b016a.form = rejectCategory3c0e1109732bfa7172e31b71022b016aForm
+
+export const rejectCategory = {
+    '/admin/categories/{id}/reject': rejectCategory4ccd6d745eb2a52fb6054f1b79437a99,
+    '/super-admin/categories/{id}/reject': rejectCategory3c0e1109732bfa7172e31b71022b016a,
+}
+
+/**
 * @see \App\Http\Controllers\AdminController::deleteCategory
 * @see app/Http/Controllers/AdminController.php:235
 * @route '/admin/categories/{id}'
@@ -607,6 +911,310 @@ updateIndicatorForm.put = (args: { id: string | number } | [id: string | number 
 updateIndicator.form = updateIndicatorForm
 
 /**
+* @see \App\Http\Controllers\AdminController::approveIndicator
+* @see app/Http/Controllers/AdminController.php:421
+* @route '/admin/indicators/{id}/approve'
+*/
+const approveIndicator768ea075b6cb36c531fabe57a9da9e5c = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+    url: approveIndicator768ea075b6cb36c531fabe57a9da9e5c.url(args, options),
+    method: 'post',
+})
+
+approveIndicator768ea075b6cb36c531fabe57a9da9e5c.definition = {
+    methods: ["post"],
+    url: '/admin/indicators/{id}/approve',
+} satisfies RouteDefinition<["post"]>
+
+/**
+* @see \App\Http\Controllers\AdminController::approveIndicator
+* @see app/Http/Controllers/AdminController.php:421
+* @route '/admin/indicators/{id}/approve'
+*/
+approveIndicator768ea075b6cb36c531fabe57a9da9e5c.url = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions) => {
+    if (typeof args === 'string' || typeof args === 'number') {
+        args = { id: args }
+    }
+
+    if (Array.isArray(args)) {
+        args = {
+            id: args[0],
+        }
+    }
+
+    args = applyUrlDefaults(args)
+
+    const parsedArgs = {
+        id: args.id,
+    }
+
+    return approveIndicator768ea075b6cb36c531fabe57a9da9e5c.definition.url
+            .replace('{id}', parsedArgs.id.toString())
+            .replace(/\/+$/, '') + queryParams(options)
+}
+
+/**
+* @see \App\Http\Controllers\AdminController::approveIndicator
+* @see app/Http/Controllers/AdminController.php:421
+* @route '/admin/indicators/{id}/approve'
+*/
+approveIndicator768ea075b6cb36c531fabe57a9da9e5c.post = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+    url: approveIndicator768ea075b6cb36c531fabe57a9da9e5c.url(args, options),
+    method: 'post',
+})
+
+/**
+* @see \App\Http\Controllers\AdminController::approveIndicator
+* @see app/Http/Controllers/AdminController.php:421
+* @route '/admin/indicators/{id}/approve'
+*/
+const approveIndicator768ea075b6cb36c531fabe57a9da9e5cForm = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+    action: approveIndicator768ea075b6cb36c531fabe57a9da9e5c.url(args, options),
+    method: 'post',
+})
+
+/**
+* @see \App\Http\Controllers\AdminController::approveIndicator
+* @see app/Http/Controllers/AdminController.php:421
+* @route '/admin/indicators/{id}/approve'
+*/
+approveIndicator768ea075b6cb36c531fabe57a9da9e5cForm.post = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+    action: approveIndicator768ea075b6cb36c531fabe57a9da9e5c.url(args, options),
+    method: 'post',
+})
+
+approveIndicator768ea075b6cb36c531fabe57a9da9e5c.form = approveIndicator768ea075b6cb36c531fabe57a9da9e5cForm
+/**
+* @see \App\Http\Controllers\AdminController::approveIndicator
+* @see app/Http/Controllers/AdminController.php:421
+* @route '/super-admin/indicators/{id}/approve'
+*/
+const approveIndicatord45f852dbdb83d3e998251596a17bfca = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+    url: approveIndicatord45f852dbdb83d3e998251596a17bfca.url(args, options),
+    method: 'post',
+})
+
+approveIndicatord45f852dbdb83d3e998251596a17bfca.definition = {
+    methods: ["post"],
+    url: '/super-admin/indicators/{id}/approve',
+} satisfies RouteDefinition<["post"]>
+
+/**
+* @see \App\Http\Controllers\AdminController::approveIndicator
+* @see app/Http/Controllers/AdminController.php:421
+* @route '/super-admin/indicators/{id}/approve'
+*/
+approveIndicatord45f852dbdb83d3e998251596a17bfca.url = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions) => {
+    if (typeof args === 'string' || typeof args === 'number') {
+        args = { id: args }
+    }
+
+    if (Array.isArray(args)) {
+        args = {
+            id: args[0],
+        }
+    }
+
+    args = applyUrlDefaults(args)
+
+    const parsedArgs = {
+        id: args.id,
+    }
+
+    return approveIndicatord45f852dbdb83d3e998251596a17bfca.definition.url
+            .replace('{id}', parsedArgs.id.toString())
+            .replace(/\/+$/, '') + queryParams(options)
+}
+
+/**
+* @see \App\Http\Controllers\AdminController::approveIndicator
+* @see app/Http/Controllers/AdminController.php:421
+* @route '/super-admin/indicators/{id}/approve'
+*/
+approveIndicatord45f852dbdb83d3e998251596a17bfca.post = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+    url: approveIndicatord45f852dbdb83d3e998251596a17bfca.url(args, options),
+    method: 'post',
+})
+
+/**
+* @see \App\Http\Controllers\AdminController::approveIndicator
+* @see app/Http/Controllers/AdminController.php:421
+* @route '/super-admin/indicators/{id}/approve'
+*/
+const approveIndicatord45f852dbdb83d3e998251596a17bfcaForm = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+    action: approveIndicatord45f852dbdb83d3e998251596a17bfca.url(args, options),
+    method: 'post',
+})
+
+/**
+* @see \App\Http\Controllers\AdminController::approveIndicator
+* @see app/Http/Controllers/AdminController.php:421
+* @route '/super-admin/indicators/{id}/approve'
+*/
+approveIndicatord45f852dbdb83d3e998251596a17bfcaForm.post = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+    action: approveIndicatord45f852dbdb83d3e998251596a17bfca.url(args, options),
+    method: 'post',
+})
+
+approveIndicatord45f852dbdb83d3e998251596a17bfca.form = approveIndicatord45f852dbdb83d3e998251596a17bfcaForm
+
+export const approveIndicator = {
+    '/admin/indicators/{id}/approve': approveIndicator768ea075b6cb36c531fabe57a9da9e5c,
+    '/super-admin/indicators/{id}/approve': approveIndicatord45f852dbdb83d3e998251596a17bfca,
+}
+
+/**
+* @see \App\Http\Controllers\AdminController::rejectIndicator
+* @see app/Http/Controllers/AdminController.php:461
+* @route '/admin/indicators/{id}/reject'
+*/
+const rejectIndicator7154b717ee5ef1b554a16454810b15b0 = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+    url: rejectIndicator7154b717ee5ef1b554a16454810b15b0.url(args, options),
+    method: 'post',
+})
+
+rejectIndicator7154b717ee5ef1b554a16454810b15b0.definition = {
+    methods: ["post"],
+    url: '/admin/indicators/{id}/reject',
+} satisfies RouteDefinition<["post"]>
+
+/**
+* @see \App\Http\Controllers\AdminController::rejectIndicator
+* @see app/Http/Controllers/AdminController.php:461
+* @route '/admin/indicators/{id}/reject'
+*/
+rejectIndicator7154b717ee5ef1b554a16454810b15b0.url = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions) => {
+    if (typeof args === 'string' || typeof args === 'number') {
+        args = { id: args }
+    }
+
+    if (Array.isArray(args)) {
+        args = {
+            id: args[0],
+        }
+    }
+
+    args = applyUrlDefaults(args)
+
+    const parsedArgs = {
+        id: args.id,
+    }
+
+    return rejectIndicator7154b717ee5ef1b554a16454810b15b0.definition.url
+            .replace('{id}', parsedArgs.id.toString())
+            .replace(/\/+$/, '') + queryParams(options)
+}
+
+/**
+* @see \App\Http\Controllers\AdminController::rejectIndicator
+* @see app/Http/Controllers/AdminController.php:461
+* @route '/admin/indicators/{id}/reject'
+*/
+rejectIndicator7154b717ee5ef1b554a16454810b15b0.post = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+    url: rejectIndicator7154b717ee5ef1b554a16454810b15b0.url(args, options),
+    method: 'post',
+})
+
+/**
+* @see \App\Http\Controllers\AdminController::rejectIndicator
+* @see app/Http/Controllers/AdminController.php:461
+* @route '/admin/indicators/{id}/reject'
+*/
+const rejectIndicator7154b717ee5ef1b554a16454810b15b0Form = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+    action: rejectIndicator7154b717ee5ef1b554a16454810b15b0.url(args, options),
+    method: 'post',
+})
+
+/**
+* @see \App\Http\Controllers\AdminController::rejectIndicator
+* @see app/Http/Controllers/AdminController.php:461
+* @route '/admin/indicators/{id}/reject'
+*/
+rejectIndicator7154b717ee5ef1b554a16454810b15b0Form.post = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+    action: rejectIndicator7154b717ee5ef1b554a16454810b15b0.url(args, options),
+    method: 'post',
+})
+
+rejectIndicator7154b717ee5ef1b554a16454810b15b0.form = rejectIndicator7154b717ee5ef1b554a16454810b15b0Form
+/**
+* @see \App\Http\Controllers\AdminController::rejectIndicator
+* @see app/Http/Controllers/AdminController.php:461
+* @route '/super-admin/indicators/{id}/reject'
+*/
+const rejectIndicator717fb1a11253ab6b0d25b594ca8ae607 = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+    url: rejectIndicator717fb1a11253ab6b0d25b594ca8ae607.url(args, options),
+    method: 'post',
+})
+
+rejectIndicator717fb1a11253ab6b0d25b594ca8ae607.definition = {
+    methods: ["post"],
+    url: '/super-admin/indicators/{id}/reject',
+} satisfies RouteDefinition<["post"]>
+
+/**
+* @see \App\Http\Controllers\AdminController::rejectIndicator
+* @see app/Http/Controllers/AdminController.php:461
+* @route '/super-admin/indicators/{id}/reject'
+*/
+rejectIndicator717fb1a11253ab6b0d25b594ca8ae607.url = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions) => {
+    if (typeof args === 'string' || typeof args === 'number') {
+        args = { id: args }
+    }
+
+    if (Array.isArray(args)) {
+        args = {
+            id: args[0],
+        }
+    }
+
+    args = applyUrlDefaults(args)
+
+    const parsedArgs = {
+        id: args.id,
+    }
+
+    return rejectIndicator717fb1a11253ab6b0d25b594ca8ae607.definition.url
+            .replace('{id}', parsedArgs.id.toString())
+            .replace(/\/+$/, '') + queryParams(options)
+}
+
+/**
+* @see \App\Http\Controllers\AdminController::rejectIndicator
+* @see app/Http/Controllers/AdminController.php:461
+* @route '/super-admin/indicators/{id}/reject'
+*/
+rejectIndicator717fb1a11253ab6b0d25b594ca8ae607.post = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+    url: rejectIndicator717fb1a11253ab6b0d25b594ca8ae607.url(args, options),
+    method: 'post',
+})
+
+/**
+* @see \App\Http\Controllers\AdminController::rejectIndicator
+* @see app/Http/Controllers/AdminController.php:461
+* @route '/super-admin/indicators/{id}/reject'
+*/
+const rejectIndicator717fb1a11253ab6b0d25b594ca8ae607Form = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+    action: rejectIndicator717fb1a11253ab6b0d25b594ca8ae607.url(args, options),
+    method: 'post',
+})
+
+/**
+* @see \App\Http\Controllers\AdminController::rejectIndicator
+* @see app/Http/Controllers/AdminController.php:461
+* @route '/super-admin/indicators/{id}/reject'
+*/
+rejectIndicator717fb1a11253ab6b0d25b594ca8ae607Form.post = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+    action: rejectIndicator717fb1a11253ab6b0d25b594ca8ae607.url(args, options),
+    method: 'post',
+})
+
+rejectIndicator717fb1a11253ab6b0d25b594ca8ae607.form = rejectIndicator717fb1a11253ab6b0d25b594ca8ae607Form
+
+export const rejectIndicator = {
+    '/admin/indicators/{id}/reject': rejectIndicator7154b717ee5ef1b554a16454810b15b0,
+    '/super-admin/indicators/{id}/reject': rejectIndicator717fb1a11253ab6b0d25b594ca8ae607,
+}
+
+/**
 * @see \App\Http\Controllers\AdminController::deleteIndicator
 * @see app/Http/Controllers/AdminController.php:494
 * @route '/admin/indicators/{id}'
@@ -910,6 +1518,310 @@ updateValueForm.put = (args: { id: string | number } | [id: string | number ] | 
 })
 
 updateValue.form = updateValueForm
+
+/**
+* @see \App\Http\Controllers\AdminController::approveValue
+* @see app/Http/Controllers/AdminController.php:666
+* @route '/admin/values/{id}/approve'
+*/
+const approveValue555f087be619c1b9f67becbd847722bd = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+    url: approveValue555f087be619c1b9f67becbd847722bd.url(args, options),
+    method: 'post',
+})
+
+approveValue555f087be619c1b9f67becbd847722bd.definition = {
+    methods: ["post"],
+    url: '/admin/values/{id}/approve',
+} satisfies RouteDefinition<["post"]>
+
+/**
+* @see \App\Http\Controllers\AdminController::approveValue
+* @see app/Http/Controllers/AdminController.php:666
+* @route '/admin/values/{id}/approve'
+*/
+approveValue555f087be619c1b9f67becbd847722bd.url = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions) => {
+    if (typeof args === 'string' || typeof args === 'number') {
+        args = { id: args }
+    }
+
+    if (Array.isArray(args)) {
+        args = {
+            id: args[0],
+        }
+    }
+
+    args = applyUrlDefaults(args)
+
+    const parsedArgs = {
+        id: args.id,
+    }
+
+    return approveValue555f087be619c1b9f67becbd847722bd.definition.url
+            .replace('{id}', parsedArgs.id.toString())
+            .replace(/\/+$/, '') + queryParams(options)
+}
+
+/**
+* @see \App\Http\Controllers\AdminController::approveValue
+* @see app/Http/Controllers/AdminController.php:666
+* @route '/admin/values/{id}/approve'
+*/
+approveValue555f087be619c1b9f67becbd847722bd.post = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+    url: approveValue555f087be619c1b9f67becbd847722bd.url(args, options),
+    method: 'post',
+})
+
+/**
+* @see \App\Http\Controllers\AdminController::approveValue
+* @see app/Http/Controllers/AdminController.php:666
+* @route '/admin/values/{id}/approve'
+*/
+const approveValue555f087be619c1b9f67becbd847722bdForm = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+    action: approveValue555f087be619c1b9f67becbd847722bd.url(args, options),
+    method: 'post',
+})
+
+/**
+* @see \App\Http\Controllers\AdminController::approveValue
+* @see app/Http/Controllers/AdminController.php:666
+* @route '/admin/values/{id}/approve'
+*/
+approveValue555f087be619c1b9f67becbd847722bdForm.post = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+    action: approveValue555f087be619c1b9f67becbd847722bd.url(args, options),
+    method: 'post',
+})
+
+approveValue555f087be619c1b9f67becbd847722bd.form = approveValue555f087be619c1b9f67becbd847722bdForm
+/**
+* @see \App\Http\Controllers\AdminController::approveValue
+* @see app/Http/Controllers/AdminController.php:666
+* @route '/super-admin/values/{id}/approve'
+*/
+const approveValue97e0edfa0980cfd7bab47cfa9f9b4ed2 = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+    url: approveValue97e0edfa0980cfd7bab47cfa9f9b4ed2.url(args, options),
+    method: 'post',
+})
+
+approveValue97e0edfa0980cfd7bab47cfa9f9b4ed2.definition = {
+    methods: ["post"],
+    url: '/super-admin/values/{id}/approve',
+} satisfies RouteDefinition<["post"]>
+
+/**
+* @see \App\Http\Controllers\AdminController::approveValue
+* @see app/Http/Controllers/AdminController.php:666
+* @route '/super-admin/values/{id}/approve'
+*/
+approveValue97e0edfa0980cfd7bab47cfa9f9b4ed2.url = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions) => {
+    if (typeof args === 'string' || typeof args === 'number') {
+        args = { id: args }
+    }
+
+    if (Array.isArray(args)) {
+        args = {
+            id: args[0],
+        }
+    }
+
+    args = applyUrlDefaults(args)
+
+    const parsedArgs = {
+        id: args.id,
+    }
+
+    return approveValue97e0edfa0980cfd7bab47cfa9f9b4ed2.definition.url
+            .replace('{id}', parsedArgs.id.toString())
+            .replace(/\/+$/, '') + queryParams(options)
+}
+
+/**
+* @see \App\Http\Controllers\AdminController::approveValue
+* @see app/Http/Controllers/AdminController.php:666
+* @route '/super-admin/values/{id}/approve'
+*/
+approveValue97e0edfa0980cfd7bab47cfa9f9b4ed2.post = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+    url: approveValue97e0edfa0980cfd7bab47cfa9f9b4ed2.url(args, options),
+    method: 'post',
+})
+
+/**
+* @see \App\Http\Controllers\AdminController::approveValue
+* @see app/Http/Controllers/AdminController.php:666
+* @route '/super-admin/values/{id}/approve'
+*/
+const approveValue97e0edfa0980cfd7bab47cfa9f9b4ed2Form = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+    action: approveValue97e0edfa0980cfd7bab47cfa9f9b4ed2.url(args, options),
+    method: 'post',
+})
+
+/**
+* @see \App\Http\Controllers\AdminController::approveValue
+* @see app/Http/Controllers/AdminController.php:666
+* @route '/super-admin/values/{id}/approve'
+*/
+approveValue97e0edfa0980cfd7bab47cfa9f9b4ed2Form.post = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+    action: approveValue97e0edfa0980cfd7bab47cfa9f9b4ed2.url(args, options),
+    method: 'post',
+})
+
+approveValue97e0edfa0980cfd7bab47cfa9f9b4ed2.form = approveValue97e0edfa0980cfd7bab47cfa9f9b4ed2Form
+
+export const approveValue = {
+    '/admin/values/{id}/approve': approveValue555f087be619c1b9f67becbd847722bd,
+    '/super-admin/values/{id}/approve': approveValue97e0edfa0980cfd7bab47cfa9f9b4ed2,
+}
+
+/**
+* @see \App\Http\Controllers\AdminController::rejectValue
+* @see app/Http/Controllers/AdminController.php:701
+* @route '/admin/values/{id}/reject'
+*/
+const rejectValue92965a54e58c8198ea9efe806797c2de = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+    url: rejectValue92965a54e58c8198ea9efe806797c2de.url(args, options),
+    method: 'post',
+})
+
+rejectValue92965a54e58c8198ea9efe806797c2de.definition = {
+    methods: ["post"],
+    url: '/admin/values/{id}/reject',
+} satisfies RouteDefinition<["post"]>
+
+/**
+* @see \App\Http\Controllers\AdminController::rejectValue
+* @see app/Http/Controllers/AdminController.php:701
+* @route '/admin/values/{id}/reject'
+*/
+rejectValue92965a54e58c8198ea9efe806797c2de.url = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions) => {
+    if (typeof args === 'string' || typeof args === 'number') {
+        args = { id: args }
+    }
+
+    if (Array.isArray(args)) {
+        args = {
+            id: args[0],
+        }
+    }
+
+    args = applyUrlDefaults(args)
+
+    const parsedArgs = {
+        id: args.id,
+    }
+
+    return rejectValue92965a54e58c8198ea9efe806797c2de.definition.url
+            .replace('{id}', parsedArgs.id.toString())
+            .replace(/\/+$/, '') + queryParams(options)
+}
+
+/**
+* @see \App\Http\Controllers\AdminController::rejectValue
+* @see app/Http/Controllers/AdminController.php:701
+* @route '/admin/values/{id}/reject'
+*/
+rejectValue92965a54e58c8198ea9efe806797c2de.post = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+    url: rejectValue92965a54e58c8198ea9efe806797c2de.url(args, options),
+    method: 'post',
+})
+
+/**
+* @see \App\Http\Controllers\AdminController::rejectValue
+* @see app/Http/Controllers/AdminController.php:701
+* @route '/admin/values/{id}/reject'
+*/
+const rejectValue92965a54e58c8198ea9efe806797c2deForm = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+    action: rejectValue92965a54e58c8198ea9efe806797c2de.url(args, options),
+    method: 'post',
+})
+
+/**
+* @see \App\Http\Controllers\AdminController::rejectValue
+* @see app/Http/Controllers/AdminController.php:701
+* @route '/admin/values/{id}/reject'
+*/
+rejectValue92965a54e58c8198ea9efe806797c2deForm.post = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+    action: rejectValue92965a54e58c8198ea9efe806797c2de.url(args, options),
+    method: 'post',
+})
+
+rejectValue92965a54e58c8198ea9efe806797c2de.form = rejectValue92965a54e58c8198ea9efe806797c2deForm
+/**
+* @see \App\Http\Controllers\AdminController::rejectValue
+* @see app/Http/Controllers/AdminController.php:701
+* @route '/super-admin/values/{id}/reject'
+*/
+const rejectValue817d7a555ff2877b54d93b654906342a = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+    url: rejectValue817d7a555ff2877b54d93b654906342a.url(args, options),
+    method: 'post',
+})
+
+rejectValue817d7a555ff2877b54d93b654906342a.definition = {
+    methods: ["post"],
+    url: '/super-admin/values/{id}/reject',
+} satisfies RouteDefinition<["post"]>
+
+/**
+* @see \App\Http\Controllers\AdminController::rejectValue
+* @see app/Http/Controllers/AdminController.php:701
+* @route '/super-admin/values/{id}/reject'
+*/
+rejectValue817d7a555ff2877b54d93b654906342a.url = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions) => {
+    if (typeof args === 'string' || typeof args === 'number') {
+        args = { id: args }
+    }
+
+    if (Array.isArray(args)) {
+        args = {
+            id: args[0],
+        }
+    }
+
+    args = applyUrlDefaults(args)
+
+    const parsedArgs = {
+        id: args.id,
+    }
+
+    return rejectValue817d7a555ff2877b54d93b654906342a.definition.url
+            .replace('{id}', parsedArgs.id.toString())
+            .replace(/\/+$/, '') + queryParams(options)
+}
+
+/**
+* @see \App\Http\Controllers\AdminController::rejectValue
+* @see app/Http/Controllers/AdminController.php:701
+* @route '/super-admin/values/{id}/reject'
+*/
+rejectValue817d7a555ff2877b54d93b654906342a.post = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+    url: rejectValue817d7a555ff2877b54d93b654906342a.url(args, options),
+    method: 'post',
+})
+
+/**
+* @see \App\Http\Controllers\AdminController::rejectValue
+* @see app/Http/Controllers/AdminController.php:701
+* @route '/super-admin/values/{id}/reject'
+*/
+const rejectValue817d7a555ff2877b54d93b654906342aForm = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+    action: rejectValue817d7a555ff2877b54d93b654906342a.url(args, options),
+    method: 'post',
+})
+
+/**
+* @see \App\Http\Controllers\AdminController::rejectValue
+* @see app/Http/Controllers/AdminController.php:701
+* @route '/super-admin/values/{id}/reject'
+*/
+rejectValue817d7a555ff2877b54d93b654906342aForm.post = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+    action: rejectValue817d7a555ff2877b54d93b654906342a.url(args, options),
+    method: 'post',
+})
+
+rejectValue817d7a555ff2877b54d93b654906342a.form = rejectValue817d7a555ff2877b54d93b654906342aForm
+
+export const rejectValue = {
+    '/admin/values/{id}/reject': rejectValue92965a54e58c8198ea9efe806797c2de,
+    '/super-admin/values/{id}/reject': rejectValue817d7a555ff2877b54d93b654906342a,
+}
 
 /**
 * @see \App\Http\Controllers\AdminController::deleteValue
@@ -1490,6 +2402,6 @@ getIndicatorsForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get
 
 getIndicators.form = getIndicatorsForm
 
-const AdminController = { index, categories, storeCategory, updateCategory, deleteCategory, indicators, storeIndicator, updateIndicator, deleteIndicator, values, storeValue, updateValue, deleteValue, testimonials, updateTestimonial, toggleTestimonialVisibility, deleteTestimonial, getCategories, getIndicators }
+const AdminController = { index, categories, storeCategory, updateCategory, approveCategory, rejectCategory, deleteCategory, indicators, storeIndicator, updateIndicator, approveIndicator, rejectIndicator, deleteIndicator, values, storeValue, updateValue, approveValue, rejectValue, deleteValue, testimonials, updateTestimonial, toggleTestimonialVisibility, deleteTestimonial, getCategories, getIndicators }
 
 export default AdminController
