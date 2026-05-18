@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, lazy, Suspense } from "react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import {
   Select,
@@ -9,10 +9,17 @@ import {
 } from "@/components/ui/select";
 import { Header } from "@/components/header";
 import { MetricsCards } from "@/components/dashboard/metrics-cards";
-import { OverviewCharts } from "@/components/dashboard/overview-charts";
-import { HDIChart } from "@/components/dashboard/hdi-chart";
-import { DetailCharts } from "@/components/dashboard/detail-charts";
 import { IndicatorSelector } from "@/components/dashboard/indicator-selector";
+
+const OverviewCharts = lazy(() =>
+  import("@/components/dashboard/overview-charts").then((m) => ({ default: m.OverviewCharts }))
+);
+const HDIChart = lazy(() =>
+  import("@/components/dashboard/hdi-chart").then((m) => ({ default: m.HDIChart }))
+);
+const DetailCharts = lazy(() =>
+  import("@/components/dashboard/detail-charts").then((m) => ({ default: m.DetailCharts }))
+);
 import {
   indicatorGroups,
   type ChartData,
@@ -113,10 +120,12 @@ export default function DashboardPage({ chartData, error }: DashboardProps) {
                     />
                   </div>
                   <div className="md:col-span-3">
-                    <DetailCharts
-                      selectedGroup={selectedGroup}
-                      filteredData={filteredData}
-                    />
+                    <Suspense fallback={null}>
+                      <DetailCharts
+                        selectedGroup={selectedGroup}
+                        filteredData={filteredData}
+                      />
+                    </Suspense>
                   </div>
                 </TabsContent>
               </Tabs>
@@ -137,11 +146,15 @@ export default function DashboardPage({ chartData, error }: DashboardProps) {
                     latestData={latestData}
                     previousData={previousData}
                   />
-                  <OverviewCharts
-                    filteredData={filteredData}
-                    latestData={latestData}
-                  />
-                  <HDIChart filteredData={filteredData} />
+                  <Suspense fallback={null}>
+                    <OverviewCharts
+                      filteredData={filteredData}
+                      latestData={latestData}
+                    />
+                  </Suspense>
+                  <Suspense fallback={null}>
+                    <HDIChart filteredData={filteredData} />
+                  </Suspense>
                 </TabsContent>
               </Tabs>
             </div>
