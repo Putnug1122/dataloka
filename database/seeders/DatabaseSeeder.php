@@ -58,5 +58,7 @@ class DatabaseSeeder extends Seeder
                 'organization' => 'Bappeda',
             ]
         );
+
+        $this->call(IkuSeeder::class);
     }
 }

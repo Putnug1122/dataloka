@@ -10,6 +10,7 @@ import DokumentasiController from './DokumentasiController'
 import AdminController from './AdminController'
 import UserManagementController from './UserManagementController'
 import SuperAdminDataApprovalController from './SuperAdminDataApprovalController'
+import IkuManagementController from './IkuManagementController'
 import Settings from './Settings'
 
 const Controllers = {
@@ -25,6 +26,7 @@ const Controllers = {
     AdminController: Object.assign(AdminController, AdminController),
     UserManagementController: Object.assign(UserManagementController, UserManagementController),
     SuperAdminDataApprovalController: Object.assign(SuperAdminDataApprovalController, SuperAdminDataApprovalController),
+    IkuManagementController: Object.assign(IkuManagementController, IkuManagementController),
     Settings: Object.assign(Settings, Settings),
 }
 

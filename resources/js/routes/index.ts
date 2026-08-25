@@ -624,7 +624,7 @@ analysis.form = analysisForm
 
 /**
 * @see \App\Http\Controllers\IKUController::iku
-* @see app/Http/Controllers/IKUController.php:9
+* @see app/Http/Controllers/IKUController.php:12
 * @route '/iku'
 */
 export const iku = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -639,7 +639,7 @@ iku.definition = {
 
 /**
 * @see \App\Http\Controllers\IKUController::iku
-* @see app/Http/Controllers/IKUController.php:9
+* @see app/Http/Controllers/IKUController.php:12
 * @route '/iku'
 */
 iku.url = (options?: RouteQueryOptions) => {
@@ -648,7 +648,7 @@ iku.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\IKUController::iku
-* @see app/Http/Controllers/IKUController.php:9
+* @see app/Http/Controllers/IKUController.php:12
 * @route '/iku'
 */
 iku.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -658,7 +658,7 @@ iku.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 
 /**
 * @see \App\Http\Controllers\IKUController::iku
-* @see app/Http/Controllers/IKUController.php:9
+* @see app/Http/Controllers/IKUController.php:12
 * @route '/iku'
 */
 iku.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -668,7 +668,7 @@ iku.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
 /**
 * @see \App\Http\Controllers\IKUController::iku
-* @see app/Http/Controllers/IKUController.php:9
+* @see app/Http/Controllers/IKUController.php:12
 * @route '/iku'
 */
 const ikuForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -678,7 +678,7 @@ const ikuForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
 
 /**
 * @see \App\Http\Controllers\IKUController::iku
-* @see app/Http/Controllers/IKUController.php:9
+* @see app/Http/Controllers/IKUController.php:12
 * @route '/iku'
 */
 ikuForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -688,7 +688,7 @@ ikuForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
 
 /**
 * @see \App\Http\Controllers\IKUController::iku
-* @see app/Http/Controllers/IKUController.php:9
+* @see app/Http/Controllers/IKUController.php:12
 * @route '/iku'
 */
 ikuForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({

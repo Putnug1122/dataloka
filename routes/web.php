@@ -113,6 +113,11 @@ Route::middleware(['auth', 'verified', 'super_admin', 'throttle:admin-api'])->pr
     Route::get('/data-approvals', [SuperAdminDataApprovalController::class, 'index'])->name('data-approvals.index');
     Route::get('/data-approvals/pending', [SuperAdminDataApprovalController::class, 'pending'])->name('data-approvals.pending');
 
+    // IKU management (super admin only)
+    Route::get('/iku', [\App\Http\Controllers\IkuManagementController::class, 'index'])->name('iku.index');
+    Route::get('/iku/data', [\App\Http\Controllers\IkuManagementController::class, 'data'])->name('iku.data');
+    Route::put('/iku/values', [\App\Http\Controllers\IkuManagementController::class, 'updateValues'])->name('iku.values.update');
+
     // Approve / reject actions (delegates to AdminController which already guards with assertSuperAdmin)
     Route::post('/categories/{id}/approve', [AdminController::class, 'approveCategory'])->name('categories.approve');
     Route::post('/categories/{id}/reject', [AdminController::class, 'rejectCategory'])->name('categories.reject');

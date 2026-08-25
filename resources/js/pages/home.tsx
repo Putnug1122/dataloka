@@ -177,26 +177,31 @@ export default function Home({ featuredTestimonials = [] }: HomeProps) {
                 initial={{ opacity: 0, x: -30 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ duration: 0.8, delay: 0.5 }}
-                className="bg-white/10 backdrop-blur-sm rounded-lg p-4 border border-white/20"
+                className="bg-white/10 backdrop-blur-sm rounded-lg p-4 border border-white/20 flex flex-col items-center"
               >
                 <img
                   src="/images/bps.svg"
-                  alt="Partner Company 1"
-                  className="h-16 w-auto object-contain"
+                  alt="BPS Kabupaten Lebong"
+                  className="h-16 w-auto object-contain text-center"
                 />
+                <p className="text-white/90 text-xs font-medium text-center mt-2">
+                  BPS Kabupaten Lebong
+                </p>
               </motion.div>
 
               <motion.div
                 initial={{ opacity: 0, x: 30 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ duration: 0.8, delay: 0.5 }}
-                className="bg-white/10 backdrop-blur-sm rounded-lg p-4 border border-white/20"
+                className="bg-white/10 backdrop-blur-sm rounded-lg p-4 border border-white/20 flex flex-col items-center"
               >
                 <img
                   src="/images/pemda.png"
-                  alt="Partner Company 2"
-                  className="h-16 w-auto object-contain"
-                />
+                  alt="Bappeda Kabupaten Lebong"
+                  className="h-16 w-auto object-contain text-center"               />
+                <p className="text-white/90 text-xs font-medium text-center mt-2">
+                  Bappeda Kabupaten Lebong
+                </p>
               </motion.div>
             </div>
           </div>
@@ -294,7 +299,7 @@ export default function Home({ featuredTestimonials = [] }: HomeProps) {
 
                   {/* Description */}
                   <p className="max-w-3xl mx-auto text-gray-200 md:text-xl lg:text-2xl leading-relaxed">
-                    Platform visualisasi data terpadu untuk mendukung
+                    Dashboard Dataloka Lebong (DatalokaL) adalah platform visualisasi data terpadu untuk mendukung
                     pengambilan keputusan strategis dalam pembangunan daerah
                     berbasis data akurat dan terkini.
                   </p>

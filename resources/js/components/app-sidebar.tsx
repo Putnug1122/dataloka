@@ -13,7 +13,7 @@ import {
 import { dashboard } from '@/routes';
 import { type NavItem, type SharedData } from '@/types';
 import { Link, usePage } from '@inertiajs/react';
-import { BookOpen, ClipboardList, Folder, LayoutGrid, Shield, Users } from 'lucide-react';
+import { BookOpen, ClipboardList, Folder, LayoutGrid, Shield, Target, Users } from 'lucide-react';
 import AppLogo from './app-logo';
 
 const footerNavItems: NavItem[] = [
@@ -55,6 +55,11 @@ export function AppSidebar() {
                 title: 'Data approvals',
                 href: '/super-admin/data-approvals',
                 icon: ClipboardList,
+            },
+            {
+                title: 'IKU',
+                href: '/super-admin/iku',
+                icon: Target,
             },
             {
                 title: 'Users',
